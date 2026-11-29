@@ -115,6 +115,8 @@ namespace Assets
     // This preserves the existing flat renderer's placement; it does not
     // recover hierarchy or material assignments from the original file.
     //
+    // Useful until richer importing supplies the hierarchy.
+    //
     // IMPORTANT: Borrows geometry, its owner must outlive the returned asset! 
     AcornData::ModelAsset MakeFlatModelAsset(
         const AcornData::GpuModel& geometry,

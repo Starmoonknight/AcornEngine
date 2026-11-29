@@ -15,7 +15,7 @@ namespace AcornData
     struct TextureId
     {
         // Flecs entity containing Texture asset.
-        // Zero means no model asset is assigned.
+        // Zero means no texture is assigned.
         flecs::entity_t value = 0;
     };
     

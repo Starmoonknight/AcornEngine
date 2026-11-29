@@ -169,9 +169,9 @@ namespace Assets
         // Upload once, then transfer ownership into the cache.
         AcornData::GpuModel uploaded =  Rendering::CreateGpuModel(meshes);
         
-        // Transfer ownership from the local variable into a cache entry.
-        // Note: A GpuModel can only have one owner and does not allow copying, 
-        //       moving it removes all data from the old owner. 
+        // Transfer the uploaded mesh collection into a cache entry.
+        // The cache now owns those GPU resources.
+        // Destroying the local 'uploaded' value will not delete the transferred resources.
         entries_.push_back(Entry{
             resolvedPath,
             settings,

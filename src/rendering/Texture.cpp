@@ -12,7 +12,7 @@
 namespace Assets
 {
 
-    GLuint Assets::LoadTexture2D(const char* filePath)
+    GLuint LoadTexture2D(const char* filePath)
     {
         int width = 0;
         int height = 0;

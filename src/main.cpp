@@ -400,9 +400,13 @@ int main(int argc, char **argv) {
         
         
         
+        /*  TEMPORARY EXPORT: run once, then remove this block.
         
-        /* // TEMPORARY EXPORT: run once, then remove this block.
-        // Temporary code to make scenes and save thema s files
+        // Save the retained scene description loaded from the file.
+        // This does not collect current object transforms, material changes,
+        // or moving player positions from the runtime scene.
+        
+        // Temporary code to make scenes and save them as files
         const std::array<std::filesystem::path, 6> scenePaths{
             "scenes/basic_01.acorn",
             "scenes/basic_02.acorn",

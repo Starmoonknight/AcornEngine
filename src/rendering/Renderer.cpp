@@ -175,10 +175,7 @@ namespace Rendering
                 const AcornData::Texture* texture = 
                     Assets::Find<AcornData::Texture>(world, material.diffuseTexture.value);
 
-                // Bind this part's texture object to the GL_TEXTURE_2D binding on unit 0.
-                // The shader's sampler reads this binding when DrawMesh executes.
-                //  Note:   Current material can only have one texture so always using 
-                //          this slot until more texture options are supported. 
+                
                 const GLuint textureObject = texture ? texture->objectId : 0;
                 
                 const bool expectsTexture =
@@ -222,8 +219,13 @@ namespace Rendering
                     model.renderSettings.lightingRequested &&
                     mesh.hasNormals;
                     
-
+                
+                // Bind this part's texture object to the GL_TEXTURE_2D binding on unit 0.
+                // The shader's sampler reads this binding when DrawMesh executes.
+                //  Note:   Current material can only have one texture so always using 
+                //          this slot until more texture options are supported. 
                 glBindTexture(GL_TEXTURE_2D, textureObject);
+                
                 
                 SetBasicShaderUniforms(
                     shader,

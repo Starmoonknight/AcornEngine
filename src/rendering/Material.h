@@ -24,19 +24,25 @@
 
 
 
+
 namespace AcornData
 {
     
     struct MaterialId
     {
         // Flecs entity containing Material asset. 
-        // Zero means no model asset is assigned.
+        // Zero means no material is assigned.
         flecs::entity_t value = 0;
     };
     
     
-    // Surface parameters interpreted by the current basic shader.
-    // Materials reference shared textures; they do not own GPU images.
+    // Surface settings used by the basic renderer.
+    // Blends vertex color with baseColor. Without vertex colors, uses baseColor.
+    // If a texture is present, textureTintStrength controls the existing shader's
+    // color/brightness adjustment; zero leaves the sampled texture color unchanged.
+    // Lighting is applied separately when requested and normals are available.
+    //
+    // References a shared texture; does not own or delete its GPU image
     struct Material
     {
         glm::vec3 baseColor{1.0f};

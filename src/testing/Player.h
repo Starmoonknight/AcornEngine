@@ -26,9 +26,10 @@ struct Player
     float moveSpeed = 8.0f;
     float lookSpeed = 90.0f; // Degrees per second.
 
-    // Owned instance; geometry and texture remain borrowed.
-    //  - geometry is in the scene cache 
-    //  - texture is applied through hard coded for now  
+    // This player owns its body instance: placement and rendering overrides.
+    // The instance references a shared ModelAsset.
+    // GPU geometry belongs to the application's ModelCache.
+    // Textures are selected through materials; the body does not own them.
     AcornData::ModelInstance body;
     
     // Converts the imported model's facing direction into our -Z-forward

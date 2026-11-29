@@ -9,7 +9,6 @@
 #include <string>
 
 
-// Note: remember to add default gray color to loaded models until material handling is added 
 
 
 namespace Assets
@@ -45,6 +44,9 @@ namespace Assets
     
     
     
+    // Owns uploaded GPU geometry and reuses it for matching load requests.
+    // Materials and default colors are assigned separately by model assets
+    // and instances, they are not part of this geometry cache.
     struct ModelCache
     {
         // projectRoot must be an absolute directory.
@@ -70,9 +72,15 @@ namespace Assets
             bool verboseLogs = false);
 
         
-        // Release all cached geometry.
-        // All instances using it must already be destroyed or detached.
-        // Requires a suitable current OpenGL context.
+        // Destroy all cached GPU geometry.
+        // Every geometry pointer previously returned by GetOrLoad becomes invalid.
+        //
+        // Before calling, retire all model assets and instances using this geometry,
+        // and discard the associated FlatModelAssets lookup: its keys are addresses
+        // of the geometry being destroyed.
+        //
+        // Do not call during ordinary scene switching; shared geometry survives it.
+        // Requires a current OpenGL context.
         void Clear();
         
         

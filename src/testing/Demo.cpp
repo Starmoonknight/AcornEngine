@@ -523,10 +523,10 @@ namespace Demo
                 player.body.renderSettings.tintTextureAlpha = 1.0f;
             }
             
-            // 3. Capture the completed appearance in the material.
-            player.body.wholeMaterialOverride = Assets::StoreMaterial(
-                scene.world,
-                Assets::MakeMaterial(player.body.renderSettings, texture));
+            // 3. Capture the completed orange/blue appearance in a scene-owned material.
+            player.body.wholeMaterialOverride = 
+                scene.CreatePrivateMaterial(
+                    Assets::MakeMaterial(player.body.renderSettings, texture));
             
 
             player.SyncViewAndBody(view.camera);

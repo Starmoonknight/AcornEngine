@@ -76,9 +76,9 @@ namespace AcornData
     // Contains source information and initial values, not GPU resources.
     // Loading copies transform/appearance into a runtime render instance.
     //
-    // Textures are not described here yet. AddObject can receive a borrowed
-    // texture handle separately. A future file format should identify
-    // textures by path or asset name.
+    // TextureFilePath is the persistent source reference.
+    // During migration, main resolves it to a shared TextureId after loading.
+    // Runtime IDs and OpenGL object names are not saved here.
     struct SceneObjectDescription
     {
         Assets::ModelSource source;
@@ -169,24 +169,6 @@ struct SceneObject
 
 struct Scene
 {
-    // Owns uploaded geometry shared by instances in this scene.
-    // Declare before all scene-owned objects that borrow its models:
-    // members are destroyed in reverse declaration order.
-    //
-    // Clear the complete scene through Scene::Clear(), not by clearing
-    // this cache while instances still use its models.
-    //
-    /*
-    // Note to Self:    
-    //      Keep this member before objects:
-    //      C++ destroys members in reverse declaration order, so the cache
-    //      will be destroyed after the instances that refer to it.
-    // Second note: 
-    //      Might be moved out of scene if cache should keep object used in next 
-    //      scene instead of deleting everything on Scene switch. 
-    //      Might make a pointer instead later?  
-    */
-    
     // Borrowed application resources. Scene does not destroy these.
     // They must outlive every scene and preview using them.
     Assets::ModelCache& modelCache;
@@ -195,6 +177,17 @@ struct Scene
     
     // Identity of the shared engine default material.
     AcornData::MaterialId fallbackMaterial{};
+    
+    
+    // Material entities created exclusively for this scene's objects/players.
+    // Note to Self:  Never add shared asset materials or fallbackMaterial to this list.
+    std::vector<AcornData::MaterialId> privateMaterials;
+
+    // Store a material in Flecs and track responsibility for deleting it.
+    // Its referenced texture remains shared.
+    AcornData::MaterialId CreatePrivateMaterial(
+        const AcornData::Material& material);
+    
     
     
     // Fixed storage: body addresses remain stable while the Scene exists.
@@ -215,8 +208,9 @@ struct Scene
     std::deque<SceneObject> placedObjects;
     
     // Non-owning drawing registrations.
-    // May refer to placed objects or, later, bodies owned by players.
-    // Registration does not create an object or extend its lifetime.
+    // Borrowed pointers to placed-object instances and player-body instances.
+    // This list tells the renderer what to draw, it does not own the instances.
+    // Their owners must keep them alive and at stable addresses while registered.
     std::vector<AcornData::ModelInstance*> renderInstances;
     
     // Actual camera values owned by this scene.
@@ -251,15 +245,17 @@ struct Scene
           fallbackMaterial(defaultMaterial)
     {
     }
+
+    // Clear scene contents and delete the private material entities that were created.
+    // Shared assets remain alive. The borrowed Flecs world must outlive this scene.
+    ~Scene()
+    {
+        Clear();
+    }
     
-    
-    // Automatic member destruction releases scene-owned resources.
-    // Scene borrows the cache, application construction order controls its lifetime.
-    // A suitable OpenGL context must remain current during destruction.
-    //
-    // Copying is prohibited because borrowed registrations would otherwise
-    // still point into the original scene. Moving is also prohibited by
-    // this implementation; do not relocate a populated Scene.
+    // Scene contains pointers into its own object/player storage.
+    // Copying would leave those pointers referring to the original scene.
+    // Moving is also disabled so a populated Scene stays at a stable address.
     Scene(const Scene&) = delete;
     Scene& operator=(const Scene&) = delete;
     Scene(Scene&&) = delete;
@@ -358,3 +354,19 @@ bool LoadSceneFromDescription(
 
 // Note:    Code can still bypass intended usage rules for Scene's with objects.clear() or 
 //          modelCache.Clear() at the moment. Look into encapsulation improvements later. 
+
+
+
+
+
+// Note: Look into tick groups so that Scene.update can update all registered components / classes in 
+// the tick group order. Moving the DrawScene() into a tickgroup as well, something like:
+// - Pre physics
+// - During Physics         (and look into normal update VS fixed update handling)
+// - Post Physics 
+// - Post Update Work
+// 
+// or: 
+// - Update
+// - Fixed Update 
+// - Late Update 

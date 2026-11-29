@@ -35,6 +35,7 @@ namespace Assets
         return entity.try_get<T>();
     }
     
+    
     // Create a texture record in Flecs and return its identity.
     // This copies the record, not the GPU image.
     // The existing texture owner remains responsible for glDeleteTextures.
@@ -52,6 +53,7 @@ namespace Assets
         return {entity.id()};
     }
     
+    
     // Create an independent material record.
     // Its texture reference still points to the same shared texture.
     inline AcornData::MaterialId StoreMaterial(
@@ -62,6 +64,7 @@ namespace Assets
         (void)entity.set<AcornData::Material>(material);
         return {entity.id()};
     }
+    
     
     // Copy the model definition into Flecs and return its identity.
     // Nodes and slots are copied; referenced GPU geometry and materials
@@ -110,7 +113,10 @@ namespace Assets
     }
     
     
-    // application/session lookup for default model assets.
+    
+    // 	Lookup that reuses a default asset for cached geometry. It owns IDs, not geometry.
+    // 	
+    // Application/session lookup for default model assets.
     // This lookup is a cache of IDs, not a second asset owner.
     // Requires geometry cache to stay alive and not be cleared during the session.
     class FlatModelAssets
@@ -137,14 +143,10 @@ namespace Assets
             {
                 return found->second;
             }
+            
+            auto asset = MakeFlatModelAsset(geometry, name, fallback);
 
-            auto asset =
-                MakeFlatModelAsset(geometry, name, fallback);
-
-            std::string error;
-            if (!asset.Validate(error))
-                throw std::runtime_error(error);
-
+            // StoreModel validates before creating the asset entity.
             const auto id = StoreModel(world, asset);
             
             // Cache only the asset identity, Flecs owns the ModelAsset record.

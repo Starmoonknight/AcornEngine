@@ -130,8 +130,14 @@ namespace
 }
 
 
+AcornData::MaterialId Scene::CreatePrivateMaterial(const AcornData::Material& material)
+{
+    const AcornData::MaterialId id =
+        Assets::StoreMaterial(world, material);
 
-
+    privateMaterials.push_back(id);
+    return id;
+}
 
 
 SceneObject* Scene::AddObject(const AcornData::SceneObjectDescription& description, AcornData::TextureId texture)
@@ -150,10 +156,9 @@ SceneObject* Scene::AddObject(const AcornData::SceneObjectDescription& descripti
         description.source.filePath,
         fallbackMaterial);
     
-    // Legacy appearance belonged to each object, so preserve that
-    // independence by creating a material record for this placement.
-    const auto material = Assets::StoreMaterial(
-        world,
+    // Preserve this placement's independent appearance.
+    // Scene::Clear will delete the material entity.
+    const auto material = CreatePrivateMaterial(
         Assets::MakeMaterial(description.appearance, texture));
     
 
@@ -176,17 +181,31 @@ SceneObject* Scene::AddObject(const AcornData::SceneObjectDescription& descripti
 
 void Scene::Clear()
 {
-    // Remove borrowed addresses before destroying their targets.
+    // Remove borrowed references before resetting their targets.
     renderInstances.clear();
+    cameras.clear();
     
-    // temp-player cleanup 
+    // Remove the scene's runtime instances.        // Note, later look into making some kind of player state struct for scenes 
     players = {};
     playersReady = false;
     goalArmed = false;
-    
-    // Destroy runtime contents before releasing geometry they borrow.
-    cameras.clear();
     placedObjects.clear();
+
+    // No scene instances remain that use these private materials.
+    // Shared model assets, shared materials, textures, and GPU geometry
+    // are not owned by this list and remain alive.
+    for (const AcornData::MaterialId id : privateMaterials)
+    {
+        if (id.value == 0)
+            continue;
+
+        auto entity = world.entity(id.value);
+
+        if (entity.is_alive())
+            entity.destruct();
+    }
+
+    privateMaterials.clear();
         
     // Forget the previous level's metadata and starting state.
     settings = AcornData::SceneSettings{};

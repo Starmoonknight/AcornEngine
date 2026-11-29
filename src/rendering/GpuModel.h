@@ -14,9 +14,10 @@
 namespace AcornData
 {
     
-    // 	Owns uploaded geometry and draw information. 
-    // 	GPU handles and drawing metadata; The VAO, buffers, and draw information for one uploaded mesh
-    //      one successful load and upload per path and settings combination. ? 
+    // Owns one uploaded mesh's OpenGL vertex array and buffers,
+    // plus the metadata needed to draw it.
+    // Cannot be copied; moving transfers resource ownership.
+    // GPU resources must be released while an OpenGL context is current.
     struct GpuMesh
     {
         GLuint vao = 0;
