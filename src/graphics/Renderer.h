@@ -74,17 +74,22 @@ namespace Rendering
     
 
     // Draw one model instance through one camera.
-    // Resolves shared assets/materials/textures, evaluates node world matrices,
-    // and draws every node's parts using their effective material.
-    //    
+    // Resolves shared model, material, and texture records,
+    // evaluates node world matrices, and draws each node's parts.
+    //
+    // parentWorld places the coordinate frame containing model.transform.
+    // ECS callers supply the entity's world matrix.
+    // With an identity parent, model.transform is a world-space placement.
+    //
     // Does not advance animation or modify scene state.
-    // Note:  Currently recalculates matrices for each camera draw.
-    // Requires valid model structure and a current OpenGL context.
+    // Note:  Recalculates node matrices for each camera draw and changes OpenGL state.
+    // Requires valid asset structure, valid node overrides, live geometry, and a current OpenGL context.
     void DrawModel(
         flecs::world& world,
         const ShaderProgram& shader, 
         const CameraMatrices& viewMatrices, 
-        const AcornData::ModelInstance& model);
+        const AcornData::ModelInstance& model,
+        const glm::mat4& parentWorld = glm::mat4(1.0f));
     
     
     

@@ -2,7 +2,7 @@
 
 // Project headers
 #include "AcornMath.h"
-#include "rendering/Material.h"
+#include "Material.h"
 
 // Standard libraries 
 #include <cstddef>
@@ -81,20 +81,15 @@ namespace AcornData
         // and cannot detect a dangling geometry pointer.
         bool Validate(std::string& error) const;
 
-        // Calculate one world-space drawing matrix for every node.
-        // output[i] corresponds to nodes[i].
+        // Calculate one world-space drawing matrix for every node, output[i] corresponds to nodes[i].
+        // instanceWorld already combines entity placement and model-local placement.
+        // This function then applies the shared asset adjustment and node hierarchy.
         //
-        // instanceTransform places this particular model in the world.
-        // assetTransform adjusts the complete shared model.
-        // Each node's local transform places it relative to its parent.
-        //
-        // localOverrides must be empty or have exactly nodes.size() entries.
-        // A populated override replaces that node's default local transform.
-        //
-        // Requires a structurally valid asset with parents before children.
-        // Replaces output contents; does not change the asset or instance.
+        // localOverrides must be empty or contain one entry per node.
+        // Each populated override replaces that node's default local transform.
+        // Parents must precede children.
         void BuildNodeMatrices(
-            const Transform& instanceTransform,
+            const glm::mat4& instanceWorld,
             std::span<const std::optional<Transform>> localOverrides,
             std::vector<glm::mat4>& output) const;
     };

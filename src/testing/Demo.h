@@ -3,12 +3,12 @@
 
 // Project headers
 #include "AcornMath.h"
-#include "assets/ModelCache.h" 
-#include "rendering/Camera.h"
-#include "rendering/GpuModel.h"
-#include "rendering/Renderer.h"
-#include "rendering/RenderInstances.h"
-#include "rendering/Texture.h"
+#include "graphics/ModelCache.h" 
+#include "graphics/Camera.h"
+#include "graphics/GpuModel.h"
+#include "graphics/Renderer.h"
+#include "graphics/ModelInstance.h"
+#include "graphics/Texture.h"
 #include "Palette.h"
 
 
@@ -26,7 +26,6 @@ namespace AcornData
 }
 
 struct Scene;
-struct SceneObject;
 struct SceneCamera;
 
 namespace Demo
@@ -135,10 +134,26 @@ namespace Demo
     
     
     
+    // Run a compact model-hierarchy and scene-lifetime check.
+    // Borrows application services from the supplied scene.
+    // Does not change that scene's entities or cameras.
+    // Requires a current OpenGL context.
+    bool RunModelChecks(Scene& applicationScene);
     
-    // Create player bodies using shared model assets and texture records.
-    // Body appearance is converted to a private material after all initial
-    // player-specific settings have been assigned.
+    
+    // Temporary visual test for the named car's generated flat mesh nodes.
+    // Replaces this instance's node overrides; does not edit the shared asset.
+    // Call once per frame before drawing.
+    void AnimateNodeSeparation(Scene& scene, float timeSeconds);
+    
+    
+    
+    
+    // Create two scene-owned player entities from the retained starting poses.
+    // Uses shared model geometry and scene-owned private materials.
+    // Binds each player to its input slot and scene camera.
+    // Requires a freshly loaded scene with two cameras.
+    // A model-load failure clears the partially constructed scene.
     bool CreatePlayers(
         Scene& scene,
         AcornData::TextureId texture,

@@ -1,7 +1,7 @@
 #pragma once
 
 // Project headers
-#include "assets/CpuMeshData.h"
+#include "CpuMeshData.h"
 
 // Standard library
 #include <vector>                       // Mesh data and temporary OBJ attribute lists

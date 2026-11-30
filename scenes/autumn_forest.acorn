@@ -1,4 +1,4 @@
-version 1
+version 2
 scene "Autumn Forest"
 id 0
 background 0.449999988 0.550000012 0.649999976
@@ -618,6 +618,10 @@ flags 1 1 1 1
 tint 1 0.75
 
 object "models/sportsCar/sportsCar.obj"
+name "ECS loading check"
+visual_position 0 1 0
+visual_rotation 0 0 0
+visual_scale 0.5 0.5 0.5
 import assimp 0 0
 position -11.5406895 -10 -20.7232056
 rotation 0 98.2280731 0
@@ -628,6 +632,7 @@ flags 1 1 0 1
 tint 1 0
 
 object "models/sportsCar/sportsCar.obj"
+name "Node separation test"
 import assimp 0 0
 position -4.64218712 -10 5.00714874
 rotation 0 175.671722 0

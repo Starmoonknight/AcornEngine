@@ -1,19 +1,18 @@
 ﻿#pragma once
 
-
-
 // Project headers
-#include "assets/AssetRecords.h"
-#include "assets/ModelCache.h"
-#include "rendering/Camera.h"
-#include "rendering/RenderInstances.h"
-#include "testing/Player.h"
+#include "ecs/Components.h"
+#include "graphics/AssetAccess.h"
+#include "graphics/ModelCache.h"
+#include "graphics/Camera.h"
+#include "graphics/ModelInstance.h"
+#include "input/InputContext.h"
 #include "Palette.h"
 
 // Standard library
 #include <array>
-#include <deque>
 #include <filesystem>
+#include <unordered_map>
 #include <string>
 #include <vector>
 
@@ -72,20 +71,24 @@ namespace AcornData
     };
 
     
-    // Instructions for creating one placed model.
-    // Contains source information and initial values, not GPU resources.
-    // Loading copies transform/appearance into a runtime render instance.
-    //
-    // TextureFilePath is the persistent source reference.
-    // During migration, main resolves it to a shared TextureId after loading.
-    // Runtime IDs and OpenGL object names are not saved here.
+    // Serializable construction data for one placed model.
+    // World placement and local visual placement are stored separately.
+    // Asset paths are saved; runtime entity IDs and GPU handles are not.
     struct SceneObjectDescription
     {
-        Assets::ModelSource source;
-        Transform transform; 
-        ModelRenderSettings appearance;
+        // Display label. An empty label falls back to the model path.
+        std::string name;
         
+        Assets::ModelSource source;
+        
+        // Main world-space placement of the entity.
+        Transform transform; 
+        
+        ModelRenderSettings appearance;
         std::string textureFilePath;
+        
+        // Model placement relative to the entity's world transform.
+        Transform visualTransform;
     };
 
     // Description of a level before it is instantiated.
@@ -143,28 +146,19 @@ struct SceneCamera
     float orbitAngleDegrees = 0.0f;
     
     
-    // temp-player code to skip rendering the player this camera is attached to 
-    // Borrowed pointer. Skip this instance only when drawing this view.
-    const AcornData::ModelInstance* hiddenInstance = nullptr;
+    // Skip this entity when drawing through this camera.
+    // Used to hide the player's own body in first-person view.
+    // Zero means no entity is hidden.
+    // NOTE:  Find better way to do this later like masks, or make it list temporarily, to allow more ignored objects 
+    flecs::entity_t hiddenEntity = 0;
 };
 
 
 
-// One placed model owned by Scene::placedObjects, this is a runtime placement.
-struct SceneObject
-{
-    // Model path and import settings retained for reconstruction.
-    // Does not currently describe the borrowed texture.
-    Assets::ModelSource source;
-    
-    // Current placement, appearance, and borrowed resource references.
-    // Stored by value: destroying SceneObject destroys this instance.
-    // GPU geometry belongs to the application’s model cache.
-    // The texture, if any, belongs to an external owner.
-    AcornData::ModelInstance instance;
-};
 
-
+// Loaded texture records indexed by the paths stored in scene descriptions.
+using SceneTextureLookup =  
+    std::unordered_map<std::string, AcornData::TextureId>;
 
 
 struct Scene
@@ -175,9 +169,9 @@ struct Scene
     flecs::world& world;
     Assets::FlatModelAssets& flatModels;
     
+    
     // Identity of the shared engine default material.
     AcornData::MaterialId fallbackMaterial{};
-    
     
     // Material entities created exclusively for this scene's objects/players.
     // Note to Self:  Never add shared asset materials or fallbackMaterial to this list.
@@ -189,29 +183,17 @@ struct Scene
         const AcornData::Material& material);
     
     
+    // Root entity whose children belong to this scene.
+    // Created on the first placed-object insertion.
+    // Clear destroys this root and its children.
+    flecs::entity_t ownedSceneRoot = 0;
+
+    // Scene root selected for drawing.
+    // Normally equals ownedSceneRoot.
+    // Carousel layout copies borrow this ID without owning its entities.
+    flecs::entity_t renderSceneRoot = 0;
     
-    // Fixed storage: body addresses remain stable while the Scene exists.
-    std::array<Player, 2> players{};
-    bool playersReady = false;
     
-    // Allows one completion report after players enter the goal.
-    // Starts false after loading. Becomes true when all active players
-    // are outside the goal, then becomes false when entry is reported.
-    // Spawning inside the goal therefore does not immediately finish it.
-    bool goalArmed = false;
-    
-    
-    // Owns static/placed objects and their render instances.
-    // Appending preserves existing object addresses.
-    // This design currently supports appending and clearing the whole
-    // collection. Middle erasure can invalidate other object addresses.
-    std::deque<SceneObject> placedObjects;
-    
-    // Non-owning drawing registrations.
-    // Borrowed pointers to placed-object instances and player-body instances.
-    // This list tells the renderer what to draw, it does not own the instances.
-    // Their owners must keep them alive and at stable addresses while registered.
-    std::vector<AcornData::ModelInstance*> renderInstances;
     
     // Actual camera values owned by this scene.
     // Clear or vector reallocation can invalidate camera references.
@@ -229,6 +211,16 @@ struct Scene
     
     // Runtime goal location used by the goal-completion check.
     glm::vec3 goalPosition{0.0f};
+    
+    // True after both player entities and their camera bindings are created.
+    bool playersReady = false;
+    
+    // Allows one completion report after players enter the goal.
+    // Starts false after loading. Becomes true when all active players
+    // are outside the goal, then becomes false when entry is reported.
+    // Spawning inside the goal therefore does not immediately finish it.
+    bool goalArmed = false;
+    
     
     
     
@@ -253,43 +245,45 @@ struct Scene
         Clear();
     }
     
-    // Scene contains pointers into its own object/player storage.
-    // Copying would leave those pointers referring to the original scene.
-    // Moving is also disabled so a populated Scene stays at a stable address.
+    // Scene owns an ECS root and private material records.
+    // Copying those ownership IDs would create competing owners.
+    // Copying and moving remain disabled.
     Scene(const Scene&) = delete;
     Scene& operator=(const Scene&) = delete;
     Scene(Scene&&) = delete;
     Scene& operator=(Scene&&) = delete;
     
     
-    // Load/reuse geometry, resolve its default model asset, and create a
-    // scene-owned instance with a private material converted from description.
-    //
-    // texture identifies a shared Texture record; zero means none assigned.
-    // 
-    // Returns nullptr when geometry loading fails.
-    // The returned object survives appends, but not Clear()/scene destruction.
-    // Requires a current OpenGL context if geometry must be uploaded.
-    SceneObject* AddObject(
+    
+    // Create a scene-owned ECS entity using shared model geometry.
+    // Stores world placement, visual data, name, membership, and model source.
+    // Returns an empty entity handle if geometry loading fails.
+    flecs::entity AddObject(
         const AcornData::SceneObjectDescription& description,
         AcornData::TextureId texture = {});
     
     
-    // Adds an existing instance to the drawing list.
-    // Ignores null and duplicate addresses. Does not take ownership.
-    // The owner must keep the instance at a valid address while registered.
-    void RegisterRenderInstance(AcornData::ModelInstance* model); 
+    // Enable or disable the second player's input, body, and camera.
+    // The first player remains active.
+    void SetMultiplayerEnabled(bool enabled);
+
+    // Follow player world positions and authoritative quaternion orientations.
+    // Eye offsets are rotated but are not scaled by entity or visual scale.
+    // Does not move players or modify their local visual transforms.
+    //
+    // NOTE:    This is only a temp funciton. The scene should not need to know every camera-following behavior.
+    //          Later the update/tick/schedule needs to be a thing, 
+    //          Scheduling: ensure camera updates happen after movement and before rendering.
+    //          And any Camera behavior: determine where a camera goes, what it follows, and how it responds, is separate.
+    //          Also so that it is not hard coded one player = one camera. 
+    void SyncPlayerCameras();
     
-    // Removes all registrations of this address.
-    // Does not destroy the instance or release its resources.
-    // Unregister before destroying an individually owned instance.
-    void UnregisterRenderInstance(AcornData::ModelInstance* model);
     
     
-    // Remove scene-owned instances and borrowed render registrations.
-    // Destroy scene-owned runtime contents.
-    // Shared geometry and asset records remain alive in application-owned storage.
-    // Previously returned SceneObject pointers become invalid.
+    // Delete runtime entities, including players, before their private materials.
+    // Reset cameras, metadata, and player readiness.
+    // Shared assets and application-owned GPU geometry remain alive.
+    //
     //  Note:   If I get any event system up and running maybe make this an event 
     //          so other scripts can know when pointers are stale? 
     void Clear();
@@ -316,33 +310,34 @@ struct Scene
         bool skipGameplay);
     
     
-    // Clears the framebuffer and draws registered instances through each
-    // enabled camera with a valid viewport. 
-    // Does not advance gameplay.
-    // Uses each camera's background color and calculated matrices.
-    // Changes OpenGL state; disables scissor testing before returning.
-    // Note: Model matrices are currently recalculated for each camera.
+    // Clear the framebuffer and draw scene contents through each enabled camera.
+    // Configures each view's viewport, scissor rectangle, and background.
+    // Does not update gameplay. Disables scissor testing before returning.
+    // Note:    Model matrices are currently recalculated for each camera.
     void DrawScene(const ShaderProgram& shader);
+    
+    
+    // Draw scene contents through one camera without changing viewports or clearing.
+    // Used by ordinary scene drawing and carousel drawing.
+    void DrawModelsForCamera(
+        const ShaderProgram& shader,
+        const Rendering::CameraMatrices& matrices,
+        const SceneCamera& sceneCamera) const;
     
 };
 
 
 
 
-// Replaces destination with a runtime scene built from description.
-// Uses two scene-owned cameras as temporary player viewpoints.
-// Objects are currently created without textures.
-//
-// Reported model-load failure clears the partial scene and returns false;
-// the previous scene is not restored. 
-// Allocation exceptions are not converted into false.
-//
-// description must remain valid throughout the call.
-// Requires a suitable current OpenGL context.
-// Call ConfigureSceneViewports afterward, before drawing.
+
+// Replace destination with entities created from the description.
+// Resolve texture paths before creating each entity's private material.
+// A missing texture retains the renderer's missing-texture diagnostic.
+// A reported model-load failure clears the partially loaded scene.
 bool LoadSceneFromDescription(
     Scene& destination,
-    const AcornData::SceneDescription& description);
+    const AcornData::SceneDescription& description,
+    const SceneTextureLookup& textures);
 
 
 
@@ -352,9 +347,25 @@ bool LoadSceneFromDescription(
 
 
 
-// Note:    Code can still bypass intended usage rules for Scene's with objects.clear() or 
-//          modelCache.Clear() at the moment. Look into encapsulation improvements later. 
 
+
+
+// Note:    
+//          Future encapsulation: protect scene ownership IDs and private-material lists.
+//          Clearing the model cache while live assets borrow its geometry is invalid.
+
+
+
+
+// Note:    
+//          Need to distinguish a scene being played in editor VS being edited for saving. 
+//          Saving scene = saving all current placements, and cannot save during editor-runtime playmode? 
+
+
+
+// Note:    
+//          Remove camera from scene automatically, there should be an editor viewport camera for editing. 
+//          And something for PlayerCameraManager, but that will probably be created / managed by PlayerController 
 
 
 

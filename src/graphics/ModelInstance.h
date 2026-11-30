@@ -3,7 +3,7 @@
 // Project headers
 #include "AcornMath.h"
 #include "Material.h"
-#include "assets/Model.h"
+#include "ModelAsset.h"
 
 // Standard library 
 #include <optional>
@@ -59,9 +59,10 @@ namespace AcornData
     {
         ModelAssetId asset{};
         
-        // World placement of this instance.
-        // This value will move into scene ECS component storage later.
-        Transform transform{};  
+        // Visual placement relative to the parent supplied to DrawModel.
+        // Scene rendering supplies the entity's world transform.
+        // Local scale and facing corrections do not change the entity's pose.
+        Transform transform{};
         
         MaterialId wholeMaterialOverride{};
         

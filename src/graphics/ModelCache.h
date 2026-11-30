@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 // Project headers
-#include "rendering/GpuModel.h"
+#include "GpuModel.h"
 
 // Standard library
 #include <deque>

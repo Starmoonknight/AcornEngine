@@ -1,8 +1,8 @@
 #pragma once
 
 // Project headers
-#include "Model.h"
-#include "rendering/RenderInstances.h"
+#include "ModelAsset.h"
+#include "ModelInstance.h"
 
 // Standard libraries
 #include <unordered_map>

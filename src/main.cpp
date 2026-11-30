@@ -1,19 +1,20 @@
 // Project headers
-#include "assets/SceneFile.h"
-#include "rendering/Camera.h"
-#include "rendering/OpenGLErrors.h"
-#include "rendering/Renderer.h"
-#include "rendering/ShaderProgram.h" 
-#include "rendering/Texture.h"
-#include "SceneManager.h"
+#include "graphics/AssetAccess.h"
+#include "graphics/Camera.h"
+#include "graphics/OpenGLErrors.h"
+#include "graphics/Renderer.h"
+#include "graphics/ShaderProgram.h" 
+#include "graphics/Texture.h"
+#include "input/InputContext.h"
+#include "input/InputSystem.h"
+#include "scene/Scene.h"
+#include "scene/SceneFile.h"
+#include "scene/ScenePersistence.h"
 #include "testing/CarouselDemo.h"
 #include "testing/Demo.h"
-#include "Utility/InputSystem.h"
-#include "Utility/InputContext.h"
 
 // Standard library
 #include <array>
-#include "assets/AssetRecords.h"
 #include <cassert>      // assert 
 #include <chrono>       // For measuring application load time 
 #include <cmath>        // Scalar math for geometry and animation
@@ -258,6 +259,7 @@ int main(int argc, char **argv) {
         // The run configuration must start the program in the asset root        
         const std::filesystem::path projectRoot = std::filesystem::current_path(); 
         
+        
         // Application-owned resources survive individual scene changes.
         // Declaration order gives reverse destruction:
         // scene -> lookup -> world -> geometry cache. 
@@ -355,8 +357,11 @@ int main(int argc, char **argv) {
 
             {"textures/cobblestone_floor_07_diff_4k.jpg",
                 Assets::StoreTexture(world,
-                    {cobblestoneTexture,
-                     "textures/cobblestone_floor_07_diff_4k.jpg"})}
+                    {cobblestoneTexture, "textures/cobblestone_floor_07_diff_4k.jpg"})}, 
+            
+            {"models/lpshead/rendered.jpg",
+                Assets::StoreTexture(world, 
+                    {ipsheadTexture, "models/lpshead/rendered.jpg"})}
         };
         
         
@@ -400,36 +405,6 @@ int main(int argc, char **argv) {
         
         
         
-        /*  TEMPORARY EXPORT: run once, then remove this block.
-        
-        // Save the retained scene description loaded from the file.
-        // This does not collect current object transforms, material changes,
-        // or moving player positions from the runtime scene.
-        
-        // Temporary code to make scenes and save them as files
-        const std::array<std::filesystem::path, 6> scenePaths{
-            "scenes/basic_01.acorn",
-            "scenes/basic_02.acorn",
-            "scenes/basic_03.acorn",
-            "scenes/autumn_forest.acorn",
-            "scenes/teapot_space.acorn",
-            "scenes/basalt_gallery.acorn"
-        };
-        
-        const auto oldScenes = Demo::MakeDemoScenes();
-        
-        const std::array<AcornData::SceneDescription, 6> sceneDescriptions{
-            oldScenes[0], 
-            oldScenes[1], 
-            oldScenes[2], 
-            Demo::ForestScene::Build(),
-            Demo::TeapotScene::Build(), 
-            Demo::PillarScene::Build()
-        };
-        */ 
-        
-        
-        
         
         // current scene data file paths
         const std::array<std::filesystem::path, 6> scenePaths{
@@ -441,8 +416,8 @@ int main(int argc, char **argv) {
             "scenes/basalt_gallery.acorn"
         };
         
-        // Filled from saved files when a scene is selected.
-        // Keep the descriptions so F5 can write the loaded starting data.
+        // Descriptions parsed when loading original or exported scene files.
+        // Saving collects current ECS data separately through ScenePersistence.
         std::array<AcornData::SceneDescription, 6> sceneDescriptions{};
         
         
@@ -451,27 +426,35 @@ int main(int argc, char **argv) {
         std::size_t currentSceneIndex = 0;
         bool multiplayerEnabled = true;
 
-        auto switchScene = [&](std::size_t index) -> bool
+        auto switchScene = [&](
+            std::size_t index,
+            const std::filesystem::path& overridePath =
+                std::filesystem::path{}) -> bool
         {
             if (index >= scenePaths.size())
                 return false;
+            
+            const auto& loadPath = 
+                overridePath.empty() ? scenePaths[index] : overridePath;
 
             // Parse first. A malformed/missing file must not clear the
             // currently active runtime scene.
             std::string parseError;
 
             if (!SceneFile::Read(
-                    scenePaths[index],
-                    sceneDescriptions[index],
-                    parseError))
+                loadPath,
+                sceneDescriptions[index],
+                parseError))
             {
                 std::cerr << "[Scene] " << parseError << '\n';
                 return false;
             }
-
+            
             // Parsing succeeded: now replace the runtime scene.
             bool loaded = LoadSceneFromDescription(
-                activeScene, sceneDescriptions[index]);
+                activeScene,
+                sceneDescriptions[index],
+                sceneTextures);
 
             if (loaded)
             {
@@ -498,47 +481,12 @@ int main(int argc, char **argv) {
 
             currentSceneIndex = index;
 
-            // when multiplayer is disabled, deactivate the second player parts 
-            activeScene.cameras[1].enabled = multiplayerEnabled;
-            activeScene.players[1].body.renderSettings.visible =
-                multiplayerEnabled;
+            // Apply the application's multiplayer setting to the new players,
+            // when multiplayer is disabled, deactivate the second player parts.  
+            activeScene.SetMultiplayerEnabled(multiplayerEnabled);
             
             
             
-            // Temporary demo texture assignment.
-            // The texture is owned by main and remains alive across scene switches.
-            const auto& descriptions = sceneDescriptions[index].objects;
-
-            // LoadSceneFromDescription adds placed objects in description order.
-            // Player bodies are separate and do not enter placedObjects.
-            for (std::size_t i = 0; i < descriptions.size(); ++i)
-            {
-                const std::string& path = descriptions[i].textureFilePath;
-                auto& instance = activeScene.placedObjects[i].instance;
-
-                AcornData::TextureId texture{};
-
-                if (!path.empty())
-                {
-                    const auto found = sceneTextures.find(path);
-
-                    if (found != sceneTextures.end())
-                        texture = found->second;
-                    else
-                        std::cerr << "[Texture] No loaded texture for: " << path << '\n';
-                }
-                
-                // AddObject created this instance's private material.
-                // Replace its values after resolving the saved texture path.
-                // Keep textureExpected so failed requests still display diagnostics.
-                auto materialEntity =
-                    world.entity(instance.wholeMaterialOverride.value);
-
-                (void)materialEntity.set<AcornData::Material>(
-                    Assets::MakeMaterial(instance.renderSettings, texture));
-            }            
-            
-
             glfwSetWindowTitle(window, activeScene.name.c_str());
             return true;
         };
@@ -551,13 +499,20 @@ int main(int argc, char **argv) {
                   << std::filesystem::current_path().string()
                   << '\n';
 
-        if (!switchScene(0))
+        
+        // select startup scene with the index in switchScene here. For testing the RunModelChecks on different scenes
+        if (!switchScene(4))
         {
             std::cerr
                 << "[Startup] Initial scene failed to load. "
                 << "Use keys 1-6 to retry or select another scene.\n";
         }
         
+        // Development verification: run once after asset services are ready.
+        if (!Demo::RunModelChecks(activeScene))
+        {
+            std::cerr << "[Model check] One or more checks failed.\n";
+        }
         
         
         
@@ -683,11 +638,27 @@ int main(int argc, char **argv) {
             
             if (actions.requestedScene.has_value())
             {
-                switchScene(*actions.requestedScene);
+                if (switchScene(*actions.requestedScene))
+                {
+                    clock.Reset(glfwGetTime());
+                    deltaTime = 0.0f;
+                    switchedThisFrame = true;
+                }
+            }
+            else if (actions.reloadSavedScene)
+            {
+                const auto savePath =
+                    std::filesystem::path("saved_scenes")
+                    / scenePaths[currentSceneIndex].filename();
 
-                clock.Reset(glfwGetTime());
-                deltaTime = 0.0f;
-                switchedThisFrame = true;
+                if (switchScene(currentSceneIndex, savePath))
+                {
+                    clock.Reset(glfwGetTime());
+                    deltaTime = 0.0f;
+                    switchedThisFrame = true;
+
+                    std::cout << "[Load] " << savePath.string() << '\n';
+                }
             }
             
             
@@ -723,29 +694,19 @@ int main(int argc, char **argv) {
             
             if (actions.saveScene && scene.playersReady)
             {
-                std::error_code directoryError;
-                std::filesystem::create_directories("scenes", directoryError);
+                const auto savePath =
+                    std::filesystem::path("saved_scenes")
+                    / scenePaths[currentSceneIndex].filename();                
 
-                if (directoryError)
+                std::string error;
+
+                if (ScenePersistence::SaveLevel(scene, savePath, error))
                 {
-                    std::cerr << "[Save] " << directoryError.message() << '\n';
+                    std::cout << "[Save] " << savePath.string() << '\n';
                 }
                 else
                 {
-                    std::string error;
-
-                    if (SceneFile::Write(
-                            scenePaths[currentSceneIndex],
-                            sceneDescriptions[currentSceneIndex],
-                            error))
-                    {
-                        std::cout << "[Save] "
-                                  << scenePaths[currentSceneIndex].string() << '\n';
-                    }
-                    else
-                    {
-                        std::cerr << "[Save] " << error << '\n';
-                    }
+                    std::cerr << "[Save] " << error << '\n';
                 }
             }
             
@@ -804,6 +765,17 @@ int main(int argc, char **argv) {
             
             Rendering::ApplyRenderSettings(renderSettings);
 
+            
+            
+            // --------- TEMP testing model node transforms --------- 
+            
+            // TEMP: animate the named car once, before any camera draws it.
+            Demo::AnimateNodeSeparation(
+                scene,
+                static_cast<float>(glfwGetTime()));
+            
+            
+            
             
             
             // --------- Draw using normal or carousel rendering --------- 

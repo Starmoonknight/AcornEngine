@@ -1,7 +1,7 @@
-#include "Model.h"
+#include "ModelAsset.h"
 
 // Project headers
-#include "rendering/GpuModel.h"
+#include "GpuModel.h"
 
 // Standard libraries 
 #include <cassert>
@@ -67,7 +67,7 @@ namespace AcornData
 
     
     void ModelAsset::BuildNodeMatrices(
-        const Transform& instanceTransform,
+    const glm::mat4& instanceWorld,
         std::span<const std::optional<Transform>> localOverrides, 
         std::vector<glm::mat4>& output) const
     {
@@ -80,10 +80,11 @@ namespace AcornData
         output.resize(nodes.size());
 
         // With the column-vector convention the rightmost matrix acts first:
-        // apply the shared asset adjustment, then place this instance.
+        //
+        // Apply the asset adjustment within the instance's world placement.
+        // instanceWorld already includes entity and visual-local placement.
         const glm::mat4 modelWorld =
-            AcornMath::BuildModelMatrix(instanceTransform) *
-            AcornMath::BuildModelMatrix(assetTransform);
+            instanceWorld * AcornMath::BuildModelMatrix(assetTransform);
         
         // Parents precede children, so each parent's result is already ready.
         // part world matrix =

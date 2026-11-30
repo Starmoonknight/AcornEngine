@@ -2,8 +2,8 @@
 
 
 // Project headers
-#include "SceneManager.h"
-#include "rendering/Renderer.h"
+#include "graphics/Renderer.h"
+#include "scene/Scene.h"
 
 // Standard library
 #include <algorithm>
@@ -291,12 +291,7 @@ namespace
         // DrawModel handles per-instance visibility.
         // No model or camera animation is advanced here: a camera may
         // need two visible copies, but the world still updates only once.
-        for (const AcornData::ModelInstance* model : scene.renderInstances)
-        {
-            // sceneCamera.hiddenInstance is temp-player code, to hide player from its own camera 
-            if (model != nullptr && model != sceneCamera.hiddenInstance)
-                Rendering::DrawModel(scene.world, shader, matrices, *model);
-        }
+        scene.DrawModelsForCamera(shader, matrices, sceneCamera);
     }
     
     
@@ -356,8 +351,9 @@ namespace Demo
             ESplitScreenSettings_Extra_Carousel::CarouselGridSplit)
         {
             
-            // Temporary camera/layout copy.
-            // Borrows application assets and the original scene's render instances.
+            // Temporary camera/layout copy used by the carousel.
+            // Draws the original scene's objects with rearranged viewports.
+            // Borrows renderSceneRoot, owns no ECS scene root or private materials.
             // Destroying this preview does not clear shared geometry or asset records.
             Scene preview{
                 scene.modelCache,
@@ -367,8 +363,9 @@ namespace Demo
             };
             preview.cameras = scene.cameras;
             preview.settings = scene.settings;
-            preview.renderInstances = scene.renderInstances;
             preview.settings.splitScreen = AcornData::ESplitScreenSettings::GridSplit;
+            // Borrow the drawing selection, not ownership of its entities.
+            preview.renderSceneRoot = scene.renderSceneRoot;
 
             // Rebuild the original grid every frame, then apply the shift
             // derived from phase. This avoids accumulating permutations.
@@ -381,6 +378,7 @@ namespace Demo
             return;
         }
 
+        
         // For the two remaining valid enum values:
         //   true  -> side-by-side strips traveling right
         //   false -> stacked strips traveling down
@@ -388,8 +386,9 @@ namespace Demo
             settings.layout ==
             ESplitScreenSettings_Extra_Carousel::CarouselVerticalSplit;
 
-        // Temporary camera/layout copy.
-        // Borrows application assets and the original scene's render instances.
+        // Temporary camera/layout copy used by the carousel.
+        // Draws the original scene's objects with rearranged viewports.
+        // Borrows renderSceneRoot, owns no ECS scene root or private materials.
         // Destroying this preview does not clear shared geometry or asset records.
         Scene preview{
             scene.modelCache,
@@ -399,10 +398,11 @@ namespace Demo
         };
         preview.cameras = scene.cameras;
         preview.settings = scene.settings;
-        preview.renderInstances = scene.renderInstances;
 
         preview.settings.splitScreen =
             moveSideways ? AcornData::ESplitScreenSettings::VerticalSplit : AcornData::ESplitScreenSettings::HorizontalSplit;
+        // Borrow the drawing selection, not ownership of its entities.
+        preview.renderSceneRoot = scene.renderSceneRoot;
 
         // Reuse the normal strip layout to obtain sizes and starting
         // positions. Enabled cameras divide the available area.

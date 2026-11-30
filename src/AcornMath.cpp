@@ -9,14 +9,23 @@
           
 
 
-namespace
+
+namespace AcornMath
 {
     
-    // Returns true when every component is a finite number.
-    // Rejects infinity and NaN ("not a number").
+    
     bool IsFinite(const glm::vec3& value)
     {
-        return std::isfinite(value.x) && std::isfinite(value.y) && std::isfinite(value.z);
+        return std::isfinite(value.x)
+            && std::isfinite(value.y)
+            && std::isfinite(value.z);
+    }
+
+    bool IsUnitValueInterval(float value)
+    {
+        return std::isfinite(value)
+            && value >= 0.0f
+            && value <= 1.0f;
     }
 
     // Returns a unit-length quaternion suitable for rotation calculations.
@@ -45,13 +54,8 @@ namespace
         return glm::normalize(value);
     }
     
-}
 
 
-
-namespace AcornMath
-{
-    
     glm::quat MakeOrientationXYZ(const glm::vec3& rotationDegrees)
     {
         assert(IsFinite(rotationDegrees));

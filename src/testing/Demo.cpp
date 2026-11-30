@@ -2,9 +2,9 @@
 
 // Project headers
 #include "AcornMath.h"
-#include "rendering/Camera.h"
-#include "rendering/ShaderProgram.h"
-#include "SceneManager.h"
+#include "graphics/Camera.h"
+#include "graphics/ShaderProgram.h"
+#include "scene/Scene.h"
 
 // Standard library
 #include <algorithm>
@@ -397,7 +397,7 @@ namespace Demo
         const glm::vec3& target,
         float angleDegrees,
         glm::vec3 startingOffset)
-   {
+    {
        const glm::mat4 orbitRotation = glm::rotate(
            glm::mat4(1.0f),
            glm::radians(angleDegrees),
@@ -413,12 +413,12 @@ namespace Demo
            glm::vec3(0.0f, 1.0f, 0.0f));
 
        assert(aimed);
-   }
+    }
     
     
     // later move to camera arm, when that exists  
     void UpdateOrbitingCamera(SceneCamera& camera, float deltaTime)
-   {
+    {
        constexpr float orbitDegreesPerSecond = 20.0f;
 
        camera.orbitAngleDegrees = std::fmod(
@@ -431,7 +431,7 @@ namespace Demo
            camera.target,
            camera.orbitAngleDegrees,
            camera.startingOffset);
-   }
+    }
 
     
     void UpdateCameraPos(
@@ -439,103 +439,103 @@ namespace Demo
     Rendering::CameraData& cameraData,
     float speedUnitsPerSecond,
     float deltaTime)
-   {
-       const float distance = speedUnitsPerSecond * deltaTime;
-
-       if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
-       {
-           cameraData.TranslateLocalZ(-distance); // Forward
-       }
-
-       if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
-       {
-           cameraData.TranslateLocalZ(distance); // Backward
-       }
-
-       if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
-       {
-           cameraData.TranslateLocalX(-distance); // Left
-       }
-
-       if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
-       {
-           cameraData.TranslateLocalX(distance); // Right
-       }
-   }
-    
-
-    bool CreatePlayers(Scene& scene, AcornData::TextureId texture, const std::string& filePath)
     {
-        if (scene.cameras.size() != scene.players.size())
-            return false;
+        const float distance = speedUnitsPerSecond * deltaTime;
 
-        Assets::ModelSource source;
-        source.filePath = filePath; 
-        source.importSettings.importer = Assets::EModelImporter::Assimp;
-
-        const auto* geometry = scene.modelCache.GetOrLoad(source);
-
-        if (geometry == nullptr)
-            return false;
-
-        for (std::size_t i = 0; i < scene.players.size(); ++i)
+        if (glfwGetKey(window, GLFW_KEY_I) == GLFW_PRESS)
         {
-            Player& player = scene.players[i];
-            SceneCamera& view = scene.cameras[i];
-
-            player.cameraIndex = i;
-            player.position = scene.playerStarts[i].position;
-
-            view.camera.SetRotationDegrees(
-                scene.playerStarts[i].rotationDegrees);
-
-            player.orientation = view.camera.orientation;
-            
-            player.body.transform.scale = glm::vec3(0.5f, 1.0f, 0.5f);
-            player.body.renderSettings.textureExpected = texture.value != 0;
-            
-            // 1. Select the shared model asset.
-            player.body.asset = scene.flatModels.GetOrCreate(
-                scene.world,
-                *geometry,
-                source.filePath,
-                scene.fallbackMaterial);
-           
-            // 2. Set transform and render settings.
-            player.modelOrientationCorrection = glm::angleAxis(
-                glm::radians(180.0f), 
-                glm::vec3(0.0f, 1.0f, 0.0f));
-            
-            player.body.renderSettings.lightingRequested = true;
-            
-            if (i == 0)
-            {
-                player.body.renderSettings.overrideColor = true;
-                player.body.renderSettings.tintColor = Palette::orange;
-                player.body.renderSettings.tintAlpha = 1.0f;
-                player.body.renderSettings.tintTextureAlpha = 1.0f;
-            }
-            else if (i == 1)
-            {
-                player.body.renderSettings.overrideColor = true;
-                player.body.renderSettings.tintColor = Palette::blue;
-                player.body.renderSettings.tintAlpha = 1.0f;
-                player.body.renderSettings.tintTextureAlpha = 1.0f;
-            }
-            
-            // 3. Capture the completed orange/blue appearance in a scene-owned material.
-            player.body.wholeMaterialOverride = 
-                scene.CreatePrivateMaterial(
-                    Assets::MakeMaterial(player.body.renderSettings, texture));
-            
-
-            player.SyncViewAndBody(view.camera);
-
-            scene.RegisterRenderInstance(&player.body);
-            view.hiddenInstance = &player.body;
+            cameraData.TranslateLocalZ(-distance); // Forward
         }
 
+        if (glfwGetKey(window, GLFW_KEY_K) == GLFW_PRESS)
+        {
+            cameraData.TranslateLocalZ(distance); // Backward
+        }
+
+        if (glfwGetKey(window, GLFW_KEY_J) == GLFW_PRESS)
+        {
+            cameraData.TranslateLocalX(-distance); // Left
+        }
+
+        if (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS)
+        {
+            cameraData.TranslateLocalX(distance); // Right
+        }
+    }
+    
+    
+    
+    bool CreatePlayers(Scene& scene, AcornData::TextureId texture, const std::string& filePath)
+    {
+        // This function initializes a freshly loaded scene once.
+        if (scene.playersReady ||
+            scene.cameras.size() != scene.playerStarts.size())
+        {
+            return false;
+        }
+        
+        
+        for (std::size_t i = 0; i < scene.playerStarts.size(); ++i)
+        {
+            const auto& start = scene.playerStarts[i];
+            
+            AcornData::SceneObjectDescription description;
+            description.source.filePath = filePath;
+            description.source.importSettings.importer = Assets::EModelImporter::Assimp;
+            
+            // Main world pose. The default scale is one.
+            description.transform.position = start.position;
+            description.transform.rotationDegrees = start.rotationDegrees;
+            
+            // Set appearance before AddObject creates the private material.
+            description.appearance.textureExpected = texture.value != 0;
+            description.appearance.lightingRequested = true;
+            description.appearance.overrideColor = true;
+            description.appearance.tintColor =
+                i == 0 ? Palette::orange : Palette::blue;
+            description.appearance.tintAlpha = 1.0f;
+            description.appearance.tintTextureAlpha = 1.0f;
+            
+            auto entity = scene.AddObject(description, texture);
+            
+            if (!entity)
+            {
+                // Current loading policy: no partial level, if a model fails the scene fails.  // NOTE: make application settings with this as the strict success setting option 
+                scene.Clear();
+                return false;
+            }
+            
+            // Copy the existing component, adjust its local visual pose,
+            // then store the updated value back on the entity.
+            ECS::Mesh mesh = entity.get<ECS::Mesh>();
+
+            mesh.model.transform.scale =
+                glm::vec3(0.5f, 1.0f, 0.5f);
+
+            // Correct the imported model's facing direction locally.
+            mesh.model.transform.rotationDegrees =
+                glm::vec3(0.0f, 180.0f, 0.0f);
+
+            (void)entity.set<ECS::Mesh>(mesh);
+
+            ECS::Player player;
+            player.inputIndex = i;
+            player.cameraIndex = i;
+            
+            player.orientation =
+                AcornMath::MakeOrientationXYZ(start.rotationDegrees);
+
+            (void)entity.set<ECS::Player>(player);
+            (void)entity.set<ECS::Name>(
+                ECS::Name{"Player " + std::to_string(i + 1)});
+
+            // Other cameras can draw this body; its own camera hides it.
+            scene.cameras[i].hiddenEntity = entity.id();            
+        }
+        
+
         scene.playersReady = true;
+        scene.SyncPlayerCameras();
         return true;
     }
 

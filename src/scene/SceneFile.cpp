@@ -77,6 +77,7 @@ namespace SceneFile
         AcornData::SceneDescription result{};
 
         bool haveVersion = false;
+        int formatVersion = 0;
         bool haveName = false;
         bool haveID = false;
         bool haveGoal = false;
@@ -107,14 +108,16 @@ namespace SceneFile
 
             if (tag == "version")
             {
-                int version = 0;
-                valid = !haveVersion && static_cast<bool>(row >> version)
-                     && version == 1;
+                valid =
+                    !haveVersion &&
+                    static_cast<bool>(row >> formatVersion) &&
+                    (formatVersion == 1 || formatVersion == 2);
+
                 haveVersion = true;
             }
             else if (!haveVersion)
             {
-                return fail("First record must be: version 1");
+                return fail("First record must be: version 1 or version 2");
             }
             else if (tag == "scene")
             {
@@ -187,10 +190,43 @@ namespace SceneFile
                 auto& object = result.objects.back();
                 auto& appearance = object.appearance;
 
-                if (tag == "position")
+                if (tag == "name")
+                {
+                    valid =
+                        formatVersion >= 2 &&
+                        ReadQuoted(row, object.name);
+                }
+                else if (tag == "visual_position")
+                {
+                    valid =
+                        formatVersion >= 2 &&
+                        ReadVector(row, object.visualTransform.position);
+                }
+                else if (tag == "visual_rotation")
+                {
+                    valid =
+                        formatVersion >= 2 &&
+                        ReadVector(row, object.visualTransform.rotationDegrees);
+                }
+                else if (tag == "visual_scale")
+                {
+                    auto& scale = object.visualTransform.scale;
+
+                    valid =
+                        formatVersion >= 2 &&
+                        ReadVector(row, scale) &&
+                        scale.x > 0 &&
+                        scale.y > 0 &&
+                        scale.z > 0;
+                }
+                else if (tag == "position")
+                {
                     valid = ReadVector(row, object.transform.position);
+                }
                 else if (tag == "rotation")
+                {
                     valid = ReadVector(row, object.transform.rotationDegrees);
+                }
                 else if (tag == "scale")
                 {
                     auto& scale = object.transform.scale;
@@ -299,7 +335,7 @@ namespace SceneFile
             : description.settings.splitScreen == Split::GridSplit
             ? "grid" : "vertical";
 
-        file << "version 1\nscene " << std::quoted(description.name)
+        file << "version 2\nscene " << std::quoted(description.name)
              << "\nid " << description.sceneID << "\nbackground ";
         vector(description.settings.defaultBackgroundColor);
         file << "\nsplit " << split << '\n';
@@ -324,6 +360,7 @@ namespace SceneFile
             const auto& settings = object.source.importSettings;
 
             file << "\nobject " << std::quoted(object.source.filePath);
+            file << "\nname " << std::quoted(object.name);
             file << "\nimport "
                  << (settings.importer == Assets::EModelImporter::Assimp
                      ? "assimp" : "obj")
@@ -336,6 +373,14 @@ namespace SceneFile
             vector(object.transform.rotationDegrees);
             file << "\nscale ";
             vector(object.transform.scale);
+            
+            file << "\nvisual_position ";
+            vector(object.visualTransform.position);
+            file << "\nvisual_rotation ";
+            vector(object.visualTransform.rotationDegrees);
+            file << "\nvisual_scale ";
+            vector(object.visualTransform.scale);
+            
             file << "\ncolor ";
             vector(appearance.tintColor);
 

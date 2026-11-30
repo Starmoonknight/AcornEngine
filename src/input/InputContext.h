@@ -110,6 +110,7 @@ namespace Demo
         bool toggleCarousel = false;
         
         bool saveScene = false;
+        bool reloadSavedScene = false;
 
         std::optional<std::size_t> requestedScene;
         std::array<Input::PlayerInput, 2> players{};
@@ -128,7 +129,8 @@ namespace Demo
         
         result.toggleCarousel = input.Key(GLFW_KEY_0).pressed;
         
-        //result.saveScene = input.Key(GLFW_KEY_F5).pressed;
+        result.saveScene = input.Key(GLFW_KEY_F5).pressed;
+        result.reloadSavedScene = input.Key(GLFW_KEY_F9).pressed;
         
         if (input.Key(GLFW_KEY_1).pressed)
             result.requestedScene = 0;

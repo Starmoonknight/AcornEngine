@@ -10,21 +10,6 @@
 
 
 
-// How should material color + texture be handled? Override, tint, some setting for choice of behavior? 
-// Is white no color or white
-// Tint blending, opacity and blend strength 
-
-// Shader behavior? 
-// Choose a color by blending vertex color toward baseColor.
-// Without a texture, use that chosen color directly.
-// With a texture, use that chosen color to calculate a brightness/color adjustment.
-// Apply lighting.
-
-// need a way to tell if vertexColor? Handle in shader
-
-
-
-
 namespace AcornData
 {
     
@@ -58,7 +43,7 @@ namespace AcornData
         
         // MIGRATION: preserve an explicitly requested but missing texture.
         // Do not remove until texture loading retains failure information
-        // independently from "no texture requested".
+        // independently of "no texture requested".
         bool textureExpected = false;
     };
     
@@ -72,3 +57,14 @@ namespace AcornData
         //TextureId normalTexture{};
         //TextureId heightTexture{};
         
+
+
+
+
+//  NOTE: 
+//          Look into making a shared material that can be put on instances 
+//
+// Current: 
+// Multiple instances can reference the same MaterialId.
+// Scene::AddObject creates private materials to preserve
+// independent per-placement appearance.

@@ -164,7 +164,7 @@ namespace Rendering
         );
         glEnableVertexAttribArray(0);
         
-        // normal,          in attribute slot 2
+        // Normal:          vertex attribute location 1.
         gpu.hasNormals = mesh.hasNormals;
         if (mesh.hasNormals)
         {
@@ -181,7 +181,7 @@ namespace Rendering
             glDisableVertexAttribArray(1);
         }
         
-        // uv,              in attribute slot 3
+        // UV:              vertex attribute location 2.
         gpu.hasUVs = mesh.hasUVs;
         if (mesh.hasUVs)
         {

@@ -1,14 +1,13 @@
-﻿#include "SceneManager.h"
+﻿#include "Scene.h"
 
 
 // Project headers
-#include "rendering/Renderer.h"
-#include "Utility/InputContext.h"
+#include "graphics/Renderer.h"
 
 // Standard library
 #include <algorithm>
 #include <cmath>
-
+#include <iostream>
 
 
 namespace 
@@ -140,13 +139,15 @@ AcornData::MaterialId Scene::CreatePrivateMaterial(const AcornData::Material& ma
 }
 
 
-SceneObject* Scene::AddObject(const AcornData::SceneObjectDescription& description, AcornData::TextureId texture)
+flecs::entity Scene::AddObject(
+        const AcornData::SceneObjectDescription& description,
+        AcornData::TextureId texture)
 {
     // The application cache owns this geometry.
     const auto* geometry = modelCache.GetOrLoad(description.source);
     
     if (geometry == nullptr)
-        return nullptr;
+        return {};
     
     // Multiple placements of the same cached geometry reuse one
     // default model definition.
@@ -156,41 +157,149 @@ SceneObject* Scene::AddObject(const AcornData::SceneObjectDescription& descripti
         description.source.filePath,
         fallbackMaterial);
     
-    // Preserve this placement's independent appearance.
-    // Scene::Clear will delete the material entity.
+    // Preserve a requested texture even when path resolution failed.
+    auto appearance = description.appearance;
+    appearance.textureExpected =
+        appearance.textureExpected ||
+        !description.textureFilePath.empty();
+    
     const auto material = CreatePrivateMaterial(
-        Assets::MakeMaterial(description.appearance, texture));
+        Assets::MakeMaterial(appearance, texture));
     
 
-    // Appending creates the owning object without relocating old objects.
-    SceneObject& object = placedObjects.emplace_back();
+    // The root groups this scene's runtime entities for cleanup.
+    // Shared model/material/texture assets are not children of this root.
+    if (ownedSceneRoot == 0)
+    {
+        ownedSceneRoot = world.entity().id();
+        renderSceneRoot = ownedSceneRoot;
+    }
     
-    object.source = description.source;
-    object.instance.asset = asset;
-    object.instance.transform = description.transform;
-    object.instance.renderSettings = description.appearance;
     
-    // Use the private material created above, including the supplied texture.
-    object.instance.wholeMaterialOverride = material;
+    ECS::Mesh mesh;
+    mesh.model.asset = asset;
+    mesh.model.wholeMaterialOverride = material;
+    mesh.model.renderSettings = appearance;
+    mesh.model.transform = description.visualTransform;
     
-    // Expose the instance to rendering without transferring ownership.
-    RegisterRenderInstance(&object.instance);
-    return &object;
+    
+    auto entity = world.entity();
+    
+    // ChildOf supplies lifetime ownership, not automatic transform math.
+    (void)entity.child_of(ownedSceneRoot);
+    
+    (void)entity.set<ECS::SceneMember>(
+        ECS::SceneMember{ownedSceneRoot});
+    
+    (void)entity.set<AcornData::Transform>(
+        description.transform);
+
+    (void)entity.set<ECS::Mesh>(mesh);
+    
+    // Older files and unnamed placements use their model path as a label.
+    (void)entity.set<ECS::Name>(
+        ECS::Name{
+            description.name.empty()
+                ? description.source.filePath
+                : description.name
+        });
+    
+    (void)entity.set<Assets::ModelSource>(
+        description.source);
+    
+    
+    // TEMP check for ECS components being created 
+    std::cout
+        << "[ECS] Created placed entity "
+        << entity.id()
+        << " from "
+        << description.source.filePath
+        << '\n';
+    
+    return entity;
+}
+
+void Scene::SetMultiplayerEnabled(bool enabled)
+{
+    if (!playersReady || ownedSceneRoot == 0)
+        return;
+
+    world.each(
+        [&](const ECS::SceneMember& membership,
+            ECS::Player& player,
+            ECS::Mesh& mesh)
+        {
+            if (membership.sceneRoot != ownedSceneRoot)
+                return;
+
+            player.active = player.inputIndex == 0 || enabled;
+            mesh.model.renderSettings.visible = player.active;
+
+            if (player.cameraIndex < cameras.size())
+            {
+                cameras[player.cameraIndex].enabled = player.active;
+            }
+        });
+}
+
+void Scene::SyncPlayerCameras()
+{
+    if (!playersReady || ownedSceneRoot == 0)
+        return;
+
+    world.each(
+        [&](const ECS::SceneMember& membership,
+            const ECS::Player& player,
+            const AcornData::Transform& transform)
+        {
+            if (membership.sceneRoot != ownedSceneRoot ||
+                player.cameraIndex >= cameras.size())
+            {
+                return;
+            }
+
+            auto& camera = cameras[player.cameraIndex].camera;
+
+            const glm::quat& orientation = player.orientation;
+
+            camera.SetOrientation(orientation);
+
+            // Preserve the existing eye-offset behavior:
+            // rotate it with the player, without applying model scale.
+            camera.SetPosition(
+                transform.position + orientation * player.eyeOffset);
+        });
 }
 
 
 void Scene::Clear()
 {
-    // Remove borrowed references before resetting their targets.
-    renderInstances.clear();
+    // Discard camera bindings before deleting their player entities..
     cameras.clear();
     
-    // Remove the scene's runtime instances.        // Note, later look into making some kind of player state struct for scenes 
-    players = {};
+                // Note, later look into making some kind of player state struct for scenes 
     playersReady = false;
     goalArmed = false;
-    placedObjects.clear();
+    
+    
+    // --- ECS cleanup ---
+    
+    // Delete this scene's runtime entities, including player entities,
+    // before deleting the private materials they reference.
+    // Deleting the root also deletes its ChildOf descendants.
+    if (ownedSceneRoot != 0)
+    {
+        auto root = world.entity(ownedSceneRoot);
 
+        if (root.is_alive())
+            root.destruct();
+    }
+
+    ownedSceneRoot = 0;
+    renderSceneRoot = 0;
+
+    // --- Material cleanup ---
+    
     // No scene instances remain that use these private materials.
     // Shared model assets, shared materials, textures, and GPU geometry
     // are not owned by this list and remain alive.
@@ -206,38 +315,15 @@ void Scene::Clear()
     }
 
     privateMaterials.clear();
-        
+    
+    // --- Finish clearing scene ---
+    
     // Forget the previous level's metadata and starting state.
     settings = AcornData::SceneSettings{};
     name.clear();
     sceneID = -1;
     playerStarts = {};
     goalPosition = glm::vec3(0.0f);
-}
-
-
-
-void Scene::RegisterRenderInstance(AcornData::ModelInstance* model)
-{
-    if (model == nullptr)
-        return;
-    
-    
-    // Compare addresses, not instance contents.
-    // Different instances may share geometry and still need separate draws.
-    if (std::find(renderInstances.begin(), renderInstances.end(), model)
-        == renderInstances.end())                          // if there is no match, it returns end()
-    {
-        renderInstances.push_back(model);
-    }
-}
-
-
-void Scene::UnregisterRenderInstance(AcornData::ModelInstance* model)
-{
-    // Removes every list entry whose pointer value equals model.
-    // Only erases the stored pointer, object cleanup is handled by owner 
-    std::erase(renderInstances, model);
 }
 
 
@@ -295,42 +381,84 @@ SceneUpdateResult Scene::UpdateScene(
 
     // Successful CreatePlayers establishes two players and two cameras.
     // Failed loading leaves playersReady false.
-    if (!playersReady)
+    if (!playersReady || ownedSceneRoot == 0)
         return result;
-
-    // Apply participation even when movement is skipped this frame.
-    cameras[1].enabled = multiplayerEnabled;
-    players[1].body.renderSettings.visible = multiplayerEnabled;
+    
+    // Participation changes still apply on a scene-switch frame.
+    SetMultiplayerEnabled(multiplayerEnabled);
 
     if (skipGameplay)
         return result;
-
-    const std::size_t activePlayerCount =
-        multiplayerEnabled ? 2 : 1;
-
-    for (std::size_t i = 0; i < activePlayerCount; ++i)
-    {
-        players[i].Update(
-            playerInputs[i],
-            cameras[i].camera,
-            deltaTime);
-    }
-
+    
     constexpr float goalRadius = 1.5f;
     constexpr float goalRadiusSquared = goalRadius * goalRadius;
-
+    
     bool anyPlayerInside = false;
-
-    for (std::size_t i = 0; i < activePlayerCount; ++i)
-    {
-        const glm::vec3 offset = players[i].position - goalPosition;
-
-        if (glm::dot(offset, offset) <= goalRadiusSquared)
+    
+    
+    world.each(
+        [&](const ECS::SceneMember& membership,
+            ECS::Player& player,
+            AcornData::Transform& transform)
         {
-            anyPlayerInside = true;
-            break;
-        }
-    }
+            if (membership.sceneRoot != ownedSceneRoot ||
+                !player.active ||
+                player.inputIndex >= playerInputs.size() ||
+                player.cameraIndex >= cameras.size())
+            {
+                return;
+            }
+            
+            const auto& input = playerInputs[player.inputIndex];
+            auto& camera = cameras[player.cameraIndex].camera;
+
+            // Begin from the authoritative entity rotation.
+            // Reuse the existing quaternion-based look calculation,
+            // including this camera's inversion settings.
+            // Continue from the previous frame's quaternion orientation.
+            camera.SetOrientation(player.orientation);
+            
+            camera.ApplyLookDelta(
+                glm::vec2(input.lookRight, input.lookUp)
+                * player.lookSpeed * deltaTime);
+
+            player.orientation = camera.orientation;
+            const glm::quat& orientation = player.orientation;
+
+            // Derived representation for inspection and description-based code.
+            // Player movement does not read this back as its rotation authority.
+            transform.rotationDegrees =
+                AcornMath::GetRotationXYZDegrees(orientation);
+            
+            // Camera-local -Z is forward.
+            glm::vec3 localMovement{
+                input.right,
+                input.up,
+                -input.forward
+            };
+
+            // Prevent diagonal movement from being faster.
+            const float lengthSquared =
+                glm::dot(localMovement, localMovement);
+
+            if (lengthSquared > 1.0f)
+                localMovement /= glm::sqrt(lengthSquared);
+
+            transform.position +=
+                orientation * localMovement
+                * player.moveSpeed * deltaTime;
+
+            // Check the player's updated world position.
+            const glm::vec3 offset =
+                transform.position - goalPosition;
+
+            if (glm::dot(offset, offset) <= goalRadiusSquared)
+                anyPlayerInside = true;            
+        }); 
+    
+    
+    // All player movement is finished before following their poses.
+    SyncPlayerCameras();
 
     if (!anyPlayerInside)
     {
@@ -345,7 +473,7 @@ SceneUpdateResult Scene::UpdateScene(
         // replace the scene. Leaving the goal allows another entry.
         goalArmed = false;
     }
-
+    
     return result;    
 }
 
@@ -399,14 +527,7 @@ void Scene::DrawScene(const ShaderProgram& shader)
         const Rendering::CameraMatrices cameraMatrices = sceneCamera.camera.GetMatrices(); 
         
         
-        for (const AcornData::ModelInstance* model : renderInstances)
-        {
-            // sceneCamera.hiddenInstance is temp-player code, to hide player from its own camera 
-            if (model != nullptr && model != sceneCamera.hiddenInstance)
-            {
-                Rendering::DrawModel(world, shader, cameraMatrices, *model);
-            }
-        }
+        DrawModelsForCamera(shader, cameraMatrices, sceneCamera);
     }
     
     
@@ -415,14 +536,60 @@ void Scene::DrawScene(const ShaderProgram& shader)
 }
 
 
+void Scene::DrawModelsForCamera(
+    const ShaderProgram& shader, 
+    const Rendering::CameraMatrices& matrices,
+    const SceneCamera& sceneCamera) const
+{
+    if (renderSceneRoot == 0)
+    {
+        return;
+    }
+    
+    // Flecs infers the required component types from these parameters.
+    // Const references let this pass read the component values.
+    world.each(
+    [&](flecs::entity entity,               // flecs::entity entity parameter supplies the matching entity’s identity so it can compare it with hiddenEntity.
+            const ECS::SceneMember& membership,
+            const AcornData::Transform& placement,
+            const ECS::Mesh& mesh)
+        {
+            // Draw only the selected scene, excluding this camera's body.
+            if (membership.sceneRoot != renderSceneRoot ||
+                entity.id() == sceneCamera.hiddenEntity)
+            {
+                return;
+            }
+            
+            glm::mat4 entityWorld;
+            
+            if (const auto* player = entity.try_get<ECS::Player>())
+            {
+                // Player rotation stays quaternion-based through rendering.
+                entityWorld = AcornMath::BuildModelMatrix(
+                    placement.position,
+                    placement.scale,
+                    player->orientation);
+            }
+            else
+            {
+                entityWorld = AcornMath::BuildModelMatrix(placement);
+            }
 
-
-
+            Rendering::DrawModel(
+                world,
+                shader,
+                matrices,
+                mesh.model,
+                entityWorld);
+        });
+}
 
 
 bool LoadSceneFromDescription(
-    Scene& destination, 
-    const AcornData::SceneDescription& description)
+    Scene& destination,
+    const AcornData::SceneDescription& description,
+    const SceneTextureLookup& textures)
 {
     // Deliberate policy: fully unload the old level before loading this one.
     destination.Clear();
@@ -433,7 +600,9 @@ bool LoadSceneFromDescription(
     destination.playerStarts = description.playerStarts;
     destination.goalPosition = description.goalPosition;
     
-    // Temporary viewpoints until Player objects control these cameras.
+    
+    // Create scene cameras. CreatePlayers later binds player entities
+    // and applies their eye offsets.
     destination.cameras.resize(description.playerStarts.size());
     
     
@@ -453,10 +622,31 @@ bool LoadSceneFromDescription(
     }
     
     // Currently level fails if objects don't load. 
-    // Maybe chang to warning later, allow scenes with missing models? 
+    // Note: Maybe chang to warning later, allow scenes with missing models? 
     for (const auto& objectDescription : description.objects)
     {
-        if (destination.AddObject(objectDescription) == nullptr)
+        AcornData::TextureId texture{};
+        
+        if (!objectDescription.textureFilePath.empty())
+        {
+            const auto found =
+                textures.find(objectDescription.textureFilePath);
+
+            if (found != textures.end())
+            {
+                texture = found->second;
+            }
+            else
+            {
+                std::cerr
+                    << "[Texture] No loaded texture for: "
+                    << objectDescription.textureFilePath
+                    << '\n';
+            }            
+        }
+        
+        
+        if (!destination.AddObject(objectDescription, texture))
         {
             // Do not leave a partially constructed level active.
             destination.Clear();

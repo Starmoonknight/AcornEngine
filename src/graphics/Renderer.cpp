@@ -2,11 +2,11 @@
 
 
 // Project headers 
-#include "assets/AssetRecords.h"
+#include "AssetAccess.h"
 #include "Camera.h"
 #include "GpuModel.h"
+#include "ModelInstance.h"
 #include "OpenGLErrors.h"
-#include "RenderInstances.h"
 #include "ShaderProgram.h"
 
 // Standard library
@@ -104,7 +104,8 @@ namespace Rendering
         flecs::world& world,
         const ShaderProgram& shader, 
         const CameraMatrices& viewMatrices, 
-        const AcornData::ModelInstance& model)
+        const AcornData::ModelInstance& model, 
+        const glm::mat4& parentWorld)
     {
         using namespace AcornData;
         
@@ -120,9 +121,14 @@ namespace Rendering
             return;
         
         
+        // The instance's local visual transform is local to the supplied parent.
+        // An identity parent also permits standalone drawing.
+        const glm::mat4 instanceWorld =
+            parentWorld * AcornMath::BuildModelMatrix(model.transform);
+        
         std::vector<glm::mat4> nodeMatrices;
         asset->BuildNodeMatrices(
-            model.transform,
+            instanceWorld,
             model.nodeOverrides,
             nodeMatrices);
         

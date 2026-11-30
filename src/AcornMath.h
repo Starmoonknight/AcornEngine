@@ -36,6 +36,30 @@ namespace AcornData
 namespace AcornMath
 {
     
+    
+    // True when every component is finite: neither infinity nor NaN.
+    // Does not check vector length or whether normalization is possible.
+    bool IsFinite(const glm::vec3& value);
+
+    // True for a finite number in the inclusive range [0, 1].
+    // Useful for weights and blend amounts.
+    bool IsUnitValueInterval(float value);
+
+    // Return a unit-length quaternion representing the same orientation.
+    // Requires a finite, nonzero quaternion whose squared length
+    // is finite and greater than zero.
+    // Invalid input is detected only when assertions are enabled.
+    glm::quat Normalized(const glm::quat& value);
+
+    // Return a unit-length vector pointing in the same direction.
+    // Requires finite components and a squared length that is finite
+    // and greater than zero.
+    // Invalid input is detected only when assertions are enabled.
+    glm::vec3 UnitDirection(const glm::vec3& value);
+    
+    
+    
+    
     // Converts an absolute XYZ rotation in degrees into a unit quaternion.
     // Matches the original model matrix: X acts first, then Y, then Z.
     // The quaternion describes orientation, not a count of completed revolutions.

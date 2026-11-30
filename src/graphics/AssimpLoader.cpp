@@ -1,4 +1,4 @@
-#include "assets/AssimpLoader.h"
+#include "AssimpLoader.h"
 
 
 // Standard library

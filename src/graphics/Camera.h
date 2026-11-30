@@ -1,8 +1,6 @@
 #pragma once
 
 
-
-
 // Third-party libraries
 #include <glm/glm.hpp>                          // Vectors, matrices, dot and cross products
 #include <glm/gtc/quaternion.hpp>
