@@ -1,7 +1,9 @@
 #pragma once
 
 // Project headers
+#include "AcornData.h"
 #include "AcornMath.h"
+#include "ecs/Transform.h"
 #include "Material.h"
 
 // Standard libraries 
@@ -14,7 +16,6 @@
 // Third-party libraries
 #include <flecs.h>
 #include <glm/mat4x4.hpp> 
-
 
 
 
@@ -31,6 +32,7 @@ namespace AcornData
         // Zero means no model asset is assigned.
         flecs::entity_t value = 0;
     };
+    
     
     
     struct MaterialSlot
@@ -53,19 +55,44 @@ namespace AcornData
     {
         std::string name;
         std::optional<std::size_t> parentIndex; // Selects another node in this same asset. No parent means the node is a root.
-        Transform localTransform{};             // Places the node relative to its parent.
+        EulerTransform localTransform{};        // Places the node relative to its parent.
         std::vector<ModelPart> parts;           // Contains the geometry/material assignments drawn at that node.
     };
     
     
+    
+    // Upgrading this, or making an editor asset and a game asset seperate things? 
     struct ModelAsset
     {
+        /*
+        explicit ModelAsset(flecs::entity entity)
+            : entity_(entity),
+              transform_(entity)
+        {            
+        }
+        
+        flecs::entity Entity() const
+        {
+            return entity_;
+        }
+        
+        ModelAssetId EntityId() const
+        {
+            return ModelAssetId{entity_.id()}; 
+        }
+
+        ECS::Transform& Pose()
+        {
+            return *transform_.get();
+        }
+        */
+        
         std::string name = "Unnamed"; 
         
         // Borrowed from ModelCache.
         const GpuModel* geometry = nullptr;
 
-        Transform assetTransform{};             // Adjustment to the complete asset
+        EulerTransform assetTransform{};            // remove this? but how?
         std::vector<MaterialSlot> materialSlots;
         std::vector<ModelNode> nodes;
 
@@ -90,13 +117,64 @@ namespace AcornData
         // Parents must precede children.
         void BuildNodeMatrices(
             const glm::mat4& instanceWorld,
-            std::span<const std::optional<Transform>> localOverrides,
+            std::span<const std::optional<EulerTransform>> localOverrides,
             std::vector<glm::mat4>& output) const;
+        
+        /*
+    private:
+        flecs::entity entity_;
+        flecs::ref<ECS::Transform> transform_;        // Replace the use of assetTransform      // Adjustment to the complete asset
+        */
     };
     
     
 }
 
+
+// Example of how maybe it could be done? But not sure if splitting it even more is not just stupid, 
+// trying to not end up with a hundred different pieces and scripts to make one thing
+/*
+namespace ECS
+{
+    struct ModelAssetId
+    {
+        // Flecs entity containing ModelAsset.
+        // Zero means no model asset is assigned.
+        flecs::entity_t value = 0;
+    };
+    
+    
+    struct Mesh
+    {
+        explicit Mesh(flecs::entity entity)
+            : entity_(entity),
+              transform_(entity)
+        {            
+        }
+        
+        flecs::entity Entity() const
+        {
+            return entity_;
+        }
+        
+        ModelAssetId EntityId() const
+        {
+            return ModelAssetId{entity_.id()}; 
+        }
+
+        ECS::Transform& Pose()
+        {
+            return *transform_.get();
+        }
+        
+        
+    private:
+        flecs::entity entity_;
+        flecs::ref<ECS::Transform> transform_;  // make the transform component be the EulerTransform assetTransform{} somehow? 
+    };
+    
+}
+*/
 
 
 

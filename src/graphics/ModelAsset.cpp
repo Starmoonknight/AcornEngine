@@ -68,7 +68,7 @@ namespace AcornData
     
     void ModelAsset::BuildNodeMatrices(
     const glm::mat4& instanceWorld,
-        std::span<const std::optional<Transform>> localOverrides, 
+        std::span<const std::optional<EulerTransform>> localOverrides, 
         std::vector<glm::mat4>& output) const
     {
         // These are programmer preconditions, not file-input validation.
@@ -86,6 +86,15 @@ namespace AcornData
         const glm::mat4 modelWorld =
             instanceWorld * AcornMath::BuildModelMatrix(assetTransform);
         
+        
+        // These are the steps for parent accumulation of transforms.
+        //      1. Calculates the model’s world placement, including the asset adjustment.
+        //      2. Processes nodes with parents before their children.
+        //      3. Builds each node’s local matrix.
+        //      4. Multiplies it by its parent’s already calculated world matrix.
+        // Most important line is, if child node:  output[i] = output[*node.parentIndex] * localMatrix;
+        
+        
         // Parents precede children, so each parent's result is already ready.
         // part world matrix =
         //      instance placement * asset transform * accumulated node transforms
@@ -95,7 +104,7 @@ namespace AcornData
 
             // Use this instance's replacement pose when present.
             // Otherwise, inherit the shared asset's default pose.
-            const Transform& local =
+            const EulerTransform& local =
                 !localOverrides.empty() && localOverrides[i]
                 ? *localOverrides[i]
                 : node.localTransform;
@@ -107,7 +116,7 @@ namespace AcornData
             if (node.parentIndex)
             {
                 assert(*node.parentIndex < i);
-
+                
                 // Parent world matrix already includes instance placement,
                 // asset adjustment, and every earlier ancestor transform.
                 output[i] =

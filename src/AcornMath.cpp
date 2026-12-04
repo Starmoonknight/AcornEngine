@@ -1,5 +1,8 @@
 #include "AcornMath.h"
 
+// Project headers
+#include "AcornData.h"
+
 // Standard library
 #include <cassert>
 #include <cmath>
@@ -39,7 +42,33 @@ namespace AcornMath
         assert(std::isfinite(lengthSquared) && lengthSquared > 0.0f);
         return glm::normalize(value);
     }
-    
+
+    bool TryNormalize(const glm::quat& value, glm::quat& result)
+    {
+        if (!std::isfinite(value.w) 
+            || !std::isfinite(value.x) 
+            || !std::isfinite(value.y) 
+            || !std::isfinite(value.z))
+        {
+            return false;
+        }
+        
+        const float length2 = glm::dot(value, value);
+        if (!std::isfinite(length2) || length2 <= 1.0e-12f)
+        {
+            return false;
+        }
+        
+        const glm::quat normalized = value / std::sqrt(length2);
+        if (!std::isfinite(normalized.w) || !std::isfinite(normalized.x) ||
+            !std::isfinite(normalized.y) || !std::isfinite(normalized.z))
+        {
+            return false;
+        }
+        result = normalized;
+        return true;
+    }
+
     // Returns a unit vector pointing in the same direction.
     // Requires finite components and a finite, nonzero squared length.
     // Detects invalid input in assertion-enabled builds.
@@ -363,7 +392,7 @@ namespace AcornMath
         return modelMatrix;
     }
 
-    glm::mat4 BuildModelMatrix(const AcornData::Transform& transform)
+    glm::mat4 BuildModelMatrix(const AcornData::EulerTransform& transform)
     {
         return BuildModelMatrix(transform.position, transform.scale, transform.rotationDegrees);
     }

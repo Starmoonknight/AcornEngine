@@ -6,29 +6,31 @@
 #include <glm/gtc/quaternion.hpp>   
 
 
-
 namespace AcornData
 {
-    
-    // Named input for the model's XYZ Euler rotation convention, measured in degrees.
-    // pitch maps to X, yaw to Y, and roll to Z.
-    // These names do not change rotation signs or apply camera inversion.
-    // For a -Z-forward camera, positive yaw turns left from the unrotated pose.
-    struct EulerAnglesDegrees
-    {
-        float pitch = 0.0f;
-        float yaw = 0.0f;
-        float roll = 0.0f;
-    };   
-    
-    struct Transform
-    {
-        glm::vec3 position{0.0f};
-        glm::vec3 rotationDegrees{0.0f};
-        glm::vec3 scale{1.0f};
-    };
-    
+    struct EulerAnglesDegrees;
+    struct EulerTransform;
 }
+
+
+
+ 
+// COORDINATE-SPACE CONVENTION
+//
+// These functions operate on the supplied values only.
+// They do not know about entities, parents, or transform hierarchies.
+//
+// A position or orientation does not contain a coordinate-space label.
+// The caller must supply values expressed in compatible frames.
+//
+// Functions named "World" assume the supplied pose is world-relative.
+// If given a parent-relative pose, their arithmetic instead acts in
+// that parent's coordinate frame. They do not convert it to world space.
+//
+// For engine-world operations on a parent-relative pose, use the
+// Spatial helpers, supplying the parent's completed world transform.
+    
+    
 
 
 
@@ -50,6 +52,9 @@ namespace AcornMath
     // is finite and greater than zero.
     // Invalid input is detected only when assertions are enabled.
     glm::quat Normalized(const glm::quat& value);
+    
+    
+    bool TryNormalize(const glm::quat& value, glm::quat& result);
 
     // Return a unit-length vector pointing in the same direction.
     // Requires finite components and a squared length that is finite
@@ -171,68 +176,150 @@ namespace AcornMath
     void YawLocal(glm::vec3& rotationDegrees, float degrees);
     
     
-    // Adds a quaternion turn in the object's local coordinate frame.
+    
+    // Applies an additional turn around the object's own axes.
+    // Preserves the reference frame of the stored orientation:
+    // a parent-relative orientation remains parent-relative.
+    //
+    // Does not require parent information and does not change position.
+    //
+    // (Adds a quaternion turn in the object's local coordinate frame.
     // Modifies orientation; no position is involved.
     // Normalizes both inputs and the result.
-    // Requires valid, nonzero quaternions with finite, nonzero squared lengths.
+    // Requires valid, nonzero quaternions with finite, nonzero squared lengths.)
     void RotateLocal(glm::quat& orientation, const glm::quat& change);
-    // Adds an XYZ-composed local turn, measured in degrees.
+    
+    // Applies an additional turn around the object's own axes.
+    // Preserves the reference frame of the stored orientation:
+    // a parent-relative orientation remains parent-relative.
+    //
+    // Does not require parent information and does not change position.
+    //
+    // (Adds an XYZ-composed local turn, measured in degrees.
     // Keeps orientation stored as a quaternion.
     // This combines rotations rather than adding Euler-angle components.
-    // A combined XYZ change differs from separate local X, then Y, then Z calls.
+    // A combined XYZ change differs from separate local X, then Y, then Z calls.)
     void RotateLocal(glm::quat& orientation, const glm::vec3& changeDegrees);
-    // Adds a turn around one axis expressed in the object's local coordinates.
+    
+    // Applies an additional turn around the object's own axes.
+    // Preserves the reference frame of the stored orientation:
+    // a parent-relative orientation remains parent-relative.
+    //
+    // Does not require parent information and does not change position.
+    //
+    // (Adds a turn around one axis expressed in the object's local coordinates.
     // angleDegrees must be finite; unitAxis must be finite and unit length.
-    // Modifies orientation while keeping quaternion storage.
+    // Modifies orientation while keeping quaternion storage.)
     void RotateLocal(glm::quat& orientation, float angleDegrees, const glm::vec3& unitAxis);
-    // Adds an XYZ-composed local turn to an orientation stored as Euler degrees.
+    
+    // Applies an additional turn around the object's own axes.
+    // Preserves the reference frame of the stored orientation:
+    // a parent-relative orientation remains parent-relative.
+    //
+    // Does not require parent information and does not change position.
+    //
+    // (Adds an XYZ-composed local turn to an orientation stored as Euler degrees.
     // Converts to a quaternion, applies the turn, then writes Euler angles back.
     // Returned angle values can jump and retain Euler extraction limitations.
-    // Prefer the quaternion overload for unrestricted camera rotation.
+    // Prefer the quaternion overload for unrestricted camera rotation.)
     void RotateLocal(glm::vec3& rotationDegrees, const glm::vec3& changeDegrees);
     
-    // Adds a quaternion turn expressed in the fixed world coordinate frame.
+    
+    // Applies an additional turn expressed in orientation's reference frame.
+    // Both orientation and change must use that same reference frame.
+    //
+    // This means world axes for a world-relative orientation,
+    // or parent axes for a parent-relative orientation.
+    //
+    // Does not convert an engine-world turn through a parent.
+    // Changes orientation only; does not orbit position around a point.
+    //
+    // (Adds a quaternion turn expressed in the fixed world coordinate frame.
     // Modifies orientation only; it does not orbit an object around the world origin.
     // Normalizes both inputs and the result.
-    // Requires valid, nonzero quaternions with finite, nonzero squared lengths.
+    // Requires valid, nonzero quaternions with finite, nonzero squared lengths.)
     void RotateWorld(glm::quat& orientation, const glm::quat& change);
-    // Adds an XYZ-composed world-space turn, measured in degrees.
+    
+    // Applies an additional turn expressed in orientation's reference frame.
+    // Both orientation and change must use that same reference frame.
+    //
+    // This means world axes for a world-relative orientation,
+    // or parent axes for a parent-relative orientation.
+    //
+    // Does not convert an engine-world turn through a parent.
+    // Changes orientation only; does not orbit position around a point.
+    //
+    // (Adds an XYZ-composed world-space turn, measured in degrees.
     // Uses fixed world axes rather than the object's rotated local axes.
-    // Keeps orientation stored as a quaternion.
+    // Keeps orientation stored as a quaternion.)
     void RotateWorld(glm::quat& orientation, const glm::vec3& changeDegrees);
-    // Adds a turn around one axis expressed in world coordinates.
+    
+    // Applies an additional turn expressed in orientation's reference frame.
+    // Both orientation and change must use that same reference frame.
+    //
+    // This means world axes for a world-relative orientation,
+    // or parent axes for a parent-relative orientation.
+    //
+    // Does not convert an engine-world turn through a parent.
+    // Changes orientation only; does not orbit position around a point.
+    //
+    // (Adds a turn around one axis expressed in world coordinates.
     // angleDegrees must be finite; unitAxis must be finite and unit length.
-    // Modifies orientation only; no position is involved.
+    // Modifies orientation only; no position is involved.)
     void RotateWorld(glm::quat& orientation, float angleDegrees, const glm::vec3& unitAxis);
-    // Adds an XYZ-composed world-space turn to an orientation stored as Euler degrees.
+    
+    // Applies an additional turn expressed in orientation's reference frame.
+    // Both orientation and change must use that same reference frame.
+    //
+    // This means world axes for a world-relative orientation,
+    // or parent axes for a parent-relative orientation.
+    //
+    // Does not convert an engine-world turn through a parent.
+    // Changes orientation only; does not orbit position around a point.
+    //
+    // (Adds an XYZ-composed world-space turn to an orientation stored as Euler degrees.
     // Converts to a quaternion, applies the turn, then writes Euler angles back.
     // Returned angle values can jump and retain Euler extraction limitations.
-    // Prefer the quaternion overload for unrestricted camera rotation.
+    // Prefer the quaternion overload for unrestricted camera rotation.) 
     void RotateWorld(glm::vec3& rotationDegrees, const glm::vec3& changeDegrees);
     
     
     // --------- --------- Translation --------- ---------  
     
-    // Adds displacement directly to a world-space position.
-    // Displacement is measured along fixed world axes, in world units.
-    // Supply finite position and displacement values.
+    // Adds displacement directly to position.
+    // Both arguments must be expressed in the same coordinate frame.
+    // This is engine-world translation only when position is world-relative.
+    // Does not inspect or compensate for a parent.
     void TranslateWorld(glm::vec3& position, const glm::vec3& displacement);
-    // Adds local-space displacement to a world-space position.
-    // Rotates the displacement using orientation; requires a unit quaternion.
+    // Rotates object-axis displacement into the position's reference frame,
+    // then adds it to position.
+    //
+    // orientation must describe object rotation relative to that same frame:
+    // - world-relative pose: object axes -> world axes
+    // - parent-relative pose: object axes -> parent axes
+    //
     // With the camera's default basis, negative local Z moves forward.
-    // Ignores model scale and does not change orientation.
+    // Rotates the displacement using orientation, requires a unit quaternion.
+    // Ignores scale. Does not include ancestor transformations itself.
     void TranslateLocal(glm::vec3& position, const glm::quat& orientation, const glm::vec3& displacement);
+    // Rotates object-axis displacement into the position's reference frame,
+    // then adds it to position.
+    //
+    // orientation must describe object rotation relative to that same frame:
+    // - world-relative pose: object axes -> world axes
+    // - parent-relative pose: object axes -> parent axes
+    //
     // Adds local-space displacement using an XYZ Euler orientation in degrees.
     // Converts the orientation to a quaternion before calculating movement.
-    // Does not modify rotationDegrees and ignores model scale.
+    // Ignores scale. Does not include ancestor transformations itself.
     void TranslateLocal(glm::vec3& position, const glm::vec3& rotationDegrees, const glm::vec3& displacement);
     
     
     // --------- --------- Scale --------- ---------  
     
-    // Multiplies each existing scale component by its matching factor.
+    // Multiplies the supplied scale factors component by component.
+    // Does not calculate world scale or account for parent transformations.
     // For example, a factor of 2 doubles that component; 1 leaves it unchanged.
-    // Does not modify position or rotation.
     void ScaleBy(glm::vec3& scale, const glm::vec3& factors);
     
     
@@ -255,16 +342,19 @@ namespace AcornMath
     // Each vertex is scaled, then rotated around X, Y, and Z, then translated.
     // Preserves the original argument order: position, scale, rotation.
     // Supply finite values.
+    // NOTE: Order is position, scale, rotation. This differs from EulerTransform and Transform::FromEuler.
     glm::mat4 BuildModelMatrix(glm::vec3 position, glm::vec3 scale, glm::vec3 rotationDegrees);
     // Builds a model-to-world matrix using a quaternion orientation.
     // Each vertex is scaled, then rotated, then translated.
     // Normalizes orientation; requires a valid, nonzero quaternion.
     // Preserves the argument order: position, scale, orientation.
+    // NOTE: Order is position, scale, rotation. This differs from EulerTransform and Transform::FromEuler.
     glm::mat4 BuildModelMatrix(glm::vec3 position, glm::vec3 scale, const glm::quat& orientation);
     // Builds a model-to-world matrix from the supplied Transform.
     // Uses its position, scale, and XYZ rotationDegrees.
     // Does not modify the Transform.
-    glm::mat4 BuildModelMatrix(const AcornData::Transform& transform);
+    // NOTE: Order is position, scale, rotation. This differs from EulerTransform and Transform::FromEuler.
+    glm::mat4 BuildModelMatrix(const AcornData::EulerTransform& transform);
     
     
 

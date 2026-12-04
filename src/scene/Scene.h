@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 // Project headers
+#include "AcornData.h"
 #include "ecs/Components.h"
 #include "graphics/AssetAccess.h"
 #include "graphics/ModelCache.h"
@@ -82,13 +83,13 @@ namespace AcornData
         Assets::ModelSource source;
         
         // Main world-space placement of the entity.
-        Transform transform; 
+        EulerTransform transform; 
         
         ModelRenderSettings appearance;
         std::string textureFilePath;
         
         // Model placement relative to the entity's world transform.
-        Transform visualTransform;
+        EulerTransform visualTransform;
     };
 
     // Description of a level before it is instantiated.

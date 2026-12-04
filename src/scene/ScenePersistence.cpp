@@ -14,7 +14,7 @@
 namespace
 {
 
-    bool CanSaveTransform(const AcornData::Transform& transform)
+    bool CanSaveTransform(const AcornData::EulerTransform& transform)
     {
         return AcornMath::IsFinite(transform.position)
             && AcornMath::IsFinite(transform.rotationDegrees)
@@ -90,7 +90,7 @@ namespace ScenePersistence
                 };
                 
                 
-                const auto* transform = entity.try_get<AcornData::Transform>();
+                const auto* transform = entity.try_get<AcornData::EulerTransform>();
                 const auto* name = entity.try_get<ECS::Name>();
                 const auto* source = entity.try_get<Assets::ModelSource>();
                 

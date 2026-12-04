@@ -1,6 +1,7 @@
 ﻿#include "testing/Demo.h"
 
 // project headers
+#include "AcornData.h"
 #include "scene/Scene.h"
 #include "graphics/AssetAccess.h"
 
@@ -127,7 +128,7 @@ namespace Demo
             return false;
         }
         
-        AcornData::Transform placement;
+        AcornData::EulerTransform placement;
         placement.position = glm::vec3(10, 0, 0);
 
         const glm::mat4 instanceWorld =
@@ -152,10 +153,10 @@ namespace Demo
                 glm::vec3(11, 7, 0)) < 0.001f,
             "Grandchild inherits the complete ancestor chain");
 
-        std::vector<std::optional<AcornData::Transform>> overrides(
+        std::vector<std::optional<AcornData::EulerTransform>> overrides(
             hierarchy.nodes.size());
 
-        AcornData::Transform replacement;
+        AcornData::EulerTransform replacement;
         replacement.position = glm::vec3(5, 0, 0);
         overrides[1] = replacement;
 
@@ -318,7 +319,7 @@ namespace Demo
                     };
 
                     // Always start from the asset default, not last frame's pose.
-                    AcornData::Transform local =
+                    AcornData::EulerTransform local =
                         asset->nodes[i].localTransform;
 
                     local.position +=

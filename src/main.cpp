@@ -5,6 +5,8 @@
 #include "graphics/Renderer.h"
 #include "graphics/ShaderProgram.h" 
 #include "graphics/Texture.h"
+#include "ecs/SpringArm.h"
+#include "ecs/PlayerCharacter.h"
 #include "input/InputContext.h"
 #include "input/InputSystem.h"
 #include "scene/Scene.h"
@@ -265,6 +267,8 @@ int main(int argc, char **argv) {
         // scene -> lookup -> world -> geometry cache. 
         Assets::ModelCache modelCache(projectRoot);
         flecs::world world;
+        ECS::RegisterPlayerSystem(world);
+        ECS::RegisterSpringArmSystem(world);                
         Assets::FlatModelAssets flatModels;
     
         
@@ -661,6 +665,14 @@ int main(int argc, char **argv) {
                 }
             }
             
+            
+            // Supply this frame's key axes to ECS players before the pipeline.
+            // Scene/player composition chooses a slot with SetInputSlot().
+            world.each([&](flecs::entity entity, const ECS::PlayerInputSlot& slot)
+            {
+                if (slot.value < actions.players.size())
+                    (void)ECS::PlayerCharacter(entity).SubmitInput(actions.players[slot.value]);
+            });
             
             // --------- Update scene logic --------- 
             

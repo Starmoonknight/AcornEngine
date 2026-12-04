@@ -1,7 +1,7 @@
 #pragma once
 
 // Project headers
-#include "AcornMath.h"
+#include "AcornData.h"
 #include "Material.h"
 #include "ModelAsset.h"
 
@@ -17,7 +17,6 @@
 
 namespace AcornData
 {
-
     struct GpuMesh;
     struct GpuModel;
     
@@ -62,12 +61,12 @@ namespace AcornData
         // Visual placement relative to the parent supplied to DrawModel.
         // Scene rendering supplies the entity's world transform.
         // Local scale and facing corrections do not change the entity's pose.
-        Transform transform{};
+        EulerTransform transform{};
         
         MaterialId wholeMaterialOverride{};
         
         // Empty, or one optional entry per asset node.
-        std::vector<std::optional<Transform>> nodeOverrides;
+        std::vector<std::optional<EulerTransform>> nodeOverrides;
 
         ModelRenderSettings renderSettings{}; 
     };

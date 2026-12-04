@@ -191,7 +191,7 @@ flecs::entity Scene::AddObject(
     (void)entity.set<ECS::SceneMember>(
         ECS::SceneMember{ownedSceneRoot});
     
-    (void)entity.set<AcornData::Transform>(
+    (void)entity.set<AcornData::EulerTransform>(
         description.transform);
 
     (void)entity.set<ECS::Mesh>(mesh);
@@ -250,7 +250,7 @@ void Scene::SyncPlayerCameras()
     world.each(
         [&](const ECS::SceneMember& membership,
             const ECS::Player& player,
-            const AcornData::Transform& transform)
+            const AcornData::EulerTransform& transform)
         {
             if (membership.sceneRoot != ownedSceneRoot ||
                 player.cameraIndex >= cameras.size())
@@ -399,7 +399,7 @@ SceneUpdateResult Scene::UpdateScene(
     world.each(
         [&](const ECS::SceneMember& membership,
             ECS::Player& player,
-            AcornData::Transform& transform)
+            AcornData::EulerTransform& transform)
         {
             if (membership.sceneRoot != ownedSceneRoot ||
                 !player.active ||
@@ -551,7 +551,7 @@ void Scene::DrawModelsForCamera(
     world.each(
     [&](flecs::entity entity,               // flecs::entity entity parameter supplies the matching entity’s identity so it can compare it with hiddenEntity.
             const ECS::SceneMember& membership,
-            const AcornData::Transform& placement,
+            const AcornData::EulerTransform& placement,
             const ECS::Mesh& mesh)
         {
             // Draw only the selected scene, excluding this camera's body.
