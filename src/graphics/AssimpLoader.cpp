@@ -84,7 +84,9 @@ namespace
 namespace OBJ_Loader_Assimp
 {
     
-    std::vector<AcornData::CpuMeshData> LoadMesh_Assimp(const char* filePath, bool flipUVs)
+    std::vector<AcornData::CpuMeshData> LoadMesh_Assimp(
+        const char* filePath, bool flipUVs,
+        std::vector<std::optional<std::size_t>>* sourceMeshToImported)
     {
         Assimp::Importer importer;
         
@@ -105,6 +107,8 @@ namespace OBJ_Loader_Assimp
         }
         
         std::vector<AcornData::CpuMeshData> meshes;
+        if (sourceMeshToImported)
+            sourceMeshToImported->assign(scene->mNumMeshes, std::nullopt);
         
         for (unsigned int i = 0; i < scene->mNumMeshes; ++i)
         {
@@ -112,6 +116,8 @@ namespace OBJ_Loader_Assimp
 
             if (!mesh.indices.empty())
             {
+                if (sourceMeshToImported)
+                    (*sourceMeshToImported)[i] = meshes.size();
                 meshes.push_back(std::move(mesh));
             }
         }

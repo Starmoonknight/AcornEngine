@@ -43,21 +43,29 @@ target("Acorn")
     set_kind("binary")
     -- C++ source files to compile
     add_files("src/**.cpp")                 -- ** is for recursive matching and should include everything in sub-folders 
+    -- Temporary to mark obsolete files before a removal cleaning pass 
+    remove_files("src/scene/Scene.cpp", "src/scene/SceneFile.cpp",
+                 "src/scene/ScenePersistence.cpp")
+    remove_files("src/testing/**.cpp")
+    remove_files("src/graphics/Material.cpp", "src/graphics/ModelAsset.cpp")
+    remove_files("src/graphics/ModelCache.cpp", "src/graphics/ObjLoader.cpp")
     -- Headers to show in Ride
     add_headerfiles("src/**.h", {install = false})
-    add_headerfiles("inc/*.h", {install = false})
+    add_headerfiles("third_party/**.h", {install = false})
     -- Additional header search directory
-    add_includedirs("inc")
     add_includedirs("src")
+    add_includedirs("third_party")      -- nlohmann/json.hpp
+    add_includedirs("third_party/stb")  -- stb_image.h
     -- External libraries used by Acorn
     add_packages("glfw")
     add_packages("glm")
     add_packages("glad") 
     add_packages("assimp") 
     add_packages("flecs")
+    
     -- Other files to display in Rider
     add_extrafiles("shaders/**.vert", "shaders/**.frag")
-    add_extrafiles("textures/**.jpg", "textures/**.png")
+    add_extrafiles("assets_source/textures/**.jpg", "assets_source/textures/**.png")
     
  
 after_build(function (target)
@@ -65,17 +73,21 @@ after_build(function (target)
     os.mkdir(shaderdir)
     os.cp(path.join(os.projectdir(), "shaders", "*"), shaderdir)
     
-    local texturedir = path.join(target:targetdir(), "textures")
+    local texturedir = path.join(target:targetdir(), "assets_source", "textures")
     os.mkdir(texturedir)
-    os.cp(path.join(os.projectdir(), "textures", "*"), texturedir)
+    os.cp(path.join(os.projectdir(), "assets_source", "textures", "*"), texturedir)
     
-    local modeldir = path.join(target:targetdir(), "models")
+    local modeldir = path.join(target:targetdir(), "assets_source", "models")
     os.mkdir(modeldir)
-    os.cp(path.join(os.projectdir(), "models", "*"), modeldir)
+    os.cp(path.join(os.projectdir(), "assets_source", "models", "*"), modeldir)
     
-    local scenedir = path.join(target:targetdir(), "scenes")
+    local scenedir = path.join(target:targetdir(), "assets", "scenes")
     os.mkdir(scenedir)
-    os.cp(path.join(os.projectdir(), "scenes", "*.acorn"), scenedir)
+    os.cp(path.join(os.projectdir(), "assets", "scenes", "*.acscene"), scenedir)
+    
+    local contentdir = path.join(target:targetdir(), "assets", "content")
+    os.mkdir(contentdir)
+    os.cp(path.join(os.projectdir(), "assets", "content", "*"), contentdir)
 end)
 
 --

@@ -1,0 +1,8655 @@
+{
+  "defaultInstanceTransform": {
+    "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "format": "AcornModel",
+  "geometry": {
+    "file": "demo_model_9.g00000001.acmesh",
+    "revision": 1
+  },
+  "id": "fd9086e75746fe92-9ff35d636ee9bbe7",
+  "materialSlots": [
+    {
+      "defaultMaterial": "0000000000000000-0000000000000000",
+      "name": "Default",
+      "slotId": 1
+    }
+  ],
+  "name": "models/lpshead/head.OBJ",
+  "nodes": [
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Root",
+      "nodeId": 1,
+      "parentIndex": null,
+      "parts": []
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 0",
+      "nodeId": 2,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 0
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 1",
+      "nodeId": 3,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 1
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 2",
+      "nodeId": 4,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 2
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 3",
+      "nodeId": 5,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 3
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 4",
+      "nodeId": 6,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 4
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 5",
+      "nodeId": 7,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 5
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 6",
+      "nodeId": 8,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 6
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 7",
+      "nodeId": 9,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 7
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 8",
+      "nodeId": 10,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 8
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 9",
+      "nodeId": 11,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 9
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 10",
+      "nodeId": 12,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 10
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 11",
+      "nodeId": 13,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 11
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 12",
+      "nodeId": 14,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 12
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 13",
+      "nodeId": 15,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 13
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 14",
+      "nodeId": 16,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 14
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 15",
+      "nodeId": 17,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 15
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 16",
+      "nodeId": 18,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 16
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 17",
+      "nodeId": 19,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 17
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 18",
+      "nodeId": 20,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 18
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 19",
+      "nodeId": 21,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 19
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 20",
+      "nodeId": 22,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 20
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 21",
+      "nodeId": 23,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 21
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 22",
+      "nodeId": 24,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 22
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 23",
+      "nodeId": 25,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 23
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 24",
+      "nodeId": 26,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 24
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 25",
+      "nodeId": 27,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 25
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 26",
+      "nodeId": 28,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 26
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 27",
+      "nodeId": 29,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 27
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 28",
+      "nodeId": 30,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 28
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 29",
+      "nodeId": 31,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 29
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 30",
+      "nodeId": 32,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 30
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 31",
+      "nodeId": 33,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 31
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 32",
+      "nodeId": 34,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 32
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 33",
+      "nodeId": 35,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 33
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 34",
+      "nodeId": 36,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 34
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 35",
+      "nodeId": 37,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 35
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 36",
+      "nodeId": 38,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 36
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 37",
+      "nodeId": 39,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 37
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 38",
+      "nodeId": 40,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 38
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 39",
+      "nodeId": 41,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 39
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 40",
+      "nodeId": 42,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 40
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 41",
+      "nodeId": 43,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 41
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 42",
+      "nodeId": 44,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 42
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 43",
+      "nodeId": 45,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 43
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 44",
+      "nodeId": 46,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 44
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 45",
+      "nodeId": 47,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 45
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 46",
+      "nodeId": 48,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 46
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 47",
+      "nodeId": 49,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 47
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 48",
+      "nodeId": 50,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 48
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 49",
+      "nodeId": 51,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 49
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 50",
+      "nodeId": 52,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 50
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 51",
+      "nodeId": 53,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 51
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 52",
+      "nodeId": 54,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 52
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 53",
+      "nodeId": 55,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 53
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 54",
+      "nodeId": 56,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 54
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 55",
+      "nodeId": 57,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 55
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 56",
+      "nodeId": 58,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 56
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 57",
+      "nodeId": 59,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 57
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 58",
+      "nodeId": 60,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 58
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 59",
+      "nodeId": 61,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 59
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 60",
+      "nodeId": 62,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 60
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 61",
+      "nodeId": 63,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 61
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 62",
+      "nodeId": 64,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 62
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 63",
+      "nodeId": 65,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 63
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 64",
+      "nodeId": 66,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 64
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 65",
+      "nodeId": 67,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 65
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 66",
+      "nodeId": 68,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 66
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 67",
+      "nodeId": 69,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 67
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 68",
+      "nodeId": 70,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 68
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 69",
+      "nodeId": 71,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 69
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 70",
+      "nodeId": 72,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 70
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 71",
+      "nodeId": 73,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 71
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 72",
+      "nodeId": 74,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 72
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 73",
+      "nodeId": 75,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 73
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 74",
+      "nodeId": 76,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 74
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 75",
+      "nodeId": 77,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 75
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 76",
+      "nodeId": 78,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 76
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 77",
+      "nodeId": 79,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 77
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 78",
+      "nodeId": 80,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 78
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 79",
+      "nodeId": 81,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 79
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 80",
+      "nodeId": 82,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 80
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 81",
+      "nodeId": 83,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 81
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 82",
+      "nodeId": 84,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 82
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 83",
+      "nodeId": 85,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 83
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 84",
+      "nodeId": 86,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 84
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 85",
+      "nodeId": 87,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 85
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 86",
+      "nodeId": 88,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 86
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 87",
+      "nodeId": 89,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 87
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 88",
+      "nodeId": 90,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 88
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 89",
+      "nodeId": 91,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 89
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 90",
+      "nodeId": 92,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 90
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 91",
+      "nodeId": 93,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 91
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 92",
+      "nodeId": 94,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 92
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 93",
+      "nodeId": 95,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 93
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 94",
+      "nodeId": 96,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 94
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 95",
+      "nodeId": 97,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 95
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 96",
+      "nodeId": 98,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 96
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 97",
+      "nodeId": 99,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 97
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 98",
+      "nodeId": 100,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 98
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 99",
+      "nodeId": 101,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 99
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 100",
+      "nodeId": 102,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 100
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 101",
+      "nodeId": 103,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 101
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 102",
+      "nodeId": 104,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 102
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 103",
+      "nodeId": 105,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 103
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 104",
+      "nodeId": 106,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 104
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 105",
+      "nodeId": 107,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 105
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 106",
+      "nodeId": 108,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 106
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 107",
+      "nodeId": 109,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 107
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 108",
+      "nodeId": 110,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 108
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 109",
+      "nodeId": 111,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 109
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 110",
+      "nodeId": 112,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 110
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 111",
+      "nodeId": 113,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 111
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 112",
+      "nodeId": 114,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 112
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 113",
+      "nodeId": 115,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 113
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 114",
+      "nodeId": 116,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 114
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 115",
+      "nodeId": 117,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 115
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 116",
+      "nodeId": 118,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 116
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 117",
+      "nodeId": 119,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 117
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 118",
+      "nodeId": 120,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 118
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 119",
+      "nodeId": 121,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 119
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 120",
+      "nodeId": 122,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 120
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 121",
+      "nodeId": 123,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 121
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 122",
+      "nodeId": 124,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 122
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 123",
+      "nodeId": 125,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 123
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 124",
+      "nodeId": 126,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 124
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 125",
+      "nodeId": 127,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 125
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 126",
+      "nodeId": 128,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 126
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 127",
+      "nodeId": 129,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 127
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 128",
+      "nodeId": 130,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 128
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 129",
+      "nodeId": 131,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 129
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 130",
+      "nodeId": 132,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 130
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 131",
+      "nodeId": 133,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 131
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 132",
+      "nodeId": 134,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 132
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 133",
+      "nodeId": 135,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 133
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 134",
+      "nodeId": 136,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 134
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 135",
+      "nodeId": 137,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 135
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 136",
+      "nodeId": 138,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 136
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 137",
+      "nodeId": 139,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 137
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 138",
+      "nodeId": 140,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 138
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 139",
+      "nodeId": 141,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 139
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 140",
+      "nodeId": 142,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 140
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 141",
+      "nodeId": 143,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 141
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 142",
+      "nodeId": 144,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 142
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 143",
+      "nodeId": 145,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 143
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 144",
+      "nodeId": 146,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 144
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 145",
+      "nodeId": 147,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 145
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 146",
+      "nodeId": 148,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 146
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 147",
+      "nodeId": 149,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 147
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 148",
+      "nodeId": 150,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 148
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 149",
+      "nodeId": 151,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 149
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 150",
+      "nodeId": 152,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 150
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 151",
+      "nodeId": 153,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 151
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 152",
+      "nodeId": 154,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 152
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 153",
+      "nodeId": 155,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 153
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 154",
+      "nodeId": 156,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 154
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 155",
+      "nodeId": 157,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 155
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 156",
+      "nodeId": 158,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 156
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 157",
+      "nodeId": 159,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 157
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 158",
+      "nodeId": 160,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 158
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 159",
+      "nodeId": 161,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 159
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 160",
+      "nodeId": 162,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 160
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 161",
+      "nodeId": 163,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 161
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 162",
+      "nodeId": 164,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 162
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 163",
+      "nodeId": 165,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 163
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 164",
+      "nodeId": 166,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 164
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 165",
+      "nodeId": 167,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 165
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 166",
+      "nodeId": 168,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 166
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 167",
+      "nodeId": 169,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 167
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 168",
+      "nodeId": 170,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 168
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 169",
+      "nodeId": 171,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 169
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 170",
+      "nodeId": 172,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 170
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 171",
+      "nodeId": 173,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 171
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 172",
+      "nodeId": 174,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 172
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 173",
+      "nodeId": 175,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 173
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 174",
+      "nodeId": 176,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 174
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 175",
+      "nodeId": 177,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 175
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 176",
+      "nodeId": 178,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 176
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 177",
+      "nodeId": 179,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 177
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 178",
+      "nodeId": 180,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 178
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 179",
+      "nodeId": 181,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 179
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 180",
+      "nodeId": 182,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 180
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 181",
+      "nodeId": 183,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 181
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 182",
+      "nodeId": 184,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 182
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 183",
+      "nodeId": 185,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 183
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 184",
+      "nodeId": 186,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 184
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 185",
+      "nodeId": 187,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 185
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 186",
+      "nodeId": 188,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 186
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 187",
+      "nodeId": 189,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 187
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 188",
+      "nodeId": 190,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 188
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 189",
+      "nodeId": 191,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 189
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 190",
+      "nodeId": 192,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 190
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 191",
+      "nodeId": 193,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 191
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 192",
+      "nodeId": 194,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 192
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 193",
+      "nodeId": 195,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 193
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 194",
+      "nodeId": 196,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 194
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 195",
+      "nodeId": 197,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 195
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 196",
+      "nodeId": 198,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 196
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 197",
+      "nodeId": 199,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 197
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 198",
+      "nodeId": 200,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 198
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 199",
+      "nodeId": 201,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 199
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 200",
+      "nodeId": 202,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 200
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 201",
+      "nodeId": 203,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 201
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 202",
+      "nodeId": 204,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 202
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 203",
+      "nodeId": 205,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 203
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 204",
+      "nodeId": 206,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 204
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 205",
+      "nodeId": 207,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 205
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 206",
+      "nodeId": 208,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 206
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 207",
+      "nodeId": 209,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 207
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 208",
+      "nodeId": 210,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 208
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 209",
+      "nodeId": 211,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 209
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 210",
+      "nodeId": 212,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 210
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 211",
+      "nodeId": 213,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 211
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 212",
+      "nodeId": 214,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 212
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 213",
+      "nodeId": 215,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 213
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 214",
+      "nodeId": 216,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 214
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 215",
+      "nodeId": 217,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 215
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 216",
+      "nodeId": 218,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 216
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 217",
+      "nodeId": 219,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 217
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 218",
+      "nodeId": 220,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 218
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 219",
+      "nodeId": 221,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 219
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 220",
+      "nodeId": 222,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 220
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 221",
+      "nodeId": 223,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 221
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 222",
+      "nodeId": 224,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 222
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 223",
+      "nodeId": 225,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 223
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 224",
+      "nodeId": 226,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 224
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 225",
+      "nodeId": 227,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 225
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 226",
+      "nodeId": 228,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 226
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 227",
+      "nodeId": 229,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 227
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 228",
+      "nodeId": 230,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 228
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 229",
+      "nodeId": 231,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 229
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 230",
+      "nodeId": 232,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 230
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 231",
+      "nodeId": 233,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 231
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 232",
+      "nodeId": 234,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 232
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 233",
+      "nodeId": 235,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 233
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 234",
+      "nodeId": 236,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 234
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 235",
+      "nodeId": 237,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 235
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 236",
+      "nodeId": 238,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 236
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 237",
+      "nodeId": 239,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 237
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 238",
+      "nodeId": 240,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 238
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 239",
+      "nodeId": 241,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 239
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 240",
+      "nodeId": 242,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 240
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 241",
+      "nodeId": 243,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 241
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 242",
+      "nodeId": 244,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 242
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 243",
+      "nodeId": 245,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 243
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 244",
+      "nodeId": 246,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 244
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 245",
+      "nodeId": 247,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 245
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 246",
+      "nodeId": 248,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 246
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 247",
+      "nodeId": 249,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 247
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 248",
+      "nodeId": 250,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 248
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 249",
+      "nodeId": 251,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 249
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 250",
+      "nodeId": 252,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 250
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 251",
+      "nodeId": 253,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 251
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 252",
+      "nodeId": 254,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 252
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 253",
+      "nodeId": 255,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 253
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 254",
+      "nodeId": 256,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 254
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 255",
+      "nodeId": 257,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 255
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 256",
+      "nodeId": 258,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 256
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 257",
+      "nodeId": 259,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 257
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 258",
+      "nodeId": 260,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 258
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 259",
+      "nodeId": 261,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 259
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 260",
+      "nodeId": 262,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 260
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 261",
+      "nodeId": 263,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 261
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 262",
+      "nodeId": 264,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 262
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 263",
+      "nodeId": 265,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 263
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 264",
+      "nodeId": 266,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 264
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 265",
+      "nodeId": 267,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 265
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 266",
+      "nodeId": 268,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 266
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 267",
+      "nodeId": 269,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 267
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 268",
+      "nodeId": 270,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 268
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 269",
+      "nodeId": 271,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 269
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 270",
+      "nodeId": 272,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 270
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 271",
+      "nodeId": 273,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 271
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 272",
+      "nodeId": 274,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 272
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 273",
+      "nodeId": 275,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 273
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 274",
+      "nodeId": 276,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 274
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 275",
+      "nodeId": 277,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 275
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 276",
+      "nodeId": 278,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 276
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 277",
+      "nodeId": 279,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 277
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 278",
+      "nodeId": 280,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 278
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 279",
+      "nodeId": 281,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 279
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 280",
+      "nodeId": 282,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 280
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 281",
+      "nodeId": 283,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 281
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 282",
+      "nodeId": 284,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 282
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 283",
+      "nodeId": 285,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 283
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 284",
+      "nodeId": 286,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 284
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 285",
+      "nodeId": 287,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 285
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 286",
+      "nodeId": 288,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 286
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 287",
+      "nodeId": 289,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 287
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 288",
+      "nodeId": 290,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 288
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 289",
+      "nodeId": 291,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 289
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 290",
+      "nodeId": 292,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 290
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 291",
+      "nodeId": 293,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 291
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 292",
+      "nodeId": 294,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 292
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 293",
+      "nodeId": 295,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 293
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 294",
+      "nodeId": 296,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 294
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 295",
+      "nodeId": 297,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 295
+        }
+      ]
+    }
+  ],
+  "orientationCorrection": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reimport": {
+    "flipUVs": true,
+    "source": "assets_source/models/lpshead/head.OBJ"
+  },
+  "version": 1
+}

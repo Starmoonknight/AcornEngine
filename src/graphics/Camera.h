@@ -35,7 +35,7 @@ namespace Rendering
     };
     
     
-    enum class EProjectionType
+    enum class ProjectionType
     {
         PERSPECTIVE,
         ORTHOGRAPHIC,
@@ -43,7 +43,7 @@ namespace Rendering
     
     struct ProjectionSettings
     {
-        EProjectionType projectionType = EProjectionType::PERSPECTIVE;
+        ProjectionType projectionType = ProjectionType::PERSPECTIVE;
         
         float verticalFovDegrees = 70.0f;
         float orthographicHeight = 10.0f;

@@ -39,7 +39,7 @@ namespace Assets
     // Create a texture record in Flecs and return its identity.
     // This copies the record, not the GPU image.
     // The existing texture owner remains responsible for glDeleteTextures.
-    inline AcornData::TextureId StoreTexture(
+    inline AcornData::TextureEntityId StoreTexture(
         flecs::world& world,
         const AcornData::Texture& texture)
     {
@@ -56,7 +56,7 @@ namespace Assets
     
     // Create an independent material record.
     // Its texture reference still points to the same shared texture.
-    inline AcornData::MaterialId StoreMaterial(
+    inline AcornData::MaterialEntityId StoreMaterial(
         flecs::world& world,
         const AcornData::Material& material)
     {
@@ -73,7 +73,7 @@ namespace Assets
     // Store a structurally valid model definition.
     // Throws before creating an entity if the definition is invalid.
     // Geometry lifetime and material-entity validity remain caller obligations.
-    inline AcornData::ModelAssetId StoreModel(
+    inline AcornData::ModelEntityId StoreModel(
         flecs::world& world,
         const AcornData::ModelAsset& asset)
     {
@@ -97,7 +97,7 @@ namespace Assets
     // Texture references are borrowed/shared, not duplicated.
     inline AcornData::Material MakeMaterial(
         const AcornData::ModelRenderSettings& old,
-        AcornData::TextureId texture)
+        AcornData::TextureEntityId texture)
     {
         AcornData::Material material;
         material.baseColor = old.tintColor;
@@ -132,11 +132,11 @@ namespace Assets
         //
         // name and fallback are used only when creating the first asset.
         // Customized presets must be stored separately, not through this lookup.
-        AcornData::ModelAssetId GetOrCreate(
+        AcornData::ModelEntityId GetOrCreate(
             flecs::world& world,
             const AcornData::GpuModel& geometry,
             const std::string& name,
-            AcornData::MaterialId fallback)
+            AcornData::MaterialEntityId fallback)
         {
             if (const auto found = ids.find(&geometry);
                 found != ids.end())
@@ -158,7 +158,7 @@ namespace Assets
     private:
         std::unordered_map<
             const AcornData::GpuModel*,
-            AcornData::ModelAssetId> ids;
+            AcornData::ModelEntityId> ids;
     };
     
     

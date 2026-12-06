@@ -26,10 +26,10 @@ namespace AcornData
     
     
     
-    struct ModelAssetId
+    struct ModelEntityId
     {
-        // Flecs entity containing ModelAsset.
-        // Zero means no model asset is assigned.
+        // Session-only Flecs entity containing the old ModelAsset component.
+        // Zero means no entity. Never write this ID into a native asset file.
         flecs::entity_t value = 0;
     };
     
@@ -38,7 +38,7 @@ namespace AcornData
     struct MaterialSlot
     {
         std::string name;
-        MaterialId material;
+        MaterialEntityId material;
     };
     
     
@@ -97,7 +97,7 @@ namespace AcornData
         std::vector<ModelNode> nodes;
 
         // Un-assigned means use the normal part assignments.
-        MaterialId wholeMaterialOverride{};
+        MaterialEntityId wholeMaterialOverride{};
         
         // Check structural references before rendering:
         // geometry exists, nodes exist, parents precede children,
@@ -194,7 +194,7 @@ namespace Assets
     AcornData::ModelAsset MakeFlatModelAsset(
         const AcornData::GpuModel& geometry,
         std::string name,
-        AcornData::MaterialId defaultMaterial);
+        AcornData::MaterialEntityId defaultMaterial);
     
     
 }

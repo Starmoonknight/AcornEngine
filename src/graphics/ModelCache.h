@@ -14,7 +14,7 @@
 namespace Assets
 {
     
-    enum class EModelImporter
+    enum class ModelImporter
     {
         CustomObj,
         Assimp
@@ -23,7 +23,7 @@ namespace Assets
     
     struct ModelImportSettings
     {
-        EModelImporter importer = EModelImporter::Assimp;
+        ModelImporter importer = ModelImporter::Assimp;
         bool flipUVs = false;
         
         // Only used by the custom OBJ importer.

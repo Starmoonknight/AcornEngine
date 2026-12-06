@@ -1,0 +1,129 @@
+{
+  "defaultInstanceTransform": {
+    "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "format": "AcornModel",
+  "geometry": {
+    "file": "demo_model_6.g00000001.acmesh",
+    "revision": 1
+  },
+  "id": "834db7a62abb0cee-e26a3c11a3aa7a84",
+  "materialSlots": [
+    {
+      "defaultMaterial": "0000000000000000-0000000000000000",
+      "name": "Default",
+      "slotId": 1
+    }
+  ],
+  "name": "models/teapot/teapot.obj",
+  "nodes": [
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Root",
+      "nodeId": 1,
+      "parentIndex": null,
+      "parts": []
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 0",
+      "nodeId": 2,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 0
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 1",
+      "nodeId": 3,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 1
+        }
+      ]
+    }
+  ],
+  "orientationCorrection": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reimport": {
+    "flipUVs": true,
+    "source": "assets_source/models/teapot/teapot.obj"
+  },
+  "version": 1
+}

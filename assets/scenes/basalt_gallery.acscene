@@ -1,0 +1,3292 @@
+{
+  "backgroundColor": [
+    0.3499999940395355,
+    0.41999998688697815,
+    0.5
+  ],
+  "format": "AcornScene",
+  "goalPosition": [
+    25.0,
+    -9.755515098571777,
+    -25.0
+  ],
+  "goalRadius": 1.5,
+  "models": [
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e4c5a5b0c10a1dec-1a001fdb6be9505a",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -14.661569595336914,
+          25.0
+        ],
+        "scale": [
+          10.0,
+          6.676861763000488,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e4c5a5b0c10a1dec-1a001fdb6be9505a",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -14.340373992919922,
+          25.0
+        ],
+        "scale": [
+          10.0,
+          7.3192524909973145,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e4c5a5b0c10a1dec-1a001fdb6be9505a",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -12.801321983337402,
+          25.0
+        ],
+        "scale": [
+          10.0,
+          10.397356033325195,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e4c5a5b0c10a1dec-1a001fdb6be9505a",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -14.117639541625977,
+          25.0
+        ],
+        "scale": [
+          10.0,
+          7.764720916748047,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e4c5a5b0c10a1dec-1a001fdb6be9505a",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -13.253747940063477,
+          25.0
+        ],
+        "scale": [
+          10.0,
+          9.492504119873047,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e4c5a5b0c10a1dec-1a001fdb6be9505a",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -13.57574462890625,
+          25.0
+        ],
+        "scale": [
+          10.0,
+          8.8485107421875,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "30691d9d511359dc-0e13579f82c6a013",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -13.615020751953125,
+          15.0
+        ],
+        "scale": [
+          10.0,
+          8.769957542419434,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "30691d9d511359dc-0e13579f82c6a013",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -14.227192878723145,
+          15.0
+        ],
+        "scale": [
+          10.0,
+          7.545614242553711,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "30691d9d511359dc-0e13579f82c6a013",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -12.520133018493652,
+          15.0
+        ],
+        "scale": [
+          10.0,
+          10.959733963012695,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "30691d9d511359dc-0e13579f82c6a013",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -13.07467269897461,
+          15.0
+        ],
+        "scale": [
+          10.0,
+          9.850655555725098,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "30691d9d511359dc-0e13579f82c6a013",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -13.894598960876465,
+          15.0
+        ],
+        "scale": [
+          10.0,
+          8.21080207824707,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "30691d9d511359dc-0e13579f82c6a013",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -14.84115219116211,
+          15.0
+        ],
+        "scale": [
+          10.0,
+          6.3176960945129395,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4cee566a8fb7166f-1e8d02549563c783",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -13.045551300048828,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          9.908897399902344,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4cee566a8fb7166f-1e8d02549563c783",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -12.38414192199707,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          11.231715202331543,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4cee566a8fb7166f-1e8d02549563c783",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -13.323742866516113,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          9.352514266967773,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4cee566a8fb7166f-1e8d02549563c783",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -13.098758697509766,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          9.802481651306152,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4cee566a8fb7166f-1e8d02549563c783",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -14.53439712524414,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          6.931206703186035,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4cee566a8fb7166f-1e8d02549563c783",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -13.017130851745605,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          9.965738296508789,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "d92170bcf4218df9-f41292bb318dc4da",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -14.134737014770508,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          7.730525016784668,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "d92170bcf4218df9-f41292bb318dc4da",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -14.051368713378906,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          7.897263526916504,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "d92170bcf4218df9-f41292bb318dc4da",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -12.498056411743164,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          11.003888130187988,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "d92170bcf4218df9-f41292bb318dc4da",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -14.797674179077148,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          6.404651641845703,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "d92170bcf4218df9-f41292bb318dc4da",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -13.929447174072266,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          8.141104698181152,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "d92170bcf4218df9-f41292bb318dc4da",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -13.223427772521973,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          9.553144454956055,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "a7709d139afb0758-de0004bcc04da3fc",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -13.554590225219727,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          8.89081859588623,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "a7709d139afb0758-de0004bcc04da3fc",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -13.113195419311523,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          9.773608207702637,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "a7709d139afb0758-de0004bcc04da3fc",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -12.327245712280273,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          11.345508575439453,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "a7709d139afb0758-de0004bcc04da3fc",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -12.56658935546875,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          10.866820335388184,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "a7709d139afb0758-de0004bcc04da3fc",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -14.792198181152344,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          6.415602684020996,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "a7709d139afb0758-de0004bcc04da3fc",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -14.86042308807373,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          6.279153347015381,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "385609b583595283-f2bab6ce94988984",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -14.993278503417969,
+          -25.0
+        ],
+        "scale": [
+          10.0,
+          6.013443946838379,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "385609b583595283-f2bab6ce94988984",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -12.265850067138672,
+          -25.0
+        ],
+        "scale": [
+          10.0,
+          11.468299865722656,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "385609b583595283-f2bab6ce94988984",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -13.932416915893555,
+          -25.0
+        ],
+        "scale": [
+          10.0,
+          8.13516616821289,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "385609b583595283-f2bab6ce94988984",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -12.263185501098633,
+          -25.0
+        ],
+        "scale": [
+          10.0,
+          11.47362995147705,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "385609b583595283-f2bab6ce94988984",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -13.701971054077148,
+          -25.0
+        ],
+        "scale": [
+          10.0,
+          8.596056938171387,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "385609b583595283-f2bab6ce94988984",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -14.377758026123047,
+          -25.0
+        ],
+        "scale": [
+          10.0,
+          7.244484901428223,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "fa38bf7a9f3bcd9d-e9eb1b9750843bc1",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "900a80b63d66ef86-cb85839cc35a6dc3",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/backpack/backpack.obj",
+      "pose": {
+        "orientation": [
+          0.9797967076301575,
+          0.0,
+          0.19999605417251587,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -6.409344673156738,
+          15.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "fa38bf7a9f3bcd9d-e9eb1b9750843bc1",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "900a80b63d66ef86-cb85839cc35a6dc3",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/backpack/backpack.obj",
+      "pose": {
+        "orientation": [
+          0.6570014357566833,
+          0.0,
+          0.7538893222808838,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -5.300266265869141,
+          15.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "fa38bf7a9f3bcd9d-e9eb1b9750843bc1",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "900a80b63d66ef86-cb85839cc35a6dc3",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/backpack/backpack.obj",
+      "pose": {
+        "orientation": [
+          0.5080740451812744,
+          0.0,
+          0.8613134026527405,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -4.786370277404785,
+          -25.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "231a89fc18f1c3d4-ab0a16331e19c8c7",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.618373692035675,
+          0.0,
+          0.7858842015266418,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -9.1514892578125,
+          25.0
+        ],
+        "scale": [
+          0.02500000037252903,
+          0.02500000037252903,
+          0.02500000037252903
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "231a89fc18f1c3d4-ab0a16331e19c8c7",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.5176711082458496,
+          0.0,
+          0.8555797338485718,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -9.403943061828613,
+          -25.0
+        ],
+        "scale": [
+          0.02500000037252903,
+          0.02500000037252903,
+          0.02500000037252903
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "231a89fc18f1c3d4-ab0a16331e19c8c7",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.9999932050704956,
+          0.0,
+          0.003688954981043935,
+          0.0
+        ],
+        "position": [
+          15.0,
+          -8.507495880126953,
+          25.0
+        ],
+        "scale": [
+          0.02500000037252903,
+          0.02500000037252903,
+          0.02500000037252903
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "fd9086e75746fe92-9ff35d636ee9bbe7",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "040b366c2039d52e-aa75de5936e8ef2f",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/lpshead/head.OBJ",
+      "pose": {
+        "orientation": [
+          0.4321092367172241,
+          0.0,
+          0.9018212556838989,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -3.8961119651794434,
+          -5.0
+        ],
+        "scale": [
+          10.0,
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "fd9086e75746fe92-9ff35d636ee9bbe7",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "040b366c2039d52e-aa75de5936e8ef2f",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/lpshead/head.OBJ",
+      "pose": {
+        "orientation": [
+          0.9895651340484619,
+          0.0,
+          0.14408621191978455,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -4.033179759979248,
+          -15.0
+        ],
+        "scale": [
+          10.0,
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "fd9086e75746fe92-9ff35d636ee9bbe7",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "040b366c2039d52e-aa75de5936e8ef2f",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/lpshead/head.OBJ",
+      "pose": {
+        "orientation": [
+          0.888951301574707,
+          0.0,
+          0.4580017626285553,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -5.547485828399658,
+          5.0
+        ],
+        "scale": [
+          10.0,
+          10.0,
+          10.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e7d467c18929af95-df0ba57bc5bd7a31",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.9988788366317749,
+          0.0,
+          0.04734190180897713,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -8.121402740478516,
+          5.0
+        ],
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e7d467c18929af95-df0ba57bc5bd7a31",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.6526294946670532,
+          0.0,
+          0.7576771974563599,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -6.562000274658203,
+          -25.0
+        ],
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e7d467c18929af95-df0ba57bc5bd7a31",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.9998919367790222,
+          0.0,
+          0.01470149215310812,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -6.684791564941406,
+          -15.0
+        ],
+        "scale": [
+          0.009999999776482582,
+          0.009999999776482582,
+          0.009999999776482582
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "c2f6701ef2378e93-d0770cea01e2351a",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "9a15a3570d9f9002-b1225b5191b60005",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/sportsCar/sportsCar.obj",
+      "pose": {
+        "orientation": [
+          -0.8011802434921265,
+          0.0,
+          0.5984233021736145,
+          0.0
+        ],
+        "position": [
+          5.0,
+          -8.197518348693848,
+          5.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "c2f6701ef2378e93-d0770cea01e2351a",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "9a15a3570d9f9002-b1225b5191b60005",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/sportsCar/sportsCar.obj",
+      "pose": {
+        "orientation": [
+          -0.6307222843170166,
+          0.0,
+          0.776008665561676,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -8.446855545043945,
+          -5.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "c2f6701ef2378e93-d0770cea01e2351a",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "9a15a3570d9f9002-b1225b5191b60005",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/sportsCar/sportsCar.obj",
+      "pose": {
+        "orientation": [
+          -0.9745474457740784,
+          0.0,
+          0.2241813987493515,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -8.034261703491211,
+          5.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "61446e41f655446a-da1de5b70478be7b",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/suzanne/suzanne.obj",
+      "pose": {
+        "orientation": [
+          0.08188803493976593,
+          0.0,
+          0.9966416358947754,
+          0.0
+        ],
+        "position": [
+          -5.0,
+          -6.622643947601318,
+          25.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "dbe66dec10c0bd7a-37dd13f0d3fdfe13",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/suzanne/suzanne.obj",
+      "pose": {
+        "orientation": [
+          0.6582756638526917,
+          0.0,
+          0.752777099609375,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -5.788284778594971,
+          5.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "f039914d2eb9e08e-ed3cfdfb84d36baf",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/suzanne/suzanne.obj",
+      "pose": {
+        "orientation": [
+          -0.993512749671936,
+          0.0,
+          0.11372078210115433,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -7.246391773223877,
+          -15.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": false,
+        "materialOverrides": [
+          {
+            "materialId": "d77983d3e8d6d022-b017f37f04468b53",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          25.0,
+          -9.755515098571777,
+          -25.0
+        ],
+        "scale": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ]
+      }
+    }
+  ],
+  "name": "Basalt Gallery",
+  "players": [
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "c96d5734712c1def-a3528bb444cd610d",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 1",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -25.0,
+          -10.323138236999512,
+          25.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    },
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e417a2cf6ab14301-6003b54137f41ea5",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 2",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -15.0,
+          -9.680747985839844,
+          25.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    }
+  ],
+  "version": 1,
+  "viewLayout": 0
+}

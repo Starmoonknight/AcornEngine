@@ -1,0 +1,4667 @@
+{
+  "backgroundColor": [
+    0.05999999865889549,
+    0.07999999821186066,
+    0.14000000059604645
+  ],
+  "format": "AcornScene",
+  "goalPosition": [
+    6.250889301300049,
+    7.818984508514404,
+    4.288099765777588
+  ],
+  "goalRadius": 1.5,
+  "models": [
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.21420073509216309,
+          0.8078824281692505,
+          -0.2477595955133438,
+          0.48995840549468994
+        ],
+        "position": [
+          14.181755065917969,
+          -6.841378211975098,
+          -14.196005821228027
+        ],
+        "scale": [
+          0.013127939775586128,
+          0.013127939775586128,
+          0.013127939775586128
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6466371417045593,
+          0.005640178918838501,
+          -0.7497353553771973,
+          0.1404479742050171
+        ],
+        "position": [
+          7.164257049560547,
+          -8.680135726928711,
+          -7.218053817749023
+        ],
+        "scale": [
+          0.016778843477368355,
+          0.016778843477368355,
+          0.016778843477368355
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.19396208226680756,
+          -0.7392123341560364,
+          0.2301402986049652,
+          0.6024777293205261
+        ],
+        "position": [
+          0.44022178649902344,
+          10.007904052734375,
+          9.433242797851563
+        ],
+        "scale": [
+          0.03893204405903816,
+          0.03893204405903816,
+          0.03893204405903816
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6233857274055481,
+          -0.06870151311159134,
+          -0.7329854369163513,
+          -0.2634441554546356
+        ],
+        "position": [
+          4.748321533203125,
+          -7.235401153564453,
+          12.939895629882813
+        ],
+        "scale": [
+          0.04153458774089813,
+          0.04153458774089813,
+          0.04153458774089813
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.1849862039089203,
+          0.7783587574958801,
+          -0.5986425876617432,
+          0.03955831378698349
+        ],
+        "position": [
+          -17.99847412109375,
+          -5.035085678100586,
+          21.285438537597656
+        ],
+        "scale": [
+          0.014230365864932537,
+          0.014230365864932537,
+          0.014230365864932537
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.7129903435707092,
+          0.3984623849391937,
+          -0.24289683997631073,
+          -0.5233293771743774
+        ],
+        "position": [
+          17.583866119384766,
+          17.194438934326172,
+          10.805656433105469
+        ],
+        "scale": [
+          0.012996693141758442,
+          0.012996693141758442,
+          0.012996693141758442
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.903547465801239,
+          -0.3804953992366791,
+          -0.01852530986070633,
+          0.19616831839084625
+        ],
+        "position": [
+          3.890592575073242,
+          -12.688188552856445,
+          24.91539764404297
+        ],
+        "scale": [
+          0.015046303160488605,
+          0.015046303160488605,
+          0.015046303160488605
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6417335271835327,
+          0.2718014717102051,
+          0.7088674306869507,
+          -0.10866907238960266
+        ],
+        "position": [
+          13.643051147460938,
+          19.031700134277344,
+          13.545246124267578
+        ],
+        "scale": [
+          0.021887945011258125,
+          0.021887945011258125,
+          0.021887945011258125
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.1927877962589264,
+          0.007181578315794468,
+          0.4908861815929413,
+          0.8495953679084778
+        ],
+        "position": [
+          5.46995735168457,
+          15.360206604003906,
+          -2.385784149169922
+        ],
+        "scale": [
+          0.03058294765651226,
+          0.03058294765651226,
+          0.03058294765651226
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.3694005608558655,
+          -0.5542473793029785,
+          -0.1598842889070511,
+          0.7285534143447876
+        ],
+        "position": [
+          -4.999818801879883,
+          -10.800604820251465,
+          -11.743643760681152
+        ],
+        "scale": [
+          0.030541373416781425,
+          0.030541373416781425,
+          0.030541373416781425
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.261665403842926,
+          0.9379715919494629,
+          0.016888495534658432,
+          0.22683770954608917
+        ],
+        "position": [
+          19.988121032714844,
+          2.658477783203125,
+          23.673114776611328
+        ],
+        "scale": [
+          0.023243647068738937,
+          0.023243647068738937,
+          0.023243647068738937
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.17868942022323608,
+          -0.8440842628479004,
+          -0.1305338442325592,
+          -0.48841872811317444
+        ],
+        "position": [
+          -21.727863311767578,
+          -17.917713165283203,
+          -2.5746707916259766
+        ],
+        "scale": [
+          0.035904038697481155,
+          0.035904038697481155,
+          0.035904038697481155
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.7906268835067749,
+          0.3384826183319092,
+          -0.34678977727890015,
+          -0.374266654253006
+        ],
+        "position": [
+          23.468032836914063,
+          9.653373718261719,
+          -6.260332107543945
+        ],
+        "scale": [
+          0.04080412909388542,
+          0.04080412909388542,
+          0.04080412909388542
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.4016762673854828,
+          -0.2990903854370117,
+          0.05569256842136383,
+          0.863770604133606
+        ],
+        "position": [
+          -5.2492523193359375,
+          5.196382522583008,
+          -23.348539352416992
+        ],
+        "scale": [
+          0.03454365208745003,
+          0.03454365208745003,
+          0.03454365208745003
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.2559829354286194,
+          0.6594787240028381,
+          0.7009289264678955,
+          0.09088097512722015
+        ],
+        "position": [
+          -23.91500473022461,
+          -15.933210372924805,
+          14.802940368652344
+        ],
+        "scale": [
+          0.037089753895998,
+          0.037089753895998,
+          0.037089753895998
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.693192720413208,
+          0.6731244325637817,
+          0.15873047709465027,
+          0.20295831561088562
+        ],
+        "position": [
+          6.197380065917969,
+          0.7567100524902344,
+          12.940834045410156
+        ],
+        "scale": [
+          0.019142359495162964,
+          0.019142359495162964,
+          0.019142359495162964
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.34870487451553345,
+          -0.09157974272966385,
+          -0.932746410369873,
+          -0.00147903710603714
+        ],
+        "position": [
+          16.586666107177734,
+          18.54477310180664,
+          -1.3228511810302734
+        ],
+        "scale": [
+          0.025858242064714432,
+          0.025858242064714432,
+          0.025858242064714432
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "79c90acdb2c258ea-a7bcec88904e90a9",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.13447284698486328,
+          -0.841781497001648,
+          0.4812641143798828,
+          0.2042204886674881
+        ],
+        "position": [
+          6.954738616943359,
+          8.343313217163086,
+          4.368602752685547
+        ],
+        "scale": [
+          0.022122172638773918,
+          0.022122172638773918,
+          0.022122172638773918
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.03395991027355194,
+          -0.8376142978668213,
+          0.5223118662834167,
+          -0.1563313603401184
+        ],
+        "position": [
+          -19.49506378173828,
+          15.481483459472656,
+          24.745338439941406
+        ],
+        "scale": [
+          0.0240876916795969,
+          0.0240876916795969,
+          0.0240876916795969
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.27330639958381653,
+          0.0390220507979393,
+          -0.5160630941390991,
+          -0.8108389377593994
+        ],
+        "position": [
+          9.793487548828125,
+          -12.547252655029297,
+          -13.26082992553711
+        ],
+        "scale": [
+          0.013645477592945099,
+          0.013645477592945099,
+          0.013645477592945099
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.07875913381576538,
+          -0.39951956272125244,
+          -0.5069847702980042,
+          -0.7597023248672485
+        ],
+        "position": [
+          16.199810028076172,
+          -17.872426986694336,
+          -8.399105072021484
+        ],
+        "scale": [
+          0.04281534254550934,
+          0.04281534254550934,
+          0.04281534254550934
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.36875855922698975,
+          -0.24913853406906128,
+          0.8897507190704346,
+          -0.1014435663819313
+        ],
+        "position": [
+          0.19335174560546875,
+          12.647327423095703,
+          7.313594818115234
+        ],
+        "scale": [
+          0.012930032797157764,
+          0.012930032797157764,
+          0.012930032797157764
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.38602298498153687,
+          0.4638673663139343,
+          0.752101719379425,
+          -0.2648707926273346
+        ],
+        "position": [
+          -18.835403442382813,
+          1.7411727905273438,
+          -17.901805877685547
+        ],
+        "scale": [
+          0.037326548248529434,
+          0.037326548248529434,
+          0.037326548248529434
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5540825128555298,
+          -0.004064232110977173,
+          -0.37721335887908936,
+          -0.7420822978019714
+        ],
+        "position": [
+          16.215213775634766,
+          -0.8357505798339844,
+          16.790645599365234
+        ],
+        "scale": [
+          0.020434943959116936,
+          0.020434943959116936,
+          0.020434943959116936
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.3439962565898895,
+          0.6064579486846924,
+          -0.09443789720535278,
+          -0.7106031179428101
+        ],
+        "position": [
+          8.188968658447266,
+          -12.6533842086792,
+          11.685821533203125
+        ],
+        "scale": [
+          0.03287811204791069,
+          0.03287811204791069,
+          0.03287811204791069
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.3073752522468567,
+          0.8151273131370544,
+          -0.1601310819387436,
+          -0.46416163444519043
+        ],
+        "position": [
+          -21.56454086303711,
+          -16.09290313720703,
+          -23.624834060668945
+        ],
+        "scale": [
+          0.03108397126197815,
+          0.03108397126197815,
+          0.03108397126197815
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.3141627013683319,
+          0.6986779570579529,
+          -0.3245057761669159,
+          0.5548396706581116
+        ],
+        "position": [
+          9.962310791015625,
+          14.849597930908203,
+          -3.4836864471435547
+        ],
+        "scale": [
+          0.026689697057008743,
+          0.026689697057008743,
+          0.026689697057008743
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.11135825514793396,
+          -0.9355775117874146,
+          -0.15362809598445892,
+          -0.29781296849250793
+        ],
+        "position": [
+          8.975852966308594,
+          15.862499237060547,
+          -18.374591827392578
+        ],
+        "scale": [
+          0.017006762325763702,
+          0.017006762325763702,
+          0.017006762325763702
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.04230871796607971,
+          0.7227439880371094,
+          -0.07319174706935883,
+          -0.6859257221221924
+        ],
+        "position": [
+          3.4590282440185547,
+          19.749996185302734,
+          -17.68803596496582
+        ],
+        "scale": [
+          0.01579381711781025,
+          0.01579381711781025,
+          0.01579381711781025
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.2879873514175415,
+          -0.7734971642494202,
+          -0.01249927282333374,
+          -0.5644549131393433
+        ],
+        "position": [
+          2.6752052307128906,
+          -17.28826141357422,
+          20.37896728515625
+        ],
+        "scale": [
+          0.022044910117983818,
+          0.022044910117983818,
+          0.022044910117983818
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.4207545816898346,
+          -0.304583340883255,
+          0.6114539504051208,
+          -0.596924364566803
+        ],
+        "position": [
+          19.964237213134766,
+          -12.426605224609375,
+          12.887622833251953
+        ],
+        "scale": [
+          0.04119018837809563,
+          0.04119018837809563,
+          0.04119018837809563
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5936938524246216,
+          0.04830309748649597,
+          -0.6341797113418579,
+          -0.49296101927757263
+        ],
+        "position": [
+          11.269615173339844,
+          -12.397310256958008,
+          18.790321350097656
+        ],
+        "scale": [
+          0.03831986337900162,
+          0.03831986337900162,
+          0.03831986337900162
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.08425188064575195,
+          0.705237865447998,
+          -0.05811992287635803,
+          -0.7015435695648193
+        ],
+        "position": [
+          19.236488342285156,
+          -9.286376953125,
+          -22.75020408630371
+        ],
+        "scale": [
+          0.023048756644129753,
+          0.023048756644129753,
+          0.023048756644129753
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.4760061800479889,
+          -0.24516373872756958,
+          0.557328462600708,
+          -0.6345847249031067
+        ],
+        "position": [
+          5.357603073120117,
+          -5.134234428405762,
+          23.694561004638672
+        ],
+        "scale": [
+          0.04056580364704132,
+          0.04056580364704132,
+          0.04056580364704132
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.25050172209739685,
+          0.7403588891029358,
+          -0.5342555046081543,
+          0.32200732827186584
+        ],
+        "position": [
+          17.463211059570313,
+          15.800457000732422,
+          7.733600616455078
+        ],
+        "scale": [
+          0.034946586936712265,
+          0.034946586936712265,
+          0.034946586936712265
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5339320302009583,
+          0.6966589093208313,
+          -0.467751145362854,
+          -0.10388395190238953
+        ],
+        "position": [
+          -23.53459930419922,
+          3.1714439392089844,
+          -18.60457420349121
+        ],
+        "scale": [
+          0.03776238486170769,
+          0.03776238486170769,
+          0.03776238486170769
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.9268969297409058,
+          0.3543325662612915,
+          -0.05434127897024155,
+          -0.11116516590118408
+        ],
+        "position": [
+          -17.664024353027344,
+          -6.151248931884766,
+          18.93658447265625
+        ],
+        "scale": [
+          0.015168537385761738,
+          0.015168537385761738,
+          0.015168537385761738
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5131193995475769,
+          0.8170111179351807,
+          0.166711688041687,
+          -0.20349112153053284
+        ],
+        "position": [
+          -24.414974212646484,
+          -3.941082000732422,
+          -16.73978614807129
+        ],
+        "scale": [
+          0.03862079977989197,
+          0.03862079977989197,
+          0.03862079977989197
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5621819496154785,
+          -0.260331928730011,
+          0.6116167902946472,
+          0.49204039573669434
+        ],
+        "position": [
+          10.22833251953125,
+          -7.423000335693359,
+          -15.05712890625
+        ],
+        "scale": [
+          0.023419637233018875,
+          0.023419637233018875,
+          0.023419637233018875
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6625978946685791,
+          0.4003930687904358,
+          0.5938374400138855,
+          -0.21910415589809418
+        ],
+        "position": [
+          4.511981964111328,
+          17.46771240234375,
+          14.007122039794922
+        ],
+        "scale": [
+          0.019652266055345535,
+          0.019652266055345535,
+          0.019652266055345535
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.14677995443344116,
+          -0.3178175091743469,
+          -0.7041153907775879,
+          -0.6177939176559448
+        ],
+        "position": [
+          -2.6765918731689453,
+          -7.348241806030273,
+          -7.32685661315918
+        ],
+        "scale": [
+          0.02972961775958538,
+          0.02972961775958538,
+          0.02972961775958538
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.23201878368854523,
+          0.6575888395309448,
+          0.5039102435112,
+          -0.5097240805625916
+        ],
+        "position": [
+          -8.555093765258789,
+          4.434635162353516,
+          2.250396728515625
+        ],
+        "scale": [
+          0.04041179642081261,
+          0.04041179642081261,
+          0.04041179642081261
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6146049499511719,
+          0.20350489020347595,
+          -0.7606638669967651,
+          0.04729747772216797
+        ],
+        "position": [
+          -15.78780746459961,
+          -0.4811840057373047,
+          11.393264770507813
+        ],
+        "scale": [
+          0.02843405120074749,
+          0.02843405120074749,
+          0.02843405120074749
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.8207241892814636,
+          0.4838052988052368,
+          -0.15682847797870636,
+          -0.2602865695953369
+        ],
+        "position": [
+          15.419380187988281,
+          -5.763530731201172,
+          20.284412384033203
+        ],
+        "scale": [
+          0.020470401272177696,
+          0.020470401272177696,
+          0.020470401272177696
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6011468172073364,
+          -0.550449013710022,
+          -0.23139624297618866,
+          -0.5311160087585449
+        ],
+        "position": [
+          7.635334014892578,
+          -0.5626029968261719,
+          -14.195501327514648
+        ],
+        "scale": [
+          0.021765301004052162,
+          0.021765301004052162,
+          0.021765301004052162
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.7052137851715088,
+          -0.13498978316783905,
+          0.6253974437713623,
+          0.3054986298084259
+        ],
+        "position": [
+          24.444915771484375,
+          4.333385467529297,
+          24.98625946044922
+        ],
+        "scale": [
+          0.039667997509241104,
+          0.039667997509241104,
+          0.039667997509241104
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.23301559686660767,
+          -0.00059489905834198,
+          0.7264065146446228,
+          -0.6465577483177185
+        ],
+        "position": [
+          11.536762237548828,
+          13.95855712890625,
+          -21.909025192260742
+        ],
+        "scale": [
+          0.01703081652522087,
+          0.01703081652522087,
+          0.01703081652522087
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5829910635948181,
+          -0.2541395127773285,
+          -0.7700881958007813,
+          0.04998656362295151
+        ],
+        "position": [
+          9.353801727294922,
+          12.003578186035156,
+          -24.337875366210938
+        ],
+        "scale": [
+          0.017600998282432556,
+          0.017600998282432556,
+          0.017600998282432556
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.2959514260292053,
+          0.45170292258262634,
+          -0.613889217376709,
+          -0.5757753849029541
+        ],
+        "position": [
+          -20.37595558166504,
+          12.15555191040039,
+          -9.393662452697754
+        ],
+        "scale": [
+          0.02979946695268154,
+          0.02979946695268154,
+          0.02979946695268154
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.7271640300750732,
+          0.3807453513145447,
+          0.4839407801628113,
+          0.30342531204223633
+        ],
+        "position": [
+          13.53946304321289,
+          -8.984907150268555,
+          -20.88514518737793
+        ],
+        "scale": [
+          0.04359811544418335,
+          0.04359811544418335,
+          0.04359811544418335
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6879627704620361,
+          -0.1829788237810135,
+          0.6703073978424072,
+          0.20955654978752136
+        ],
+        "position": [
+          11.077472686767578,
+          -19.848125457763672,
+          21.714672088623047
+        ],
+        "scale": [
+          0.0416480228304863,
+          0.0416480228304863,
+          0.0416480228304863
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.8854459524154663,
+          -0.44134870171546936,
+          0.13689492642879486,
+          0.04956403747200966
+        ],
+        "position": [
+          -4.331809997558594,
+          1.3899211883544922,
+          -15.859100341796875
+        ],
+        "scale": [
+          0.0449201874434948,
+          0.0449201874434948,
+          0.0449201874434948
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.8860292434692383,
+          0.017834322527050972,
+          0.21983188390731812,
+          -0.40780916810035706
+        ],
+        "position": [
+          8.360954284667969,
+          -0.8288078308105469,
+          11.775684356689453
+        ],
+        "scale": [
+          0.031670957803726196,
+          0.031670957803726196,
+          0.031670957803726196
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.25791653990745544,
+          -0.7964338660240173,
+          -0.5231357216835022,
+          -0.1596910059452057
+        ],
+        "position": [
+          9.343994140625,
+          1.111776351928711,
+          19.495216369628906
+        ],
+        "scale": [
+          0.04024883359670639,
+          0.04024883359670639,
+          0.04024883359670639
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5523562431335449,
+          -0.6482961177825928,
+          -0.4432559013366699,
+          -0.2795332968235016
+        ],
+        "position": [
+          23.941333770751953,
+          3.458057403564453,
+          18.944835662841797
+        ],
+        "scale": [
+          0.027589065954089165,
+          0.027589065954089165,
+          0.027589065954089165
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.4748702943325043,
+          -0.5118364691734314,
+          -0.49056223034858704,
+          -0.5214118957519531
+        ],
+        "position": [
+          22.40597152709961,
+          -13.531864166259766,
+          -10.025843620300293
+        ],
+        "scale": [
+          0.01328918058425188,
+          0.01328918058425188,
+          0.01328918058425188
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5024116039276123,
+          -0.4678729176521301,
+          -0.5312283039093018,
+          -0.4964617192745209
+        ],
+        "position": [
+          1.8165168762207031,
+          -6.757898330688477,
+          20.305850982666016
+        ],
+        "scale": [
+          0.03436950594186783,
+          0.03436950594186783,
+          0.03436950594186783
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.25357785820961,
+          -0.14526952803134918,
+          -0.9412955641746521,
+          0.16899019479751587
+        ],
+        "position": [
+          4.926612854003906,
+          -16.820552825927734,
+          -6.971708297729492
+        ],
+        "scale": [
+          0.043939925730228424,
+          0.043939925730228424,
+          0.043939925730228424
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.32054537534713745,
+          -0.6411148309707642,
+          -0.23915202915668488,
+          -0.6550028324127197
+        ],
+        "position": [
+          -9.489377975463867,
+          -9.724834442138672,
+          8.84341812133789
+        ],
+        "scale": [
+          0.04374135658144951,
+          0.04374135658144951,
+          0.04374135658144951
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.7874454855918884,
+          0.21265214681625366,
+          0.13693328201770782,
+          0.5621015429496765
+        ],
+        "position": [
+          -3.968578338623047,
+          -15.426700592041016,
+          -15.85269546508789
+        ],
+        "scale": [
+          0.03672286868095398,
+          0.03672286868095398,
+          0.03672286868095398
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.532048225402832,
+          0.5360826849937439,
+          -0.4956497550010681,
+          0.42880237102508545
+        ],
+        "position": [
+          7.601585388183594,
+          -17.204715728759766,
+          -9.764263153076172
+        ],
+        "scale": [
+          0.02749682404100895,
+          0.02749682404100895,
+          0.02749682404100895
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6133307218551636,
+          -0.5345383286476135,
+          0.5418896675109863,
+          -0.21083150804042816
+        ],
+        "position": [
+          13.706893920898438,
+          4.129058837890625,
+          -11.374876022338867
+        ],
+        "scale": [
+          0.015299196355044842,
+          0.015299196355044842,
+          0.015299196355044842
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5115587115287781,
+          0.47089433670043945,
+          0.41121238470077515,
+          -0.5894664525985718
+        ],
+        "position": [
+          1.4144325256347656,
+          -13.990373611450195,
+          24.834556579589844
+        ],
+        "scale": [
+          0.02070223167538643,
+          0.02070223167538643,
+          0.02070223167538643
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.1564057171344757,
+          0.6920064687728882,
+          0.13407331705093384,
+          -0.6918733716011047
+        ],
+        "position": [
+          -13.042998313903809,
+          14.355522155761719,
+          12.503429412841797
+        ],
+        "scale": [
+          0.01337917149066925,
+          0.01337917149066925,
+          0.01337917149066925
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.3606967329978943,
+          0.5968316197395325,
+          -0.6912298798561096,
+          0.1894494593143463
+        ],
+        "position": [
+          22.78139877319336,
+          17.49201202392578,
+          -10.215414047241211
+        ],
+        "scale": [
+          0.033819492906332016,
+          0.033819492906332016,
+          0.033819492906332016
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.6600086688995361,
+          -0.3732597231864929,
+          -0.46023669838905334,
+          0.4617878794670105
+        ],
+        "position": [
+          4.171991348266602,
+          -0.11539268493652344,
+          13.815414428710938
+        ],
+        "scale": [
+          0.03722580149769783,
+          0.03722580149769783,
+          0.03722580149769783
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.10489245504140854,
+          0.13955704867839813,
+          -0.6579552292823792,
+          0.7325410842895508
+        ],
+        "position": [
+          -19.18581771850586,
+          -12.035918235778809,
+          16.579627990722656
+        ],
+        "scale": [
+          0.02269839309155941,
+          0.02269839309155941,
+          0.02269839309155941
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.16572755575180054,
+          -0.647621214389801,
+          0.39417392015457153,
+          0.6306726932525635
+        ],
+        "position": [
+          17.355754852294922,
+          -16.69081687927246,
+          13.911903381347656
+        ],
+        "scale": [
+          0.013378164730966091,
+          0.013378164730966091,
+          0.013378164730966091
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.356188029050827,
+          0.3800186812877655,
+          -0.5231208205223083,
+          0.6745818257331848
+        ],
+        "position": [
+          -8.207242965698242,
+          18.455089569091797,
+          -6.907329559326172
+        ],
+        "scale": [
+          0.03220399096608162,
+          0.03220399096608162,
+          0.03220399096608162
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.26904189586639404,
+          -0.7869157195091248,
+          0.5035051703453064,
+          0.23422816395759583
+        ],
+        "position": [
+          -15.276914596557617,
+          4.316518783569336,
+          -24.443706512451172
+        ],
+        "scale": [
+          0.040757887065410614,
+          0.040757887065410614,
+          0.040757887065410614
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.35845035314559937,
+          -0.10738552361726761,
+          -0.7245336174964905,
+          -0.5788201093673706
+        ],
+        "position": [
+          -2.1794490814208984,
+          -1.9346790313720703,
+          -17.62826919555664
+        ],
+        "scale": [
+          0.0259628277271986,
+          0.0259628277271986,
+          0.0259628277271986
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.22823451459407806,
+          0.09818404912948608,
+          0.9179539084434509,
+          0.30924057960510254
+        ],
+        "position": [
+          -12.426435470581055,
+          9.829673767089844,
+          3.112367630004883
+        ],
+        "scale": [
+          0.0316939540207386,
+          0.0316939540207386,
+          0.0316939540207386
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.4116877615451813,
+          0.11475867033004761,
+          -0.8917104005813599,
+          -0.14898447692394257
+        ],
+        "position": [
+          -15.804609298706055,
+          -15.08716106414795,
+          -12.25249195098877
+        ],
+        "scale": [
+          0.02164521999657154,
+          0.02164521999657154,
+          0.02164521999657154
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.7060996294021606,
+          -0.6630548238754272,
+          0.007577367126941681,
+          -0.2484436333179474
+        ],
+        "position": [
+          22.892696380615234,
+          4.151397705078125,
+          -12.979701042175293
+        ],
+        "scale": [
+          0.023832110688090324,
+          0.023832110688090324,
+          0.023832110688090324
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.6276835799217224,
+          -0.13568520545959473,
+          -0.039914321154356,
+          -0.7655127048492432
+        ],
+        "position": [
+          -20.20468521118164,
+          -13.130106925964355,
+          24.069419860839844
+        ],
+        "scale": [
+          0.01572154276072979,
+          0.01572154276072979,
+          0.01572154276072979
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.2092827409505844,
+          0.8880736827850342,
+          0.40235498547554016,
+          0.07507586479187012
+        ],
+        "position": [
+          -21.37480926513672,
+          18.714366912841797,
+          16.20589828491211
+        ],
+        "scale": [
+          0.03342018648982048,
+          0.03342018648982048,
+          0.03342018648982048
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.5439823865890503,
+          -0.3595046401023865,
+          0.017114490270614624,
+          -0.7579885721206665
+        ],
+        "position": [
+          -7.1263275146484375,
+          3.7258167266845703,
+          -5.004388809204102
+        ],
+        "scale": [
+          0.016766298562288284,
+          0.016766298562288284,
+          0.016766298562288284
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.2679803669452667,
+          -0.201850026845932,
+          -0.4540129005908966,
+          -0.8254184126853943
+        ],
+        "position": [
+          12.191734313964844,
+          -5.609462738037109,
+          -9.780094146728516
+        ],
+        "scale": [
+          0.02774929814040661,
+          0.02774929814040661,
+          0.02774929814040661
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          0.6675355434417725,
+          -0.4061262607574463,
+          -0.6150939464569092,
+          -0.10543814301490784
+        ],
+        "position": [
+          -10.312670707702637,
+          -5.613243103027344,
+          7.369819641113281
+        ],
+        "scale": [
+          0.014030808582901955,
+          0.014030808582901955,
+          0.014030808582901955
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "834db7a62abb0cee-e26a3c11a3aa7a84",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4a5d668604bc42c2-9cf19898ed9025b1",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/teapot/teapot.obj",
+      "pose": {
+        "orientation": [
+          -0.19458679854869843,
+          0.6656094193458557,
+          0.2652335464954376,
+          0.669888973236084
+        ],
+        "position": [
+          -13.446390151977539,
+          -5.819437026977539,
+          -11.823052406311035
+        ],
+        "scale": [
+          0.01930907368659973,
+          0.01930907368659973,
+          0.01930907368659973
+        ]
+      }
+    }
+  ],
+  "name": "Find the Green Teapot",
+  "players": [
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "c96d5734712c1def-a3528bb444cd610d",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 1",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    },
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "aefb28a220859bcc-65ed20c25db4faab",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e417a2cf6ab14301-6003b54137f41ea5",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 2",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          2.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    }
+  ],
+  "version": 1,
+  "viewLayout": 1
+}

@@ -1,0 +1,100 @@
+{
+  "defaultInstanceTransform": {
+    "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "format": "AcornModel",
+  "geometry": {
+    "file": "demo_model_1.g00000001.acmesh",
+    "revision": 1
+  },
+  "id": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+  "materialSlots": [
+    {
+      "defaultMaterial": "0000000000000000-0000000000000000",
+      "name": "Default",
+      "slotId": 1
+    }
+  ],
+  "name": "models/cube/cube.obj",
+  "nodes": [
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Root",
+      "nodeId": 1,
+      "parentIndex": null,
+      "parts": []
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 0",
+      "nodeId": 2,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 0
+        }
+      ]
+    }
+  ],
+  "orientationCorrection": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reimport": {
+    "flipUVs": false,
+    "source": "assets_source/models/cube/cube.obj"
+  },
+  "version": 1
+}

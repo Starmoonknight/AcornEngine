@@ -82,18 +82,20 @@ namespace ECS
             const auto* pose = entity_.try_get<Transform>();
             return pose ? std::optional<Transform>(*pose) : std::nullopt;
         }
+        
+        // Using the [[nodiscard]] because these can be rejected from invalid inputs leaving the action unperformed 
 
         // The callback edits only this component. EditExisting checks that it
         // exists and calls modified<T>() after the callback returns.
         // Validate fallible input before editing; do not retain the reference.
         template<typename Edit>
-        bool EditCameraData(Edit&& edit)
+        [[nodiscard]] bool EditCameraData(Edit&& edit)
         {
             return EditExisting<Rendering::CameraData>(entity_, std::forward<Edit>(edit));
         }
 
         template<typename Edit>
-        bool EditPose(Edit&& edit)
+        [[nodiscard]] bool EditPose(Edit&& edit)
         {
             return EditExisting<Transform>(entity_, std::forward<Edit>(edit));
         }

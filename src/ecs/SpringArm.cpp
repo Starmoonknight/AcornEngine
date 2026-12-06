@@ -19,19 +19,19 @@ namespace
     bool ValidSettings(const CameraSettings& value)
     {
         if (!std::isfinite(value.orbitDegreesPerSecond)) return false;
-        if (value.inheritanceMode != ECameraInheritanceMode::SelectEulerChannels &&
-            value.inheritanceMode != ECameraInheritanceMode::StableHorizon) return false;
-        if (value.mountRotation != ECameraMountRotation::FullTarget &&
-            value.mountRotation != ECameraMountRotation::InheritedTarget) return false;
-        if (value.movementMode != ECameraMovementMode::Follow &&
-            value.movementMode != ECameraMovementMode::Orbit &&
-            value.movementMode != ECameraMovementMode::FixedPosition) return false;
-        if (value.aimMode != ECameraAimMode::AlongArm &&
-            value.aimMode != ECameraAimMode::AtAnchor &&
-            value.aimMode != ECameraAimMode::WorldOrientation &&
-            value.aimMode != ECameraAimMode::WorldPoint) return false;
-        return value.orbitDrive == ECameraOrbitDrive::Automatic ||
-            value.orbitDrive == ECameraOrbitDrive::SuppliedOrientation;
+        if (value.inheritanceMode != CameraInheritanceMode::SelectEulerChannels &&
+            value.inheritanceMode != CameraInheritanceMode::StableHorizon) return false;
+        if (value.mountRotation != CameraMountRotation::FullTarget &&
+            value.mountRotation != CameraMountRotation::InheritedTarget) return false;
+        if (value.movementMode != CameraMovementMode::Follow &&
+            value.movementMode != CameraMovementMode::Orbit &&
+            value.movementMode != CameraMovementMode::FixedPosition) return false;
+        if (value.aimMode != CameraAimMode::AlongArm &&
+            value.aimMode != CameraAimMode::AtAnchor &&
+            value.aimMode != CameraAimMode::WorldOrientation &&
+            value.aimMode != CameraAimMode::WorldPoint) return false;
+        return value.orbitDrive == CameraOrbitDrive::Automatic ||
+            value.orbitDrive == CameraOrbitDrive::SuppliedOrientation;
     }
     
     
@@ -70,7 +70,7 @@ namespace ECS
         glm::quat inherited{1.0f, 0.0f, 0.0f, 0.0f};
         if (arm.settings.bInheritTargetRotation)
         {
-            if (arm.settings.inheritanceMode == ECameraInheritanceMode::StableHorizon)
+            if (arm.settings.inheritanceMode == CameraInheritanceMode::StableHorizon)
             {
                 const glm::vec3 forward = targetWorld.GetForward();
                 const glm::vec3 horizontal{forward.x, 0.0f, forward.z};
@@ -94,14 +94,14 @@ namespace ECS
             else inherited = ResolveInheritedRotation(targetWorld, arm.settings);            
         }
         const glm::quat mountRotation =
-            arm.settings.mountRotation == ECameraMountRotation::InheritedTarget
+            arm.settings.mountRotation == CameraMountRotation::InheritedTarget
                 ? inherited : targetWorld.GetOrientation();
         const glm::vec3 rawAnchor = 
             targetWorld.GetPosition() + mountRotation * mount.GetPosition() + arm.targetOffsetWorld;
         const glm::quat base = AcornMath::Normalized(inherited * mount.GetOrientation());
         
         glm::vec3 anchor = rawAnchor;
-        if (arm.settings.movementMode != ECameraMovementMode::FixedPosition)
+        if (arm.settings.movementMode != CameraMovementMode::FixedPosition)
         {
             if (snap || runtime.snapNext || !runtime.lagInitialized ||
                 !arm.lag.enableCameraLag || arm.lag.cameraLagSpeed == 0.0f)
@@ -126,10 +126,10 @@ namespace ECS
         else next.runtime.laggedAnchor = rawAnchor;
         
         glm::quat placement = base;
-        if (arm.settings.movementMode == ECameraMovementMode::Orbit)
+        if (arm.settings.movementMode == CameraMovementMode::Orbit)
         {
             glm::quat orbital = runtime.orbitOrientation;
-            if (arm.settings.orbitDrive == ECameraOrbitDrive::Automatic)
+            if (arm.settings.orbitDrive == CameraOrbitDrive::Automatic)
             {
                 next.runtime.orbitAngleDegrees = std::fmod(
                     runtime.orbitAngleDegrees
@@ -144,7 +144,7 @@ namespace ECS
             }
             placement = AcornMath::Normalized(base * orbital);
         }
-        if (arm.settings.movementMode != ECameraMovementMode::FixedPosition)
+        if (arm.settings.movementMode != CameraMovementMode::FixedPosition)
         {
             next.camera.SetPosition(anchor + placement
                * (glm::vec3{0.0f, 0.0f, arm.length} + arm.socketOffsetLocal));
@@ -153,18 +153,18 @@ namespace ECS
         glm::quat desired = placement;
         switch (arm.settings.aimMode)
         {
-        case ECameraAimMode::AlongArm: break;
-        case ECameraAimMode::AtAnchor:
+        case CameraAimMode::AlongArm: break;
+        case CameraAimMode::AtAnchor:
             if (!AcornMath::TryMakeLookOrientation(next.camera.GetPosition(), rawAnchor,
                 desired, placement * glm::vec3{0.0f, 1.0f, 0.0f}))
             {
                 return false;
             }
             break;
-        case ECameraAimMode::WorldOrientation:
+        case CameraAimMode::WorldOrientation:
             desired = runtime.aimOrientationWorld;
             break;
-        case ECameraAimMode::WorldPoint:
+        case CameraAimMode::WorldPoint:
             if (!AcornMath::TryMakeLookOrientation(next.camera.GetPosition(),
                 runtime.aimPointWorld, desired, glm::vec3{0.0f, 1.0f, 0.0f}))
             {

@@ -1,0 +1,14 @@
+{
+  "baseColor": [
+    0.800000011920929,
+    0.10000000149011612,
+    0.25
+  ],
+  "diffuseImagePath": "assets_source/models/pine/LushPine.png",
+  "format": "AcornMaterial",
+  "id": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+  "name": "Demo material 12",
+  "textureTintStrength": 0.75,
+  "version": 1,
+  "vertexColorWeight": 0.0
+}

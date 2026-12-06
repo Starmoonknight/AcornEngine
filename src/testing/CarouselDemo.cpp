@@ -348,7 +348,7 @@ namespace Demo
         // Grid mode changes assignments between stationary grid positions.
         // It does not need the offscreen copies used by strip scrolling.
         if (settings.layout ==
-            ESplitScreenSettings_Extra_Carousel::CarouselGridSplit)
+            SplitScreenSettings_Extra_Carousel::CarouselGridSplit)
         {
             
             // Temporary camera/layout copy used by the carousel.
@@ -363,7 +363,7 @@ namespace Demo
             };
             preview.cameras = scene.cameras;
             preview.settings = scene.settings;
-            preview.settings.splitScreen = AcornData::ESplitScreenSettings::GridSplit;
+            preview.settings.splitScreen = AcornData::SplitScreenSettings::GridSplit;
             // Borrow the drawing selection, not ownership of its entities.
             preview.renderSceneRoot = scene.renderSceneRoot;
 
@@ -384,7 +384,7 @@ namespace Demo
         //   false -> stacked strips traveling down
         const bool moveSideways =
             settings.layout ==
-            ESplitScreenSettings_Extra_Carousel::CarouselVerticalSplit;
+            SplitScreenSettings_Extra_Carousel::CarouselVerticalSplit;
 
         // Temporary camera/layout copy used by the carousel.
         // Draws the original scene's objects with rearranged viewports.
@@ -400,7 +400,7 @@ namespace Demo
         preview.settings = scene.settings;
 
         preview.settings.splitScreen =
-            moveSideways ? AcornData::ESplitScreenSettings::VerticalSplit : AcornData::ESplitScreenSettings::HorizontalSplit;
+            moveSideways ? AcornData::SplitScreenSettings::VerticalSplit : AcornData::SplitScreenSettings::HorizontalSplit;
         // Borrow the drawing selection, not ownership of its entities.
         preview.renderSceneRoot = scene.renderSceneRoot;
 

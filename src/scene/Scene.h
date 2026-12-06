@@ -54,7 +54,7 @@ namespace AcornData
         glm::vec3 rotationDegrees{0.0f};
     };
 
-    enum class ESplitScreenSettings
+    enum class SplitScreenSettings
     {
         VerticalSplit,              // Vertical dividing lines: views arranged left to right.
         HorizontalSplit,            // Horizontal dividing lines: views arranged bottom to top.
@@ -68,7 +68,7 @@ namespace AcornData
         
         Sun sun{}; 
         
-        ESplitScreenSettings splitScreen = ESplitScreenSettings::VerticalSplit;
+        SplitScreenSettings splitScreen = SplitScreenSettings::VerticalSplit;
     };
 
     
@@ -159,7 +159,7 @@ struct SceneCamera
 
 // Loaded texture records indexed by the paths stored in scene descriptions.
 using SceneTextureLookup =  
-    std::unordered_map<std::string, AcornData::TextureId>;
+    std::unordered_map<std::string, AcornData::TextureEntityId>;
 
 
 struct Scene
@@ -172,15 +172,15 @@ struct Scene
     
     
     // Identity of the shared engine default material.
-    AcornData::MaterialId fallbackMaterial{};
+    AcornData::MaterialEntityId fallbackMaterial{};
     
     // Material entities created exclusively for this scene's objects/players.
     // Note to Self:  Never add shared asset materials or fallbackMaterial to this list.
-    std::vector<AcornData::MaterialId> privateMaterials;
+    std::vector<AcornData::MaterialEntityId> privateMaterials;
 
     // Store a material in Flecs and track responsibility for deleting it.
     // Its referenced texture remains shared.
-    AcornData::MaterialId CreatePrivateMaterial(
+    AcornData::MaterialEntityId CreatePrivateMaterial(
         const AcornData::Material& material);
     
     
@@ -231,7 +231,7 @@ struct Scene
         Assets::ModelCache& cache,
         flecs::world& ecs,
         Assets::FlatModelAssets& models,
-        AcornData::MaterialId defaultMaterial)
+        AcornData::MaterialEntityId defaultMaterial)
         : modelCache(cache),
           world(ecs),
           flatModels(models),
@@ -261,7 +261,7 @@ struct Scene
     // Returns an empty entity handle if geometry loading fails.
     flecs::entity AddObject(
         const AcornData::SceneObjectDescription& description,
-        AcornData::TextureId texture = {});
+        AcornData::TextureEntityId texture = {});
     
     
     // Enable or disable the second player's input, body, and camera.

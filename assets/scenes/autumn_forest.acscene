@@ -1,0 +1,3787 @@
+{
+  "backgroundColor": [
+    0.44999998807907104,
+    0.550000011920929,
+    0.6499999761581421
+  ],
+  "format": "AcornScene",
+  "goalPosition": [
+    0.0,
+    -9.0,
+    -25.0
+  ],
+  "goalRadius": 1.5,
+  "models": [
+    {
+      "model": {
+        "assetId": "8be2af9fd64f5ff8-6e04dde6fa4c8305",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "c4564f56ffc097c4-c5b0e38650528e36",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/plane/plane.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          -10.0,
+          0.0
+        ],
+        "scale": [
+          60.0,
+          1.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.6786717772483826,
+          0.0,
+          0.7344416975975037,
+          0.0
+        ],
+        "position": [
+          -42.41923522949219,
+          -10.028121948242188,
+          33.86960983276367
+        ],
+        "scale": [
+          0.009281253442168236,
+          0.009281253442168236,
+          0.009281253442168236
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.872336745262146,
+          0.0,
+          0.48890572786331177,
+          0.0
+        ],
+        "position": [
+          -25.174840927124023,
+          -10.034185409545898,
+          33.96904754638672
+        ],
+        "scale": [
+          0.011282168328762054,
+          0.011282168328762054,
+          0.011282168328762054
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "69c04f9f827d44f4-a164a65048ab5143",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9224204421043396,
+          0.0,
+          0.38618722558021545,
+          0.0
+        ],
+        "position": [
+          -9.303376197814941,
+          -10.035755157470703,
+          35.018497467041016
+        ],
+        "scale": [
+          0.011800372041761875,
+          0.011800372041761875,
+          0.011800372041761875
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.008571237325668335,
+          0.0,
+          0.9999632835388184,
+          0.0
+        ],
+        "position": [
+          5.740678787231445,
+          -10.02607536315918,
+          37.071502685546875
+        ],
+        "scale": [
+          0.008605769835412502,
+          0.008605769835412502,
+          0.008605769835412502
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.5502901673316956,
+          0.0,
+          0.8349736332893372,
+          0.0
+        ],
+        "position": [
+          25.9122314453125,
+          -10.0270357131958,
+          38.82355880737305
+        ],
+        "scale": [
+          0.008922699838876724,
+          0.008922699838876724,
+          0.008922699838876724
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9986504912376404,
+          0.0,
+          0.05193629488348961,
+          0.0
+        ],
+        "position": [
+          40.309417724609375,
+          -10.035809516906738,
+          34.94158172607422
+        ],
+        "scale": [
+          0.011818182654678822,
+          0.011818182654678822,
+          0.011818182654678822
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9466428160667419,
+          0.0,
+          0.3222845792770386,
+          0.0
+        ],
+        "position": [
+          -37.98210144042969,
+          -10.027237892150879,
+          26.156003952026367
+        ],
+        "scale": [
+          0.008989467285573483,
+          0.008989467285573483,
+          0.008989467285573483
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.29434558749198914,
+          0.0,
+          0.9556990265846252,
+          0.0
+        ],
+        "position": [
+          -24.163497924804688,
+          -10.026261329650879,
+          28.769195556640625
+        ],
+        "scale": [
+          0.00866716355085373,
+          0.00866716355085373,
+          0.00866716355085373
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.20091259479522705,
+          0.0,
+          0.9796091914176941,
+          0.0
+        ],
+        "position": [
+          -7.3338212966918945,
+          -10.02721118927002,
+          25.741445541381836
+        ],
+        "scale": [
+          0.008980607613921165,
+          0.008980607613921165,
+          0.008980607613921165
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.28976064920425415,
+          0.0,
+          0.9570991396903992,
+          0.0
+        ],
+        "position": [
+          8.957265853881836,
+          -10.032411575317383,
+          29.409343719482422
+        ],
+        "scale": [
+          0.010696785524487495,
+          0.010696785524487495,
+          0.010696785524487495
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.86740642786026,
+          0.0,
+          0.49760034680366516,
+          0.0
+        ],
+        "position": [
+          23.144168853759766,
+          -10.029291152954102,
+          27.74856948852539
+        ],
+        "scale": [
+          0.009667187929153442,
+          0.009667187929153442,
+          0.009667187929153442
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.9976049065589905,
+          0.0,
+          0.06916991621255875,
+          0.0
+        ],
+        "position": [
+          37.777061462402344,
+          -10.034162521362305,
+          27.919240951538086
+        ],
+        "scale": [
+          0.01127480436116457,
+          0.01127480436116457,
+          0.01127480436116457
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.11143849790096283,
+          0.0,
+          0.9937713146209717,
+          0.0
+        ],
+        "position": [
+          -38.835166931152344,
+          -10.029747009277344,
+          17.61193084716797
+        ],
+        "scale": [
+          0.009817547164857388,
+          0.009817547164857388,
+          0.009817547164857388
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.01774412952363491,
+          0.0,
+          0.9998425841331482,
+          0.0
+        ],
+        "position": [
+          -23.52129364013672,
+          -10.028352737426758,
+          21.863811492919922
+        ],
+        "scale": [
+          0.009357215836644173,
+          0.009357215836644173,
+          0.009357215836644173
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.41542959213256836,
+          0.0,
+          0.9096253514289856,
+          0.0
+        ],
+        "position": [
+          -10.832489967346191,
+          -10.035630226135254,
+          20.930980682373047
+        ],
+        "scale": [
+          0.011759248562157154,
+          0.011759248562157154,
+          0.011759248562157154
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.7494955062866211,
+          0.0,
+          0.6620094180107117,
+          0.0
+        ],
+        "position": [
+          8.458940505981445,
+          -10.030831336975098,
+          20.781692504882813
+        ],
+        "scale": [
+          0.010175423696637154,
+          0.010175423696637154,
+          0.010175423696637154
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.8195157051086426,
+          0.0,
+          0.573056697845459,
+          0.0
+        ],
+        "position": [
+          22.999778747558594,
+          -10.024894714355469,
+          18.043724060058594
+        ],
+        "scale": [
+          0.00821611937135458,
+          0.00821611937135458,
+          0.00821611937135458
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.18672166764736176,
+          0.0,
+          0.9824128746986389,
+          0.0
+        ],
+        "position": [
+          38.203128814697266,
+          -10.025171279907227,
+          20.06396484375
+        ],
+        "scale": [
+          0.00830722227692604,
+          0.00830722227692604,
+          0.00830722227692604
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.3606380224227905,
+          0.0,
+          0.9327058792114258,
+          0.0
+        ],
+        "position": [
+          -41.8598518371582,
+          -10.031146049499512,
+          12.245168685913086
+        ],
+        "scale": [
+          0.010279363952577114,
+          0.010279363952577114,
+          0.010279363952577114
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.9866146445274353,
+          0.0,
+          0.1630692481994629,
+          0.0
+        ],
+        "position": [
+          -26.846923828125,
+          -10.033260345458984,
+          11.046123504638672
+        ],
+        "scale": [
+          0.01097700372338295,
+          0.01097700372338295,
+          0.01097700372338295
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.24136124551296234,
+          0.0,
+          0.9704354405403137,
+          0.0
+        ],
+        "position": [
+          -9.481341361999512,
+          -10.029706001281738,
+          10.149822235107422
+        ],
+        "scale": [
+          0.009804011322557926,
+          0.009804011322557926,
+          0.009804011322557926
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.2487156093120575,
+          0.0,
+          0.9685766696929932,
+          0.0
+        ],
+        "position": [
+          8.519856452941895,
+          -10.034653663635254,
+          12.252809524536133
+        ],
+        "scale": [
+          0.011436931788921356,
+          0.011436931788921356,
+          0.011436931788921356
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.0381963737308979,
+          0.0,
+          0.9992702603340149,
+          0.0
+        ],
+        "position": [
+          26.481369018554688,
+          -10.030945777893066,
+          14.911279678344727
+        ],
+        "scale": [
+          0.010213143192231655,
+          0.010213143192231655,
+          0.010213143192231655
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.8431204557418823,
+          0.0,
+          0.5377247333526611,
+          0.0
+        ],
+        "position": [
+          39.88801956176758,
+          -10.030839920043945,
+          13.121479034423828
+        ],
+        "scale": [
+          0.010178089141845703,
+          0.010178089141845703,
+          0.010178089141845703
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.07859393954277039,
+          0.0,
+          0.9969066977500916,
+          0.0
+        ],
+        "position": [
+          -38.38810729980469,
+          -10.031794548034668,
+          5.877399444580078
+        ],
+        "scale": [
+          0.010493120178580284,
+          0.010493120178580284,
+          0.010493120178580284
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.025683844462037086,
+          0.0,
+          0.9996702075004578,
+          0.0
+        ],
+        "position": [
+          -24.687314987182617,
+          -10.03245735168457,
+          4.33333683013916
+        ],
+        "scale": [
+          0.010712037794291973,
+          0.010712037794291973,
+          0.010712037794291973
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.000725432182662189,
+          0.0,
+          0.9999997615814209,
+          0.0
+        ],
+        "position": [
+          -6.0696892738342285,
+          -10.025625228881836,
+          5.567453384399414
+        ],
+        "scale": [
+          0.008457227610051632,
+          0.008457227610051632,
+          0.008457227610051632
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.19652485847473145,
+          0.0,
+          0.9804988503456116,
+          0.0
+        ],
+        "position": [
+          10.394775390625,
+          -10.029117584228516,
+          2.2063796520233154
+        ],
+        "scale": [
+          0.009609706699848175,
+          0.009609706699848175,
+          0.009609706699848175
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9217749238014221,
+          0.0,
+          0.38772547245025635,
+          0.0
+        ],
+        "position": [
+          24.762107849121094,
+          -10.030277252197266,
+          2.418259859085083
+        ],
+        "scale": [
+          0.009992390871047974,
+          0.009992390871047974,
+          0.009992390871047974
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.7559667825698853,
+          0.0,
+          0.6546099781990051,
+          0.0
+        ],
+        "position": [
+          40.97956085205078,
+          -10.028824806213379,
+          2.336920738220215
+        ],
+        "scale": [
+          0.009513262659311295,
+          0.009513262659311295,
+          0.009513262659311295
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.855357825756073,
+          0.0,
+          0.5180376172065735,
+          0.0
+        ],
+        "position": [
+          -41.27107238769531,
+          -10.028948783874512,
+          -4.543717384338379
+        ],
+        "scale": [
+          0.009554106742143631,
+          0.009554106742143631,
+          0.009554106742143631
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.8690569996833801,
+          0.0,
+          0.4947119951248169,
+          0.0
+        ],
+        "position": [
+          -21.268966674804688,
+          -10.030463218688965,
+          -6.112167835235596
+        ],
+        "scale": [
+          0.010053976438939571,
+          0.010053976438939571,
+          0.010053976438939571
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.8801225423812866,
+          0.0,
+          0.47474682331085205,
+          0.0
+        ],
+        "position": [
+          -5.624154567718506,
+          -10.034181594848633,
+          -5.102728843688965
+        ],
+        "scale": [
+          0.011281142942607403,
+          0.011281142942607403,
+          0.011281142942607403
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.07171639800071716,
+          0.0,
+          0.9974250793457031,
+          0.0
+        ],
+        "position": [
+          9.314096450805664,
+          -10.035576820373535,
+          -6.513080596923828
+        ],
+        "scale": [
+          0.01174144260585308,
+          0.01174144260585308,
+          0.01174144260585308
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.6904352903366089,
+          0.0,
+          0.7233941555023193,
+          0.0
+        ],
+        "position": [
+          26.895057678222656,
+          -10.03065299987793,
+          -2.1959567070007324
+        ],
+        "scale": [
+          0.01011659111827612,
+          0.01011659111827612,
+          0.01011659111827612
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.6106826663017273,
+          0.0,
+          0.791875422000885,
+          0.0
+        ],
+        "position": [
+          37.70570373535156,
+          -10.031876564025879,
+          -5.2769670486450195
+        ],
+        "scale": [
+          0.010520340874791145,
+          0.010520340874791145,
+          0.010520340874791145
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.3342975974082947,
+          0.0,
+          0.9424675703048706,
+          0.0
+        ],
+        "position": [
+          -40.91923904418945,
+          -10.033248901367188,
+          -14.475534439086914
+        ],
+        "scale": [
+          0.010973242111504078,
+          0.010973242111504078,
+          0.010973242111504078
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.996470034122467,
+          0.0,
+          0.08394944667816162,
+          0.0
+        ],
+        "position": [
+          -23.482276916503906,
+          -10.027743339538574,
+          -9.12221622467041
+        ],
+        "scale": [
+          0.009156346321105957,
+          0.009156346321105957,
+          0.009156346321105957
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9346602559089661,
+          0.0,
+          0.3555421531200409,
+          0.0
+        ],
+        "position": [
+          -5.553948879241943,
+          -10.027226448059082,
+          -9.545272827148438
+        ],
+        "scale": [
+          0.008985506370663643,
+          0.008985506370663643,
+          0.008985506370663643
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.4367516040802002,
+          0.0,
+          0.8995821475982666,
+          0.0
+        ],
+        "position": [
+          6.14692497253418,
+          -10.03490161895752,
+          -10.59530258178711
+        ],
+        "scale": [
+          0.011518627405166626,
+          0.011518627405166626,
+          0.011518627405166626
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.11986508965492249,
+          0.0,
+          0.9927902817726135,
+          0.0
+        ],
+        "position": [
+          23.64422607421875,
+          -10.031359672546387,
+          -10.665447235107422
+        ],
+        "scale": [
+          0.010349688120186329,
+          0.010349688120186329,
+          0.010349688120186329
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.619870662689209,
+          0.0,
+          0.7847040295600891,
+          0.0
+        ],
+        "position": [
+          40.44102478027344,
+          -10.031388282775879,
+          -11.470525741577148
+        ],
+        "scale": [
+          0.010359239764511585,
+          0.010359239764511585,
+          0.010359239764511585
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9738732576370239,
+          0.0,
+          0.2270922064781189,
+          0.0
+        ],
+        "position": [
+          -42.037845611572266,
+          -10.034488677978516,
+          -17.900901794433594
+        ],
+        "scale": [
+          0.011382341384887695,
+          0.011382341384887695,
+          0.011382341384887695
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.8716123104095459,
+          0.0,
+          0.4901958703994751,
+          0.0
+        ],
+        "position": [
+          -21.52658462524414,
+          -10.030463218688965,
+          -21.956579208374023
+        ],
+        "scale": [
+          0.0100538469851017,
+          0.0100538469851017,
+          0.0100538469851017
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.8161934614181519,
+          0.0,
+          0.577778697013855,
+          0.0
+        ],
+        "position": [
+          -6.0074238777160645,
+          -10.029489517211914,
+          -21.82367515563965
+        ],
+        "scale": [
+          0.009732484817504883,
+          0.009732484817504883,
+          0.009732484817504883
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.9403237700462341,
+          0.0,
+          0.34028103947639465,
+          0.0
+        ],
+        "position": [
+          9.986489295959473,
+          -10.03183364868164,
+          -17.17972183227539
+        ],
+        "scale": [
+          0.010506292805075645,
+          0.010506292805075645,
+          0.010506292805075645
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.4435211718082428,
+          0.0,
+          0.8962638974189758,
+          0.0
+        ],
+        "position": [
+          24.72539520263672,
+          -10.026171684265137,
+          -21.134492874145508
+        ],
+        "scale": [
+          0.00863760057836771,
+          0.00863760057836771,
+          0.00863760057836771
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.5175809264183044,
+          0.0,
+          0.8556342720985413,
+          0.0
+        ],
+        "position": [
+          41.97512435913086,
+          -10.024827003479004,
+          -21.534034729003906
+        ],
+        "scale": [
+          0.008193643763661385,
+          0.008193643763661385,
+          0.008193643763661385
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.1281970590353012,
+          0.0,
+          0.9917488098144531,
+          0.0
+        ],
+        "position": [
+          -41.157325744628906,
+          -10.029496192932129,
+          -29.19947624206543
+        ],
+        "scale": [
+          0.009734824299812317,
+          0.009734824299812317,
+          0.009734824299812317
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.7399550080299377,
+          0.0,
+          0.6726563572883606,
+          0.0
+        ],
+        "position": [
+          -25.760154724121094,
+          -10.031645774841309,
+          -27.97286605834961
+        ],
+        "scale": [
+          0.010443994775414467,
+          0.010443994775414467,
+          0.010443994775414467
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.4955858588218689,
+          0.0,
+          0.868558943271637,
+          0.0
+        ],
+        "position": [
+          -7.99405574798584,
+          -10.027576446533203,
+          -26.546091079711914
+        ],
+        "scale": [
+          0.009101136587560177,
+          0.009101136587560177,
+          0.009101136587560177
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.5273079872131348,
+          0.0,
+          0.8496742248535156,
+          0.0
+        ],
+        "position": [
+          9.473645210266113,
+          -10.02682876586914,
+          -30.561389923095703
+        ],
+        "scale": [
+          0.008854258805513382,
+          0.008854258805513382,
+          0.008854258805513382
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.5590024590492249,
+          0.0,
+          0.8291659951210022,
+          0.0
+        ],
+        "position": [
+          25.622493743896484,
+          -10.032044410705566,
+          -29.707727432250977
+        ],
+        "scale": [
+          0.010575558058917522,
+          0.010575558058917522,
+          0.010575558058917522
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.36146754026412964,
+          0.0,
+          0.9323846697807312,
+          0.0
+        ],
+        "position": [
+          42.222103118896484,
+          -10.033761024475098,
+          -26.863039016723633
+        ],
+        "scale": [
+          0.011142365634441376,
+          0.011142365634441376,
+          0.011142365634441376
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "25de18fcc0cdd72a-7711f3e930c04119",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.1153685674071312,
+          0.0,
+          0.9933228492736816,
+          0.0
+        ],
+        "position": [
+          -42.04145050048828,
+          -10.032493591308594,
+          -35.742034912109375
+        ],
+        "scale": [
+          0.010723846964538097,
+          0.010723846964538097,
+          0.010723846964538097
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4e1d9a089eb1cc5a-1fbd09acb264ba16",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.9143014550209045,
+          0.0,
+          0.4050346314907074,
+          0.0
+        ],
+        "position": [
+          -21.932769775390625,
+          -10.024928092956543,
+          -35.65871047973633
+        ],
+        "scale": [
+          0.008226977661252022,
+          0.008226977661252022,
+          0.008226977661252022
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "4b805a3ed8977658-f08aa3c840c16f1e",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.8471924662590027,
+          0.0,
+          0.5312862992286682,
+          0.0
+        ],
+        "position": [
+          -7.087068557739258,
+          -10.025045394897461,
+          -37.508888244628906
+        ],
+        "scale": [
+          0.00826595164835453,
+          0.00826595164835453,
+          0.00826595164835453
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "5a9b4e0e6bfae6b3-d0b65d6b8b4c7098",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.8276425004005432,
+          0.0,
+          0.5612556338310242,
+          0.0
+        ],
+        "position": [
+          9.671479225158691,
+          -10.025359153747559,
+          -38.754432678222656
+        ],
+        "scale": [
+          0.008369402959942818,
+          0.008369402959942818,
+          0.008369402959942818
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e076458bcd4f9033-947a856b9fbf6657",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          -0.8804172277450562,
+          0.0,
+          0.4741998314857483,
+          0.0
+        ],
+        "position": [
+          23.86402702331543,
+          -10.034783363342285,
+          -36.708858489990234
+        ],
+        "scale": [
+          0.011479771696031094,
+          0.011479771696031094,
+          0.011479771696031094
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "8c62bf89f677602d-31aeb731ea4021fe",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/pine/scrubPine.obj",
+      "pose": {
+        "orientation": [
+          0.9979223012924194,
+          0.0,
+          0.06443066895008087,
+          0.0
+        ],
+        "position": [
+          37.86844253540039,
+          -10.029030799865723,
+          -38.64365768432617
+        ],
+        "scale": [
+          0.009581265039741993,
+          0.009581265039741993,
+          0.009581265039741993
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "c2f6701ef2378e93-d0770cea01e2351a",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "9a15a3570d9f9002-b1225b5191b60005",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "scale": [
+                0.5,
+                0.5,
+                0.5
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "ECS loading check",
+      "pose": {
+        "orientation": [
+          0.6545556783676147,
+          0.0,
+          0.7560139298439026,
+          0.0
+        ],
+        "position": [
+          -11.540689468383789,
+          -10.0,
+          -20.72320556640625
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "c2f6701ef2378e93-d0770cea01e2351a",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "9a15a3570d9f9002-b1225b5191b60005",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "Node separation test",
+      "pose": {
+        "orientation": [
+          0.037762321531772614,
+          0.0,
+          0.9992867708206177,
+          0.0
+        ],
+        "position": [
+          -4.642187118530273,
+          -10.0,
+          5.007148742675781
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": false,
+        "materialOverrides": [
+          {
+            "materialId": "d77983d3e8d6d022-b017f37f04468b53",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          -9.0,
+          -25.0
+        ],
+        "scale": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ]
+      }
+    }
+  ],
+  "name": "Autumn Forest",
+  "players": [
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "72b02049f171abef-a30006971391deb0",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "c96d5734712c1def-a3528bb444cd610d",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 1",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -3.0,
+          -9.0,
+          48.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    },
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "72b02049f171abef-a30006971391deb0",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e417a2cf6ab14301-6003b54137f41ea5",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 2",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          3.0,
+          -9.0,
+          48.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    }
+  ],
+  "version": 1,
+  "viewLayout": 0
+}

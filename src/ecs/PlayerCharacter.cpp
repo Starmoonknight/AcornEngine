@@ -47,8 +47,8 @@ namespace ECS
         BasicCamera camera = BasicCamera::Create(world, Transform{}, player);
         CameraSettings cameraSettings{}; 
         // Default camera settings, give actual camera settings through the camera entity. 
-        cameraSettings.movementMode = ECameraMovementMode::Follow;      
-        cameraSettings.aimMode = ECameraAimMode::WorldOrientation;
+        cameraSettings.movementMode = CameraMovementMode::Follow;      
+        cameraSettings.aimMode = CameraAimMode::WorldOrientation;
         
         // Connect the SpringArm and Camera
         const bool ready = arm.SetArmLength(0.0f) 

@@ -5,7 +5,9 @@
 #include "AssetAccess.h"
 #include "Camera.h"
 #include "GpuModel.h"
-#include "ModelInstance.h"
+#include "NativeModelInstance.h"
+#include "NativeGpuResidency.h"
+#include "NativeTextureResidency.h"
 #include "OpenGLErrors.h"
 #include "ShaderProgram.h"
 
@@ -22,6 +24,80 @@
 
 namespace Rendering
 {
+    
+    
+    bool DrawNativeModel(Assets::AssetService& assets, Assets::NativeGpuResidency& gpu, 
+        Assets::NativeTextureResidency& images, 
+        const ShaderProgram& shader, const CameraMatrices& viewMatrices, 
+        const AcornData::NativeModelInstance& instance,
+        const glm::mat4& instanceWorld, std::string& error)
+    {
+        error.clear(); 
+        
+        if (!instance.visible) return true;
+        const auto* asset = assets.LoadModel(instance.asset, error);
+        if (!asset) return false;
+        if (!instance.ValidateAgainst(*asset, error)) return false;
+        const auto* geometry = gpu.GetOrUpload(assets, instance.asset, error);
+        if (!geometry) return false;
+        if (geometry->meshes.size() != asset->meshes.size()) 
+        { error = "GPU mesh count differs from model definition."; return false; }
+        
+        // Array positions are temporary implementation details, never saved scene references.
+        const auto orderedOverrides = instance.OrderedNodeOverrides(*asset);
+        std::vector<glm::mat4> nodeMatrices;
+        asset->BuildNodeMatrices(instanceWorld, orderedOverrides, nodeMatrices);
+        shader.use();
+        glUniform1i(shader.GetBasicUniformLocations().textureLocation, 0);
+        glActiveTexture(GL_TEXTURE0);
+        for (std::size_t nodeIndex = 0; nodeIndex < asset->nodes.size(); ++nodeIndex)
+        {
+            for (const auto& part : asset->nodes[nodeIndex].parts)
+            {
+                const AcornData::NativeMaterialSlot* slot = nullptr;
+                for (const auto& candidate : asset->materialSlots)
+                    if (candidate.slotId == part.materialSlotId) { slot = &candidate; break; }
+                if (!slot || part.meshIndex >= geometry->meshes.size())
+                { error = "Model part has an invalid slot or mesh."; return false; }
+             
+                AcornData::MaterialAssetId materialId = slot->defaultMaterial;
+                for (const auto& overrideValue : instance.materialOverrides)
+                {
+                    if (overrideValue.slotId == slot->slotId)
+                    { materialId = overrideValue.material; break; }
+                }
+                std::string materialError; 
+                const auto* material = materialId.value.IsAssigned()
+                    ? assets.LoadMaterial(materialId, materialError) : nullptr;
+                
+                const auto& mesh = geometry->meshes[part.meshIndex];
+                
+                const GLuint image = material && material->diffuseImagePath
+                    ? images.GetOrLoad(*material->diffuseImagePath) : 0;
+                
+                const bool diagnostic = !material 
+                    || (material->diffuseImagePath && (image == 0 || !mesh.hasUVs));
+                const glm::vec3 color = diagnostic
+                    ? glm::vec3(1.0f, 0.0f, 1.0f) : material->baseColor;
+                const float vertexWeight = !diagnostic && mesh.colorVBO != 0
+                    ? material->vertexColorWeight : 0.0f;
+                
+                glBindTexture(GL_TEXTURE_2D, diagnostic ? 0 : image);
+                SetBasicShaderUniforms(shader, nodeMatrices[nodeIndex],
+                    viewMatrices.view, viewMatrices.projection,
+                    true, color, 1.0f - vertexWeight, !diagnostic && image != 0,
+                    material ? material->textureTintStrength : 0.0f);
+                
+                shader.SetBool("uUseLighting", !diagnostic
+                    && instance.lightingRequested && mesh.hasNormals);
+                
+                DrawMesh(mesh);
+            }
+        }
+        
+        return true;
+    }
+    
     
     
     void ApplyRenderSettings(const RenderSettings& settings)
@@ -97,158 +173,6 @@ namespace Rendering
         
         glBindVertexArray(0);
         CheckOpenGLErrors("drawing mesh");
-    }
-    
-    
-    void DrawModel(
-        flecs::world& world,
-        const ShaderProgram& shader, 
-        const CameraMatrices& viewMatrices, 
-        const AcornData::ModelInstance& model, 
-        const glm::mat4& parentWorld)
-    {
-        using namespace AcornData;
-        
-        if (!model.renderSettings.visible)
-        {
-            return;
-        }
-        
-        const auto* asset = 
-            Assets::Find<ModelAsset>(world, model.asset.value);
-
-        if (asset == nullptr || asset->geometry == nullptr)
-            return;
-        
-        
-        // The instance's local visual transform is local to the supplied parent.
-        // An identity parent also permits standalone drawing.
-        const glm::mat4 instanceWorld =
-            parentWorld * AcornMath::BuildModelMatrix(model.transform);
-        
-        std::vector<glm::mat4> nodeMatrices;
-        asset->BuildNodeMatrices(
-            instanceWorld,
-            model.nodeOverrides,
-            nodeMatrices);
-        
-        
-        // Fallback drawing defaults when the selected material cannot be resolved.
-        // This local value is not registered in Flecs and has no asset identity.
-        // Its defaults produce an untextured white surface.
-        const Material fallback{};
-        
-        shader.use();
-        // Tell this shader's sampler to read texture unit index 0.
-        glUniform1i(shader.GetBasicUniformLocations().textureLocation, 0);
-        // Select which unit subsequent glBindTexture calls modify.
-        // Selecting this unit does not disable other units.
-        glActiveTexture(GL_TEXTURE0);
-        
-        for (std::size_t nodeIndex = 0; nodeIndex < asset->nodes.size(); ++nodeIndex)
-        {
-            const ModelNode& node = asset->nodes[nodeIndex]; 
-            
-            for (const ModelPart& part : node.parts)
-            {
-                const GpuMesh& mesh = 
-                    asset->geometry->meshes[part.meshIndex]; 
-                
-                // Instance whole-material override
-                MaterialId selected = model.wholeMaterialOverride;
-                // Zero in the checks below means "no replacement", so try the next assignment level.
-                // A nonzero but invalid reference falls back to the emergency material;
-                // it does not silently reveal a lower-priority assignment.
-                
-                //      otherwise asset whole-material override
-                if (selected.value == 0)
-                {
-                    selected = asset->wholeMaterialOverride;
-                }
-                
-                //      otherwise part’s material-slot assignment
-                if (selected.value == 0)
-                {
-                    selected =
-                       asset->materialSlots[part.materialSlotIndex].material;
-                }
-                
-                const Material* found =
-                Assets::Find<Material>(world, selected.value);
-                //      otherwise fallback material
-                const Material& material = found ? *found : fallback;
-
-                const AcornData::Texture* texture = 
-                    Assets::Find<AcornData::Texture>(world, material.diffuseTexture.value);
-
-                
-                const GLuint textureObject = texture ? texture->objectId : 0;
-                
-                const bool expectsTexture =
-                    material.textureExpected ||
-                    material.diffuseTexture.value != 0;
-
-                const bool textureError =
-                    expectsTexture &&
-                    (textureObject == 0 || !mesh.hasUVs);
-
-                const bool useTexture =
-                    !textureError &&
-                    textureObject != 0 &&
-                    mesh.hasUVs;
-                
-                
-                // Contribution of vertex color:
-                // 0 = material color only; 1 = vertex color only.
-                // Without a color buffer, force material color instead of depending
-                // on the value of a disabled vertex attribute.
-                const float vertexWeight =
-                    mesh.colorVBO != 0
-                    ? material.vertexColorWeight
-                    : 0.0f;
-                
-                const glm::vec3 color =
-                    textureError
-                    ? glm::vec3(1.0f, 0.0f, 1.0f)
-                    : material.baseColor;
-
-                // The existing shader uses mix(VertexColor, ObjectColor, amount).
-                // Its amount therefore measures MATERIAL contribution, the opposite
-                // of vertexWeight. A texture error forces the full diagnostic color.
-                const float materialWeight = 
-                    textureError ? 1.0f : 1.0f - vertexWeight;
-                
-                
-                // Also disable lighting if texture error so the diagnostic remains bright.
-                const bool useLighting = 
-                    !textureError &&
-                    model.renderSettings.lightingRequested &&
-                    mesh.hasNormals;
-                    
-                
-                // Bind this part's texture object to the GL_TEXTURE_2D binding on unit 0.
-                // The shader's sampler reads this binding when DrawMesh executes.
-                //  Note:   Current material can only have one texture so always using 
-                //          this slot until more texture options are supported. 
-                glBindTexture(GL_TEXTURE_2D, textureObject);
-                
-                
-                SetBasicShaderUniforms(
-                    shader,
-                    nodeMatrices[nodeIndex],
-                    viewMatrices.view,
-                    viewMatrices.projection,
-                    true,
-                    color,
-                    materialWeight,
-                    useTexture,
-                    textureError ? 0.0f : material.textureTintStrength);
-
-                shader.SetBool("uUseLighting", useLighting);
-                
-                DrawMesh(mesh);
-            }
-        }
     }
     
     

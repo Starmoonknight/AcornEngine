@@ -141,7 +141,7 @@ namespace SceneFile
                 std::string value;
                 row >> value;
 
-                using Split = AcornData::ESplitScreenSettings;
+                using Split = AcornData::SplitScreenSettings;
 
                 if (value == "vertical")
                     result.settings.splitScreen = Split::VerticalSplit;
@@ -252,9 +252,9 @@ namespace SceneFile
                     auto& settings = object.source.importSettings;
 
                     if (importer == "assimp")
-                        settings.importer = Assets::EModelImporter::Assimp;
+                        settings.importer = Assets::ModelImporter::Assimp;
                     else if (importer == "obj")
-                        settings.importer = Assets::EModelImporter::CustomObj;
+                        settings.importer = Assets::ModelImporter::CustomObj;
                     else
                         valid = false;
 
@@ -328,7 +328,7 @@ namespace SceneFile
             file << value.x << ' ' << value.y << ' ' << value.z;
         };
 
-        using Split = AcornData::ESplitScreenSettings;
+        using Split = AcornData::SplitScreenSettings;
         const char* split =
             description.settings.splitScreen == Split::HorizontalSplit
             ? "horizontal"
@@ -362,7 +362,7 @@ namespace SceneFile
             file << "\nobject " << std::quoted(object.source.filePath);
             file << "\nname " << std::quoted(object.name);
             file << "\nimport "
-                 << (settings.importer == Assets::EModelImporter::Assimp
+                 << (settings.importer == Assets::ModelImporter::Assimp
                      ? "assimp" : "obj")
                  << ' ' << settings.flipUVs
                  << ' ' << settings.skipInvalidFaces;

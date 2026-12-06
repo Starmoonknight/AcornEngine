@@ -7,7 +7,7 @@
 
 
 
-enum class ECameraMovementMode
+enum class CameraMovementMode
 {
     Follow, 
     Orbit, 
@@ -48,7 +48,7 @@ enum class ECameraMovementMode
 //          bool SetAimUpWorld(const glm::vec3& preferredUp);
 //
 */
-enum class ECameraAimMode
+enum class CameraAimMode
 {
     AlongArm,           // Use the orientation that places the arm endpoint.
     AtAnchor,           // Look from the resulting camera position toward the arm anchor.
@@ -57,7 +57,7 @@ enum class ECameraAimMode
 };
 
 
-enum class ECameraOrbitDrive
+enum class CameraOrbitDrive
 {
     Automatic,
     SuppliedOrientation,
@@ -66,14 +66,14 @@ enum class ECameraOrbitDrive
 
 // Selects which target rotation moves the arm's mounting offset. This is
 // independent of the rotation used to orient the arm and aim the camera.
-enum class ECameraMountRotation
+enum class CameraMountRotation
 {
     FullTarget,         // The mount follows every roll, pitch, and turn.
     InheritedTarget,    // The mount uses the selected inheritance channels.
 };
 
 
-enum class ECameraInheritanceMode
+enum class CameraInheritanceMode
 {
     SelectEulerChannels, // Existing pitch/yaw/roll switches; limited near singular poses.
     StableHorizon,       // Follows facing and pitch while keeping roll level to +Y.
@@ -84,15 +84,15 @@ enum class ECameraInheritanceMode
 struct CameraSettings
 {
     bool bInheritTargetRotation = true;
-    ECameraInheritanceMode inheritanceMode = ECameraInheritanceMode::SelectEulerChannels;
+    CameraInheritanceMode inheritanceMode = CameraInheritanceMode::SelectEulerChannels;
     bool bInheritPitch = true;
     bool bInheritYaw = true;
     bool bInheritRoll = true;
-    ECameraMountRotation mountRotation = ECameraMountRotation::FullTarget;
+    CameraMountRotation mountRotation = CameraMountRotation::FullTarget;
     
-    ECameraMovementMode movementMode = ECameraMovementMode::Follow;
-    ECameraAimMode aimMode = ECameraAimMode::AlongArm;
-    ECameraOrbitDrive orbitDrive = ECameraOrbitDrive::Automatic; 
+    CameraMovementMode movementMode = CameraMovementMode::Follow;
+    CameraAimMode aimMode = CameraAimMode::AlongArm;
+    CameraOrbitDrive orbitDrive = CameraOrbitDrive::Automatic; 
     
     float orbitDegreesPerSecond = 20.0f;
 };

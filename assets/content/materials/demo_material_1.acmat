@@ -1,0 +1,14 @@
+{
+  "baseColor": [
+    0.8999999761581421,
+    0.20000000298023224,
+    0.20000000298023224
+  ],
+  "diffuseImagePath": null,
+  "format": "AcornMaterial",
+  "id": "b2c8e4d66e058eb6-8115bed608af599c",
+  "name": "Demo material 1",
+  "textureTintStrength": 0.0,
+  "version": 1,
+  "vertexColorWeight": 0.0
+}

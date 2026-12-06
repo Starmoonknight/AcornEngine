@@ -56,14 +56,14 @@ namespace AcornData
     // Owns placement and local overrides, but not GPU geometry or textures.
     struct ModelInstance
     {
-        ModelAssetId asset{};
+        ModelEntityId asset{};
         
         // Visual placement relative to the parent supplied to DrawModel.
         // Scene rendering supplies the entity's world transform.
         // Local scale and facing corrections do not change the entity's pose.
         EulerTransform transform{};
         
-        MaterialId wholeMaterialOverride{};
+        MaterialEntityId wholeMaterialOverride{};
         
         // Empty, or one optional entry per asset node.
         std::vector<std::optional<EulerTransform>> nodeOverrides;

@@ -81,19 +81,20 @@ namespace ECS
         static SpringArmEntity Create(flecs::world& world, const Transform& mount);
         flecs::entity Entity() const { return entity_; }
 
-        bool BindTarget(flecs::entity target);
-        bool BindCamera(flecs::entity camera);
-        bool BindCamera(const BasicCamera& camera);
+        // Using the [[nodiscard]] because these can be rejected from invalid inputs leaving the action unperformed 
+        [[nodiscard]] bool BindTarget(flecs::entity target);
+        [[nodiscard]] bool BindCamera(flecs::entity camera);
+        [[nodiscard]] bool BindCamera(const BasicCamera& camera);
         void ClearTarget();
         // Removes the camera binding and reverse driver pair; does not destroy
         // the camera entity. It can be bound to another arm afterward.
         void ClearCamera();
 
-        bool SetArmLength(float length);
-        bool SetTargetOffsetWorld(const glm::vec3& offset);
-        bool SetSocketOffsetLocal(const glm::vec3& offset);
-        bool SetSettings(CameraSettings settings);
-        bool SetLag(CameraLag lag);
+        [[nodiscard]] bool SetArmLength(float length);
+        [[nodiscard]] bool SetTargetOffsetWorld(const glm::vec3& offset);
+        [[nodiscard]] bool SetSocketOffsetLocal(const glm::vec3& offset);
+        [[nodiscard]] bool SetSettings(CameraSettings settings);
+        [[nodiscard]] bool SetLag(CameraLag lag);
         
         // Supplies the desired camera orientation in engine world coordinates.
         // Used when aimMode == WorldOrientation.

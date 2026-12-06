@@ -13,10 +13,10 @@
 namespace AcornData
 {
     
-    struct MaterialId
+    struct MaterialEntityId
     {
-        // Flecs entity containing Material asset. 
-        // Zero means no material is assigned.
+        // Session-only Flecs entity containing Material. Zero means none.
+        // A persistent material reference will use MaterialAssetId.
         flecs::entity_t value = 0;
     };
     
@@ -31,7 +31,7 @@ namespace AcornData
     struct Material
     {
         glm::vec3 baseColor{1.0f};
-        TextureId diffuseTexture{};
+        TextureEntityId diffuseTexture{};
         
         // 0 = material color, 1 = vertex color.
         // Renderer falls back to material color when vertex colors are absent.

@@ -132,6 +132,14 @@ namespace Demo
     
     
     
+    // move to scene? 
+    glm::vec3 SpinTheSun(float deltaTime, float& sunAngleDegrees);
+    
+    
+    
+    
+    
+    
     
     
     // Run a compact model-hierarchy and scene-lifetime check.
@@ -156,7 +164,7 @@ namespace Demo
     // A model-load failure clears the partially constructed scene.
     bool CreatePlayers(
         Scene& scene,
-        AcornData::TextureId texture,
+        AcornData::TextureEntityId texture,
         const std::string& filePath);
     
     
@@ -169,31 +177,31 @@ namespace Demo
     // The scene owns the placements; application services own shared assets.
     void PopulateComparison_Backpack(
         Scene& loaded,
-        AcornData::TextureId texture);
+        AcornData::TextureEntityId texture);
     
     void PopulateComparison_Teapot(
         Scene& loaded,
-        AcornData::TextureId texture);
+        AcornData::TextureEntityId texture);
     
     
     void PopulateComparison_Ipshead(
         Scene& loaded,
-        AcornData::TextureId texture);
+        AcornData::TextureEntityId texture);
     
     
     void PopulateComparison_Cube(
         Scene& loaded,
-        AcornData::TextureId texture);
+        AcornData::TextureEntityId texture);
     
     
     void PopulateComparison_Pine(
         Scene& loaded,
-        AcornData::TextureId texture);
+        AcornData::TextureEntityId texture);
     
     
     void PopulateComparison_SportsCar(
         Scene& loaded,
-        AcornData::TextureId texture);
+        AcornData::TextureEntityId texture);
     
     
     

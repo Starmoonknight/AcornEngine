@@ -46,7 +46,7 @@ namespace Demo
         description.name = "Model check";
         description.source.filePath = "models/cube/cube.obj";
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
 
         auto first = testScene.AddObject(description);
         auto second = testScene.AddObject(description);

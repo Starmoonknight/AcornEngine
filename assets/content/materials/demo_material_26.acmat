@@ -1,0 +1,14 @@
+{
+  "baseColor": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "diffuseImagePath": "assets_source/models/teapot/default.png",
+  "format": "AcornMaterial",
+  "id": "231a89fc18f1c3d4-ab0a16331e19c8c7",
+  "name": "Demo material 26",
+  "textureTintStrength": 0.0,
+  "version": 1,
+  "vertexColorWeight": 0.0
+}

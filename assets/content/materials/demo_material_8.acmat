@@ -1,0 +1,14 @@
+{
+  "baseColor": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "diffuseImagePath": "assets_source/textures/cobblestone_floor_07_diff_4k.jpg",
+  "format": "AcornMaterial",
+  "id": "c4564f56ffc097c4-c5b0e38650528e36",
+  "name": "Demo material 8",
+  "textureTintStrength": 0.0,
+  "version": 1,
+  "vertexColorWeight": 0.0
+}

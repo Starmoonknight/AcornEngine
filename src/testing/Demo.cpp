@@ -34,7 +34,7 @@ namespace
 
         object.source.filePath = modelPath;
         object.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
         object.source.importSettings.flipUVs = flipUVs;
 
         object.textureFilePath = texturePath;
@@ -463,9 +463,26 @@ namespace Demo
         }
     }
     
-    
-    
-    bool CreatePlayers(Scene& scene, AcornData::TextureId texture, const std::string& filePath)
+    glm::vec3 SpinTheSun(float deltaTime, float& sunAngleDegrees)
+    {
+        constexpr float sunSpeedDegreesPerSecond = 65.0f;
+
+        sunAngleDegrees += sunSpeedDegreesPerSecond * deltaTime;
+        sunAngleDegrees = std::fmod(sunAngleDegrees, 360.0f);
+
+        const glm::mat4 sunRotation = glm::rotate(
+            glm::mat4(1.0f),
+            glm::radians(sunAngleDegrees),
+            glm::vec3(0.0f, 1.0f, 0.0f)
+        );
+
+        return glm::vec3(
+            sunRotation * glm::vec4(-1.0f, -0.6f, -0.3f, 0.0f)
+        );
+    }
+
+
+    bool CreatePlayers(Scene& scene, AcornData::TextureEntityId texture, const std::string& filePath)
     {
         // This function initializes a freshly loaded scene once.
         if (scene.playersReady ||
@@ -481,7 +498,7 @@ namespace Demo
             
             AcornData::SceneObjectDescription description;
             description.source.filePath = filePath;
-            description.source.importSettings.importer = Assets::EModelImporter::Assimp;
+            description.source.importSettings.importer = Assets::ModelImporter::Assimp;
             
             // Main world pose. The default scale is one.
             description.transform.position = start.position;
@@ -554,12 +571,12 @@ namespace Demo
             if (i == 2)
             {
                 scene.settings.splitScreen =
-                    AcornData::ESplitScreenSettings::HorizontalSplit;
+                    AcornData::SplitScreenSettings::HorizontalSplit;
             }
             else
             {
                 scene.settings.splitScreen =
-                    AcornData::ESplitScreenSettings::VerticalSplit;
+                    AcornData::SplitScreenSettings::VerticalSplit;
             }
 
             const float startHeight = 1.0f + static_cast<float>(i);
@@ -580,7 +597,7 @@ namespace Demo
                 
                 object.source.filePath = "models/cube/cube.obj";
                 object.source.importSettings.importer =
-                    Assets::EModelImporter::Assimp;
+                    Assets::ModelImporter::Assimp;
 
                 object.transform.position = glm::vec3(
                     static_cast<float>(objectIndex - 1) * 3.0f,
@@ -607,7 +624,7 @@ namespace Demo
             
             floor.source.filePath = "models/plane/plane.obj";
             floor.source.importSettings.importer =
-                Assets::EModelImporter::Assimp;
+                Assets::ModelImporter::Assimp;
             
             floor.transform.position = glm::vec3(0.0f, -10.0f, 0.0f);
             floor.transform.scale = glm::vec3(30.0f, 1.0f, 30.0f);
@@ -630,7 +647,7 @@ namespace Demo
 
             goalMarker.source.filePath = "models/cube/cube.obj";
             goalMarker.source.importSettings.importer =
-                Assets::EModelImporter::Assimp;
+                Assets::ModelImporter::Assimp;
 
             goalMarker.transform.position = scene.goalPosition;
             goalMarker.transform.scale = glm::vec3(0.3f);
@@ -650,7 +667,7 @@ namespace Demo
     
 
     
-    void PopulateComparison_Backpack(Scene& loaded, AcornData::TextureId texture)
+    void PopulateComparison_Backpack(Scene& loaded, AcornData::TextureEntityId texture)
     {
         AcornData::SceneObjectDescription description; 
 
@@ -665,7 +682,7 @@ namespace Demo
         
         // Left object: Assimp interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
 
         description.transform.position = glm::vec3(-2.0f, 0.0f, 0.0f);
 
@@ -674,7 +691,7 @@ namespace Demo
         
         // Right object: custom OBJ interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::CustomObj;
+            Assets::ModelImporter::CustomObj;
         description.source.importSettings.skipInvalidFaces = false;
 
         description.transform.position = glm::vec3(2.0f, 0.0f, 0.0f);
@@ -683,7 +700,7 @@ namespace Demo
     }
 
     
-    void PopulateComparison_Teapot(Scene& loaded, AcornData::TextureId texture)
+    void PopulateComparison_Teapot(Scene& loaded, AcornData::TextureEntityId texture)
     {
         AcornData::SceneObjectDescription description; 
 
@@ -700,7 +717,7 @@ namespace Demo
         
         // Left object: Assimp interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
 
         description.transform.position = glm::vec3(-3.0f, 0.0f, 0.0f);
 
@@ -709,7 +726,7 @@ namespace Demo
         
         // Right object: custom OBJ interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::CustomObj;
+            Assets::ModelImporter::CustomObj;
         description.source.importSettings.skipInvalidFaces = false;
 
         description.transform.position = glm::vec3(3.0f, 0.0f, 0.0f);
@@ -718,7 +735,7 @@ namespace Demo
     }
 
     
-    void PopulateComparison_Ipshead(Scene& loaded, AcornData::TextureId texture)
+    void PopulateComparison_Ipshead(Scene& loaded, AcornData::TextureEntityId texture)
     {
         AcornData::SceneObjectDescription description; 
 
@@ -735,7 +752,7 @@ namespace Demo
         
         // Left object: Assimp interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
         
         description.transform.position = glm::vec3(-2.0f, 2.0f, 0.0f);
 
@@ -744,7 +761,7 @@ namespace Demo
         
         // Right object: custom OBJ interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::CustomObj;
+            Assets::ModelImporter::CustomObj;
         description.source.importSettings.skipInvalidFaces = false;
 
         description.transform.position = glm::vec3(2.0f, 2.0f, 0.0f);
@@ -753,7 +770,7 @@ namespace Demo
     }
 
     
-    void PopulateComparison_Cube(Scene& loaded, AcornData::TextureId texture)
+    void PopulateComparison_Cube(Scene& loaded, AcornData::TextureEntityId texture)
     {
         AcornData::SceneObjectDescription description; 
 
@@ -770,7 +787,7 @@ namespace Demo
         
         // Left object: Assimp interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
         
         description.transform.position = glm::vec3(-2.0f, 0.0f, 0.0f);
 
@@ -779,7 +796,7 @@ namespace Demo
         
         // Right object: custom OBJ interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::CustomObj;
+            Assets::ModelImporter::CustomObj;
         description.source.importSettings.skipInvalidFaces = false;
 
         description.transform.position = glm::vec3(2.0f, 0.0f, 0.0f);
@@ -788,7 +805,7 @@ namespace Demo
     }
 
     
-    void PopulateComparison_Pine(Scene& loaded, AcornData::TextureId texture)
+    void PopulateComparison_Pine(Scene& loaded, AcornData::TextureEntityId texture)
     {
         AcornData::SceneObjectDescription description; 
 
@@ -805,7 +822,7 @@ namespace Demo
         
         // Left object: Assimp interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
         
        description.transform.position = glm::vec3(-3.0f, -2.0f, 0.5f);
 
@@ -814,7 +831,7 @@ namespace Demo
         
         // Right object: custom OBJ interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::CustomObj;
+            Assets::ModelImporter::CustomObj;
         description.source.importSettings.skipInvalidFaces = false;
 
         description.transform.position = glm::vec3(3.0f, -2.0f, 0.5f);
@@ -823,7 +840,7 @@ namespace Demo
     }
 
     
-    void PopulateComparison_SportsCar(Scene& loaded, AcornData::TextureId texture)
+    void PopulateComparison_SportsCar(Scene& loaded, AcornData::TextureEntityId texture)
     {
         AcornData::SceneObjectDescription description; 
 
@@ -838,7 +855,7 @@ namespace Demo
 
         // Left object: Assimp interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::Assimp;
+            Assets::ModelImporter::Assimp;
         
         description.transform.position = glm::vec3(-2.0f, 0.0f, 0.0f);
 
@@ -847,7 +864,7 @@ namespace Demo
         
         // Right object: custom OBJ interpretation.
         description.source.importSettings.importer =
-            Assets::EModelImporter::CustomObj;
+            Assets::ModelImporter::CustomObj;
         description.source.importSettings.skipInvalidFaces = false;
 
         description.transform.position = glm::vec3(2.0f, 0.0f, 0.0f);
@@ -996,7 +1013,7 @@ namespace Demo
         scene.settings.defaultBackgroundColor =
             glm::vec3(0.06f, 0.08f, 0.14f);
         scene.settings.splitScreen =
-            AcornData::ESplitScreenSettings::HorizontalSplit;
+            AcornData::SplitScreenSettings::HorizontalSplit;
 
         // Start between two layers of teapots.
         scene.playerStarts[0].position = glm::vec3(-2.0f, 0.0f, 0.0f);

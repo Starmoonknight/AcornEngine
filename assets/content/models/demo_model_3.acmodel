@@ -1,0 +1,274 @@
+{
+  "defaultInstanceTransform": {
+    "orientation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "format": "AcornModel",
+  "geometry": {
+    "file": "demo_model_3.g00000001.acmesh",
+    "revision": 1
+  },
+  "id": "b4afb5da12d4c0e3-cb9027f51e5742bb",
+  "materialSlots": [
+    {
+      "defaultMaterial": "0000000000000000-0000000000000000",
+      "name": "Default",
+      "slotId": 1
+    }
+  ],
+  "name": "models/pine/scrubPine.obj",
+  "nodes": [
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Root",
+      "nodeId": 1,
+      "parentIndex": null,
+      "parts": []
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 0",
+      "nodeId": 2,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 0
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 1",
+      "nodeId": 3,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 1
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 2",
+      "nodeId": 4,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 2
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 3",
+      "nodeId": 5,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 3
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 4",
+      "nodeId": 6,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 4
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 5",
+      "nodeId": 7,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 5
+        }
+      ]
+    },
+    {
+      "localTransform": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "Mesh 6",
+      "nodeId": 8,
+      "parentIndex": 0,
+      "parts": [
+        {
+          "materialSlotId": 1,
+          "meshIndex": 6
+        }
+      ]
+    }
+  ],
+  "orientationCorrection": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reimport": {
+    "flipUVs": true,
+    "source": "assets_source/models/pine/scrubPine.obj"
+  },
+  "version": 1
+}

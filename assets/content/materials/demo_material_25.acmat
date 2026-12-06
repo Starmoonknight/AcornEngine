@@ -1,0 +1,14 @@
+{
+  "baseColor": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "diffuseImagePath": "assets_source/models/backpack/diffuse.jpg",
+  "format": "AcornMaterial",
+  "id": "900a80b63d66ef86-cb85839cc35a6dc3",
+  "name": "Demo material 25",
+  "textureTintStrength": 0.0,
+  "version": 1,
+  "vertexColorWeight": 0.0
+}

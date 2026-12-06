@@ -1,0 +1,542 @@
+{
+  "backgroundColor": [
+    0.6499999761581421,
+    0.8500000238418579,
+    0.9800000190734863
+  ],
+  "format": "AcornScene",
+  "goalPosition": [
+    5.0,
+    0.0,
+    -5.0
+  ],
+  "goalRadius": 1.5,
+  "models": [
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "16753d7b6b5aec9a-686564fa19927deb",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -3.0,
+          0.0,
+          -3.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "16753d7b6b5aec9a-686564fa19927deb",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          -3.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "16753d7b6b5aec9a-686564fa19927deb",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          3.0,
+          0.0,
+          -3.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "8be2af9fd64f5ff8-6e04dde6fa4c8305",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "3fc4b672d0fde69c-ad200e2e46c4f6bb",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/plane/plane.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          -10.0,
+          0.0
+        ],
+        "scale": [
+          30.0,
+          1.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "model": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": false,
+        "materialOverrides": [
+          {
+            "materialId": "d77983d3e8d6d022-b017f37f04468b53",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [
+          {
+            "nodeId": 1,
+            "pose": {
+              "orientation": [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ],
+        "visible": true
+      },
+      "name": "models/cube/cube.obj",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          5.0,
+          0.0,
+          -5.0
+        ],
+        "scale": [
+          0.30000001192092896,
+          0.30000001192092896,
+          0.30000001192092896
+        ]
+      }
+    }
+  ],
+  "name": "Demo 2",
+  "players": [
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "c96d5734712c1def-a3528bb444cd610d",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 1",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -2.0,
+          2.0,
+          8.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    },
+    {
+      "arm": {
+        "lag": {
+          "maxDistance": 0.0,
+          "positionEnabled": false,
+          "positionSpeed": 5.0,
+          "rotationEnabled": false,
+          "rotationSpeed": 10.0
+        },
+        "length": 0.0,
+        "settings": {
+          "aimMode": 2,
+          "inheritPitch": true,
+          "inheritRoll": true,
+          "inheritTargetRotation": true,
+          "inheritYaw": true,
+          "inheritanceMode": 0,
+          "mountRotation": 0,
+          "movementMode": 0,
+          "orbitDegreesPerSecond": 20.0,
+          "orbitDrive": 0
+        },
+        "socketOffsetLocal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "targetOffsetWorld": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "armMount": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.75,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "backgroundColor": [
+        0.15000000596046448,
+        0.20000000298023224,
+        0.25
+      ],
+      "bodyLocal": {
+        "orientation": [
+          -4.371138828673793e-08,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          0.5,
+          1.0,
+          0.5
+        ]
+      },
+      "bodyModel": {
+        "assetId": "ff4991f7b53cfa00-a6174c8a5c9dc445",
+        "lightingRequested": true,
+        "materialOverrides": [
+          {
+            "materialId": "e417a2cf6ab14301-6003b54137f41ea5",
+            "slotId": 1
+          }
+        ],
+        "nodeOverrides": [],
+        "visible": true
+      },
+      "enabled": true,
+      "eyeOffset": [
+        0.0,
+        0.75,
+        0.0
+      ],
+      "invertHorizontal": false,
+      "invertVertical": false,
+      "lookSpeed": 90.0,
+      "moveSpeed": 8.0,
+      "name": "Player 2",
+      "pose": {
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          2.0,
+          2.0,
+          8.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "projection": {
+        "far": 100.0,
+        "fov": 70.0,
+        "near": 0.10000000149011612,
+        "orthographicHeight": 10.0,
+        "type": 0
+      }
+    }
+  ],
+  "version": 1,
+  "viewLayout": 0
+}

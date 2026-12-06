@@ -129,9 +129,9 @@ namespace
 }
 
 
-AcornData::MaterialId Scene::CreatePrivateMaterial(const AcornData::Material& material)
+AcornData::MaterialEntityId Scene::CreatePrivateMaterial(const AcornData::Material& material)
 {
-    const AcornData::MaterialId id =
+    const AcornData::MaterialEntityId id =
         Assets::StoreMaterial(world, material);
 
     privateMaterials.push_back(id);
@@ -141,7 +141,7 @@ AcornData::MaterialId Scene::CreatePrivateMaterial(const AcornData::Material& ma
 
 flecs::entity Scene::AddObject(
         const AcornData::SceneObjectDescription& description,
-        AcornData::TextureId texture)
+        AcornData::TextureEntityId texture)
 {
     // The application cache owns this geometry.
     const auto* geometry = modelCache.GetOrLoad(description.source);
@@ -303,7 +303,7 @@ void Scene::Clear()
     // No scene instances remain that use these private materials.
     // Shared model assets, shared materials, textures, and GPU geometry
     // are not owned by this list and remain alive.
-    for (const AcornData::MaterialId id : privateMaterials)
+    for (const AcornData::MaterialEntityId id : privateMaterials)
     {
         if (id.value == 0)
             continue;
@@ -350,17 +350,17 @@ void Scene::ConfigureSceneViewports(const FramebufferSize& framebuffer)
     
     switch (settings.splitScreen)
     {
-    case AcornData::ESplitScreenSettings::VerticalSplit:
+    case AcornData::SplitScreenSettings::VerticalSplit:
         ConfigureStripViewports(
             *this, framebuffer, enabledCount, true);
         break;
 
-    case AcornData::ESplitScreenSettings::HorizontalSplit:
+    case AcornData::SplitScreenSettings::HorizontalSplit:
         ConfigureStripViewports(
             *this, framebuffer, enabledCount, false);
         break;
 
-    case AcornData::ESplitScreenSettings::GridSplit:
+    case AcornData::SplitScreenSettings::GridSplit:
         ConfigureGridViewports(
             *this, framebuffer, enabledCount);
         break;
@@ -625,7 +625,7 @@ bool LoadSceneFromDescription(
     // Note: Maybe chang to warning later, allow scenes with missing models? 
     for (const auto& objectDescription : description.objects)
     {
-        AcornData::TextureId texture{};
+        AcornData::TextureEntityId texture{};
         
         if (!objectDescription.textureFilePath.empty())
         {

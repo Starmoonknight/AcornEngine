@@ -84,10 +84,10 @@ namespace ECS
 
         // Call outside world.progress(). No input device is read here.
         // Submit current input once per frame; omitted frames act as no input.
-        bool SubmitInput(const Input::PlayerInput& input);
-        bool SetInputSlot(std::size_t slot);
-        bool SetActive(bool active);
-        bool SetSettings(const Player& settings);
+        [[nodiscard]] bool SubmitInput(const Input::PlayerInput& input);
+        [[nodiscard]] bool SetInputSlot(std::size_t slot);
+        [[nodiscard]] bool SetActive(bool active);
+        [[nodiscard]] bool SetSettings(const Player& settings);
                 
     private:
         flecs::entity entity_;

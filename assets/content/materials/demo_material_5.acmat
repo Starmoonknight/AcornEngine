@@ -1,0 +1,14 @@
+{
+  "baseColor": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "diffuseImagePath": "assets_source/models/cube/default.png",
+  "format": "AcornMaterial",
+  "id": "e417a2cf6ab14301-6003b54137f41ea5",
+  "name": "Demo material 5",
+  "textureTintStrength": 1.0,
+  "version": 1,
+  "vertexColorWeight": 0.0
+}

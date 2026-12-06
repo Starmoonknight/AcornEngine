@@ -140,7 +140,7 @@ namespace Assets
 {
     
     AcornData::ModelAsset MakeFlatModelAsset(const AcornData::GpuModel& geometry, std::string name,
-        AcornData::MaterialId defaultMaterial)
+        AcornData::MaterialEntityId defaultMaterial)
     {
         AcornData::ModelAsset asset;
         asset.name = std::move(name);
