@@ -19,17 +19,31 @@ namespace
     bool ValidSettings(const CameraSettings& value)
     {
         if (!std::isfinite(value.orbitDegreesPerSecond)) return false;
+        
         if (value.inheritanceMode != CameraInheritanceMode::SelectEulerChannels &&
-            value.inheritanceMode != CameraInheritanceMode::StableHorizon) return false;
+            value.inheritanceMode != CameraInheritanceMode::StableHorizon)
+        {
+            return false;
+        }
         if (value.mountRotation != CameraMountRotation::FullTarget &&
-            value.mountRotation != CameraMountRotation::InheritedTarget) return false;
+            value.mountRotation != CameraMountRotation::InheritedTarget)
+        {
+            return false;
+        }
         if (value.movementMode != CameraMovementMode::Follow &&
             value.movementMode != CameraMovementMode::Orbit &&
-            value.movementMode != CameraMovementMode::FixedPosition) return false;
+            value.movementMode != CameraMovementMode::FixedPosition)
+        {
+            return false;
+        }
         if (value.aimMode != CameraAimMode::AlongArm &&
             value.aimMode != CameraAimMode::AtAnchor &&
             value.aimMode != CameraAimMode::WorldOrientation &&
-            value.aimMode != CameraAimMode::WorldPoint) return false;
+            value.aimMode != CameraAimMode::WorldPoint)
+        {
+            return false;
+        }
+        
         return value.orbitDrive == CameraOrbitDrive::Automatic ||
             value.orbitDrive == CameraOrbitDrive::SuppliedOrientation;
     }
@@ -354,6 +368,42 @@ namespace ECS
     }
     
     
+    static void EvaluateSpringArm(flecs::entity armEntity, const SpringArm& arm,
+        const Transform& mount, SpringArmRuntime& runtime, float seconds, bool snap)
+    {
+        const flecs::entity target = armEntity.target<ArmTarget>();
+        const flecs::entity camera = armEntity.target<ArmCamera>();
+        
+        if (!target.is_alive() || !camera.is_alive() ||
+            target.id() == camera.id() || target.id() == armEntity.id() ||
+            camera.id() == armEntity.id() ||
+            !camera.has<Rendering::CameraData>() ||
+            camera.target<CameraDriver>().id() != armEntity.id())
+        {
+            return;
+        }
+
+        const Transform* targetPose = target.try_get<Transform>();
+        const Transform* cameraPose = camera.try_get<Transform>();
+        if (!targetPose || !cameraPose) return;
+
+        SpringArmResult result;
+        if (!ComputeSpringArmPose(arm, runtime, mount, *targetPose,
+            *cameraPose, seconds, snap, result)) return;
+        
+        runtime = result.runtime;
+        camera.set<Transform>(result.camera);
+    }
+    
+    void PlaceSpringArmsInitially(flecs::world& world)
+    {
+        world.each([](flecs::entity entity, const SpringArm& arm,
+            const Transform& mount, SpringArmRuntime& runtime)
+        {
+            EvaluateSpringArm(entity, arm, mount, runtime, 0.0f, true);
+        });
+    }
+    
     void RegisterSpringArmSystem(flecs::world& world)
     {
         //Registers the relationship type and tells Flecs an arm can have only one target through this relationship. 
@@ -367,6 +417,10 @@ namespace ECS
         // The three C++ template types become query terms: an entity must have all three components to match. 
         // const means the callback reads authored settings and mount pose; runtime is writable. 
         // The quoted name is for identifying the system.
+        // Creates a Flecs system.
+        // The three C++ template types become query terms: an entity must have all three components to match. 
+        // const means the callback reads authored settings and mount pose; runtime is writable. 
+        // The quoted name is for identifying the system.
         world.system<const SpringArm, const Transform, SpringArmRuntime>("UpdateSpringArms")
             .kind(flecs::PostUpdate)                                        
             .read<Transform>()                // Target and camera are looked up outside query terms.
@@ -374,37 +428,11 @@ namespace ECS
             .each([](flecs::entity armEntity, const SpringArm& arm,
                      const Transform& mount, SpringArmRuntime& runtime)
             {
-                const flecs::entity target = armEntity.target<ArmTarget>();
-                const flecs::entity camera = armEntity.target<ArmCamera>();
-                
-                if (!target.is_alive() || !camera.is_alive() ||
-                    target.id() == camera.id() || target.id() == armEntity.id() ||
-                    camera.id() == armEntity.id() ||
-                    !camera.has<Rendering::CameraData>() ||
-                    camera.target<CameraDriver>().id() != armEntity.id())
-                {
-                    return;
-                }
-                
-                const Transform* targetPose = target.try_get<Transform>();
-                const Transform* cameraPose = camera.try_get<Transform>();
-                if (!targetPose || !cameraPose)
-                {
-                    return;
-                }
-                
-                SpringArmResult result;
-                if (!ComputeSpringArmPose(arm, runtime, mount, *targetPose,
-                    *cameraPose, armEntity.world().delta_time(), false, result))
-                {
-                    return;
-                }
-                
-                runtime = result.runtime;
-                camera.set<Transform>(result.camera);
+                EvaluateSpringArm(armEntity, arm, mount, runtime,
+                    armEntity.world().delta_time(), false);
             });
     }
-    
-    
 
+    
+    
 }

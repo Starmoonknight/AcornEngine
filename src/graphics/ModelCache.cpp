@@ -1,8 +1,8 @@
 ﻿#include "ModelCache.h"
 
 // Project headers
-#include "ObjLoader.h"
-#include "AssimpLoader.h"
+#include "assets/ObjLoader.h"
+#include "assets/AssimpLoader.h"
 
 // Standard library
 #include <filesystem>

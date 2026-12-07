@@ -1,7 +1,7 @@
 // Project headers
-#include "graphics/AssetService.h"
-#include "graphics/NativeGpuResidency.h"
-#include "graphics/NativeTextureResidency.h"
+#include "assets/AssetService.h"
+#include "assets/NativeGpuResidency.h"
+#include "assets/NativeTextureResidency.h"
 #include "graphics/OpenGLErrors.h"
 #include "graphics/Renderer.h"
 #include "graphics/ShaderProgram.h"
@@ -119,6 +119,7 @@ namespace
             return nullptr;
         }
         glfwMakeContextCurrent(window);
+        glfwSwapInterval(1); // Present at the display refresh rate when supported.
         
         if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
         {
@@ -166,7 +167,7 @@ int main(int argc, char **argv) {
         glfwTerminate();
         return -1;
     }
-        
+    
     
     // All GL owners in this scope finish before the window/context is destroyed.
     {         
@@ -181,7 +182,6 @@ int main(int argc, char **argv) {
             return -1;
         }
         CheckOpenGLErrors("shader setup");
-        shader.CacheBasicUniformLocations();     // currently needs to be called every time after linking program 
         glEnable(GL_DEPTH_TEST);
         
         // ---- Setup Input ---- 
@@ -318,6 +318,7 @@ int main(int argc, char **argv) {
                 Rendering::ApplyRenderSettings(renderSettings);
                 if (scene && !scene->Draw(shader, width, height, error))
                     std::cerr << "[Draw] " << error << '\n';
+                CheckOpenGLErrors("scene draw");
                 glfwSwapBuffers(window);
             }
         }

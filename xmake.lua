@@ -43,12 +43,13 @@ target("Acorn")
     set_kind("binary")
     -- C++ source files to compile
     add_files("src/**.cpp")                 -- ** is for recursive matching and should include everything in sub-folders 
-    -- Temporary to mark obsolete files before a removal cleaning pass 
-    remove_files("src/scene/Scene.cpp", "src/scene/SceneFile.cpp",
-                 "src/scene/ScenePersistence.cpp")
+    
+    -- Retained obsolete teaching/migration code is not part of the application.
+    remove_files("src/scene/Scene.cpp", "src/scene/SceneFile.cpp", "src/scene/ScenePersistence.cpp")
     remove_files("src/testing/**.cpp")
-    remove_files("src/graphics/Material.cpp", "src/graphics/ModelAsset.cpp")
-    remove_files("src/graphics/ModelCache.cpp", "src/graphics/ObjLoader.cpp")
+    remove_files("src/graphics/Material.cpp", "src/graphics/ModelAsset.cpp", "src/graphics/ModelCache.cpp")
+    remove_files("src/graphics/ObjLoader.cpp", "src/assets/ObjLoader.cpp")
+    
     -- Headers to show in Ride
     add_headerfiles("src/**.h", {install = false})
     add_headerfiles("third_party/**.h", {install = false})

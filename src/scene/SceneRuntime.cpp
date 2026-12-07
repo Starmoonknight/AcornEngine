@@ -3,10 +3,12 @@
 // Project headers
 #include "ecs/CameraComponents.h"
 #include "ecs/Components.h"
+#include "ecs/PlayerCharacter.h"
 #include "graphics/Renderer.h"
 #include "graphics/ShaderProgram.h"
 
 // Standard library 
+#include <algorithm>
 #include <cmath>
 
 
@@ -15,6 +17,8 @@ namespace
 {
     ECS::Transform BodyWorld(const ECS::Transform& player, const ECS::Transform& local)
     {
+        // Known limit: nonuniform player scale plus a rotated local body can
+        // introduce shear. This TRS result cannot represent that shear.
         return ECS::Transform::FromOrientation(
             player.GetPosition() + player.GetOrientation()
                 * (player.GetScale() * local.GetPosition()),
@@ -51,7 +55,8 @@ namespace Scenes
     bool SceneRuntime::Build(std::string& error)
     {
         error.clear();
-         
+        
+        if (!AcornData::PreparePlacementIds(authored_, error)) return false;
         if (static_cast<int>(authored_.viewLayout) < 0
             || static_cast<int>(authored_.viewLayout) > 2)
         { error = "Invalid scene view layout."; return false; }
@@ -68,7 +73,7 @@ namespace Scenes
             entity.set<ECS::Transform>(placement.pose);
             entity.set<AcornData::NativeModelInstance>(placement.model);
             entity.set<ECS::Name>({placement.name});
-            modelEntities_.push_back(entity.id());
+            modelEntities_.emplace(placement.placementId, entity.id());
         }
          
         for (const auto& placement : authored_.players)
@@ -122,15 +127,15 @@ namespace Scenes
             }
             
             views_.push_back({player->Entity().id(), camera.id(), bodyId,
-                placement.enabled, placement.backgroundColor});
+                placement.enabled, placement.backgroundColor, placement.placementId});
             if (!placement.enabled && !player->SetActive(false))
             {
                 error = "Could not deactivate player."; return false;
             }
             player->Entity().set<ECS::Name>({placement.name});
         }
-         
-        world_.progress(0.0f); // Evaluate arm placement before the first draw.
+        
+        ECS::PlaceSpringArmsInitially(world_);
         FollowBodies();
         return true;
     }
@@ -169,27 +174,35 @@ namespace Scenes
     {
         error.clear();
          
-        auto captured = authored_;
-        if (modelEntities_.size() != captured.models.size()
-            || views_.size() != captured.players.size())
-        { error = "Scene placement records do not match the loaded entities."; return false; }
+         auto captured = authored_;
+         if (modelEntities_.size() != captured.models.size()
+             || views_.size() != captured.players.size())
+         { error = "Scene placement records do not match the loaded entities."; return false; }
          
-        for (std::size_t i = 0; i < modelEntities_.size(); ++i)
-        {
-            auto entity = world_.entity(modelEntities_[i]);
-            const auto* pose = entity.try_get<ECS::Transform>();
-            const auto* instance = entity.try_get<AcornData::NativeModelInstance>();
-            if (!entity.is_alive() || !pose || !instance)
-            { error = "A placed model is missing its pose or model instance."; return false; }
-            captured.models[i].pose = *pose;
-            captured.models[i].model = *instance;
-            if (const auto* name = entity.try_get<ECS::Name>())
-                captured.models[i].name = name->value;
-        }
+         for (auto& placement : captured.models)
+         {
+             auto found = modelEntities_.find(placement.placementId);
+             if (found == modelEntities_.end())
+             { error = "A model placement ID is missing from the runtime."; return false; }
+             auto entity = world_.entity(found->second);
+             const auto* pose = entity.try_get<ECS::Transform>();
+             const auto* instance = entity.try_get<AcornData::NativeModelInstance>();
+             if (!entity.is_alive() || !pose || !instance)
+             { error = "A placed model is missing its pose or model instance."; return false; }
+             placement.pose = *pose;
+             placement.model = *instance;
+             if (const auto* name = entity.try_get<ECS::Name>())
+                 placement.name = name->value;
+         }
          
-        for (std::size_t i = 0; i < views_.size(); ++i)
+        for (std::size_t i = 0; i < captured.players.size(); ++i)
         {
-            const auto& view = views_[i];
+            const auto found = std::find_if(views_.begin(), views_.end(), [&](const View& value)
+            { return value.placementId == captured.players[i].placementId; });
+            if (found == views_.end())
+            { error = "A player placement ID is missing from the runtime."; return false; }
+            
+            const auto& view = *found;
             auto player = world_.entity(view.player);
             auto camera = world_.entity(view.camera);
             const auto* pose = player.try_get<ECS::Transform>();
@@ -198,7 +211,6 @@ namespace Scenes
             auto armEntity = player.target<ECS::PlayerArm>();
             const auto* arm = armEntity.try_get<ECS::SpringArm>();
             const auto* armMount = armEntity.try_get<ECS::Transform>();
-            
             if (!player.is_alive() || !camera.is_alive() || !pose || !settings
                 || !cameraData || !arm || !armMount)
             { error = "A player is missing its authored composition."; return false; }
@@ -211,10 +223,9 @@ namespace Scenes
             destination.projection = cameraData->projectionSettings;
             destination.enabled = view.enabled;
             destination.backgroundColor = view.background;
+            
             if (const auto* name = player.try_get<ECS::Name>())
-            {
                 destination.name = name->value;
-            }
             if (view.body != 0)
             {
                 auto body = world_.entity(view.body);
@@ -222,7 +233,6 @@ namespace Scenes
                 const auto* local = body.try_get<BodyLocal>();
                 if (!body.is_alive() || !instance || !local)
                 { error = "A player body is missing its authored composition."; return false; }
-                
                 destination.bodyModel = *instance;
                 destination.bodyModel->visible = authored_.players[i].bodyModel->visible;
                 destination.bodyLocal = local->pose;
@@ -292,38 +302,39 @@ namespace Scenes
     {
         error.clear();
          
-        if (!std::isfinite(seconds) || seconds < 0 || inputs.size() != views_.size())
-        { error = "Invalid scene frame time or input count."; return false; }
-        for (std::size_t i = 0; i < views_.size(); ++i)
-        {
-            auto entity = world_.entity(views_[i].player);
-            if (!entity.is_alive() || !ECS::PlayerCharacter(entity).SubmitInput(inputs[i]))
-            { error = "Player input target is missing."; return false; }
-        }
+         if (!std::isfinite(seconds) || seconds < 0 || inputs.size() != views_.size())
+         { error = "Invalid scene frame time or input count."; return false; }
+         for (std::size_t i = 0; i < views_.size(); ++i)
+         {
+             auto entity = world_.entity(views_[i].player);
+             if (!entity.is_alive() || !ECS::PlayerCharacter(entity).SubmitInput(inputs[i]))
+             { error = "Player input target is missing."; return false; }
+         }
+         if (seconds == 0.0f) { goalReached_ = false; return true; }
          
-        world_.progress(seconds); // OnUpdate movement, then PostUpdate spring arms.
-        FollowBodies();           // Body pose follows the completed player pose.
-        goalReached_ = false;
-        if (authored_.goalPosition)
-        {
-            bool inside = false;
-            const float radiusSquared = authored_.goalRadius * authored_.goalRadius;
-            for (const auto& view : views_)
-            {
-                if (!view.enabled) continue;
-                auto player = world_.entity(view.player);
-                const auto* pose = player.try_get<ECS::Transform>();
-                if (!pose) continue;
-                const glm::vec3 offset = pose->GetPosition() - *authored_.goalPosition;
-                inside |= glm::dot(offset, offset) <= radiusSquared;
-            }
-            if (!inside) goalArmed_ = true;
-            else if (goalArmed_)
-            {
-                goalReached_ = true;
-                goalArmed_ = false;
-            }
-        }
+         world_.progress(seconds); // OnUpdate movement, then PostUpdate spring arms.
+         FollowBodies();           // Body pose follows the completed player pose.
+         goalReached_ = false;
+         if (authored_.goalPosition)
+         {
+             bool inside = false;
+             const float radiusSquared = authored_.goalRadius * authored_.goalRadius;
+             for (const auto& view : views_)
+             {
+                 if (!view.enabled) continue;
+                 auto player = world_.entity(view.player);
+                 const auto* pose = player.try_get<ECS::Transform>();
+                 if (!pose) continue;
+                 const glm::vec3 offset = pose->GetPosition() - *authored_.goalPosition;
+                 inside |= glm::dot(offset, offset) <= radiusSquared;
+             }
+             if (!inside) goalArmed_ = true;
+             else if (goalArmed_)
+             {
+                 goalReached_ = true;
+                 goalArmed_ = false;
+             }
+         }
         return true;
     }
 

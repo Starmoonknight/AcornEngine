@@ -1,13 +1,12 @@
 #include "Renderer.h"
 
-
 // Project headers 
 #include "AssetAccess.h"
 #include "Camera.h"
 #include "GpuModel.h"
-#include "NativeModelInstance.h"
-#include "NativeGpuResidency.h"
-#include "NativeTextureResidency.h"
+#include "assets/NativeModelInstance.h"
+#include "assets/NativeGpuResidency.h"
+#include "assets/NativeTextureResidency.h"
 #include "OpenGLErrors.h"
 #include "ShaderProgram.h"
 
@@ -48,7 +47,7 @@ namespace Rendering
         std::vector<glm::mat4> nodeMatrices;
         asset->BuildNodeMatrices(instanceWorld, orderedOverrides, nodeMatrices);
         shader.use();
-        glUniform1i(shader.GetBasicUniformLocations().textureLocation, 0);
+        glUniform1i(shader.UniformLocation("uTexture2D"), 0);
         glActiveTexture(GL_TEXTURE0);
         for (std::size_t nodeIndex = 0; nodeIndex < asset->nodes.size(); ++nodeIndex)
         {
@@ -114,34 +113,6 @@ namespace Rendering
     
     
     
-    void SetBasicShaderUniforms_Placement(
-        const BasicUniformLocations& uniforms,
-        const glm::mat4& model,
-        const glm::mat4& view,
-        const glm::mat4& projection)
-    {
-        // updates uniforms on the currently active program using the saved uniform locations 
-        glUniformMatrix4fv(uniforms.modelLocation, 1 ,GL_FALSE,  glm::value_ptr(model));
-        glUniformMatrix4fv(uniforms.viewLocation, 1 ,GL_FALSE,  glm::value_ptr(view));
-        glUniformMatrix4fv(uniforms.projectionLocation, 1 ,GL_FALSE,  glm::value_ptr(projection));
-    }
-    
-    void SetBasicShaderUniforms_Visuals(
-        const BasicUniformLocations& uniforms,
-        bool colorOverride,
-        glm::vec3 color,
-        float colorAmount,
-        bool useTexture,
-        float textureColorTintAmount)
-    {
-        glUniform1i(uniforms.overrideColorLocation, colorOverride);
-        glUniform3fv(uniforms.colorLocation, 1, glm::value_ptr(color)); 
-        glUniform1f(uniforms.colorAmountLocation, colorAmount);
-        
-        glUniform1i(uniforms.useTextureLocation, useTexture);
-        glUniform1f(uniforms.tintTextureColorAmountLocation, textureColorTintAmount);
-    }
-    
     void SetBasicShaderUniforms(
         const ShaderProgram& shader,
         const glm::mat4& model,
@@ -154,11 +125,16 @@ namespace Rendering
         float textureColorTintAmount)
     {
         shader.use();
-        const BasicUniformLocations& uniforms = shader.GetBasicUniformLocations();
-        
-        SetBasicShaderUniforms_Placement(uniforms, model, view, projection);
-        SetBasicShaderUniforms_Visuals(uniforms, colorOverride, color, colorAmount, useTexture, textureColorTintAmount); 
-        CheckOpenGLErrors("setting geometry Uniform's");
+        // These names belong to this draw path. Other ShaderProgram instances
+        // may use different uniforms and are not required to provide them.
+        glUniformMatrix4fv(shader.UniformLocation("uModel"), 1, GL_FALSE, glm::value_ptr(model));
+        glUniformMatrix4fv(shader.UniformLocation("uView"), 1, GL_FALSE, glm::value_ptr(view));
+        glUniformMatrix4fv(shader.UniformLocation("uProjection"), 1, GL_FALSE, glm::value_ptr(projection));
+        glUniform1i(shader.UniformLocation("uColorOverride"), colorOverride);
+        glUniform3fv(shader.UniformLocation("uObjectColor"), 1, glm::value_ptr(color));
+        glUniform1f(shader.UniformLocation("uColorAmount"), colorAmount);
+        glUniform1i(shader.UniformLocation("uUseTexture"), useTexture);
+        glUniform1f(shader.UniformLocation("uTintTextureColorAmount"), textureColorTintAmount);
     }
     
     
@@ -172,7 +148,6 @@ namespace Rendering
         glDrawElements(GL_TRIANGLES, mesh.index_count, GL_UNSIGNED_INT, nullptr);
         
         glBindVertexArray(0);
-        CheckOpenGLErrors("drawing mesh");
     }
     
     
@@ -206,25 +181,23 @@ namespace Rendering
         shader.use(); 
         glBindVertexArray(mesh.vao);
         
-        const auto& uniforms = shader.GetBasicUniformLocations();
-        
-        // This function requires a shader with these active uniforms.
-        assert(uniforms.overrideColorLocation != -1);
-        assert(uniforms.colorLocation != -1);
-        
-        glUniform1i(uniforms.overrideColorLocation, GL_TRUE);
-        
+        const GLint overrideLocation = shader.UniformLocation("uColorOverride");
+        const GLint colorLocation = shader.UniformLocation("uObjectColor");
+        // This legacy draw path requires these two active uniforms.
+        assert(overrideLocation != -1 && colorLocation != -1);
+        glUniform1i(overrideLocation, GL_TRUE);
+                
         for (std::size_t face = 0; face < faces.size(); ++face)
         {
             const AcornData::FaceRange& range = faces[face];
             const std::size_t offsetBytes = range.firstIndex * sizeof(unsigned int);
             
-            glUniform3fv(uniforms.colorLocation, 1, glm::value_ptr(faceColors[face]));
+            glUniform3fv(colorLocation, 1, glm::value_ptr(faceColors[face]));
             
             glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(range.indexCount), GL_UNSIGNED_INT, reinterpret_cast<const void*>(offsetBytes));
         }
         
-        glUniform1i(uniforms.overrideColorLocation, GL_FALSE);
+        glUniform1i(overrideLocation, GL_FALSE);
         glBindVertexArray(0);
         CheckOpenGLErrors("drawing mesh with different face colors");
     }

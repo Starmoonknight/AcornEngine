@@ -125,10 +125,18 @@ namespace Assets
         AcornData::ModelAssetId id, std::string& error) const
     {
         error.clear();
+        
         const auto* entry = Find(id.value);
         if (!entry || entry->kind != NativeAssetKind::Model)
         { error = "Model asset ID not catalogued."; return std::nullopt; }
-        return Assets::LoadNativeModelDefinition(root_ / entry->relativePath, error);
+        
+        auto definition = Assets::LoadNativeModelDefinition(root_ / entry->relativePath, error);
+        if (!definition) return std::nullopt;
+        
+        if (definition->asset.id.value != id.value)
+        { error = "Model definition ID changed since scan."; return std::nullopt; }
+        
+        return definition;
     }
     
     const AcornData::NativeMaterialAsset* AssetService::LoadMaterial(

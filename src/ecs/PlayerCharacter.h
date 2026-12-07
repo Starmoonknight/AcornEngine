@@ -3,6 +3,7 @@
 // Project headers
 #include "CameraComponents.h"
 #include "input/InputContext.h"
+#include "PlayerData.h"
 #include "SpringArm.h"
 #include "Transform.h"
 
@@ -26,22 +27,10 @@ namespace Input
 namespace ECS
 {
     
-    // Flecs entity containing PlayerCharacter.
-    // Zero means no PlayerCharacter is assigned.
+    // ID of a player entity in one live Flecs world. The PlayerCharacter
+    // wrapper itself is not a component. Zero means no entity is assigned.
     struct PlayerCharacterId { flecs::entity_t value = 0; };
-
     
-    // Authored movement and first-person camera configuration.
-    struct Player
-    {
-        float moveSpeed = 8.0f;
-        float lookSpeed = 90.0f; // Degrees per second.
-
-        // Local offset from the player's origin to the eyes.
-        // The visual model's scale does not affect this offset.
-        glm::vec3 eyeOffset{0.0f, 0.75f, 0.0f};
-        LookControlSettings lookControls{};
-    };
 
     // Session state. Body orientation is stored only in the player's Transform.
     struct  PlayerRuntime
@@ -103,62 +92,3 @@ namespace ECS
 }
 
 
-
-
-
-/*   OLD EXAMPLE - remove in cleanup 
-    
-
-class PlayerOperations
-    {
-    public:
-        explicit PlayerOperations(flecs::world& world)
-            : world_(world), 
-              players_(world.query_builder<PlayerCharacter,
-                      const Input::PlayerInput>()
-                      .cached()
-                      .build())
-              //players_(world.query<ECS::Transform, const ECS::Player>())
-        {
-        }
-        
-        void Run(float deltaSeconds)
-        {
-            world_.defer_begin();
-
-            players_.each(
-                [deltaSeconds](
-                    PlayerCharacter& player,
-                    const Input::PlayerInput& input)
-                {
-                    player.Update(input, deltaSeconds);
-                });
-
-            world_.defer_end();
-        }
-        
-        
-        void ResetPositions()
-        {
-            players_.each(
-                [](ECS::Transform& position, const ECS::Player& player)
-                {
-                    position.position.x = 0.0f;
-                    position.position.y = 0.0f;
-                });
-        }
-        
-        
-private:
-flecs::world& world_;
-        
-flecs::query<PlayerCharacter, const Input::PlayerInput> players_;
-        
-        
-//flecs::query<PlayerCharacter, const Rendering::CameraData> cameras_;
-        
-//flecs::query<ECS::Transform, const ECS::Player> players_;
-    };
-
-
-*/

@@ -1,6 +1,5 @@
 #include "Camera.h"
 
-
 // Project headers
 #include "AcornData.h"
 #include "AcornMath.h"

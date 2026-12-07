@@ -149,6 +149,8 @@ namespace ECS
         
         return EditExisting<Transform>(arm, [&settings](Transform& mount)
         {
+            // Known authoring limit: this replaces a separately edited arm
+            // mount position. Resolve the two settings before editor controls.
             mount.SetPosition(settings.eyeOffset);
         });
     }

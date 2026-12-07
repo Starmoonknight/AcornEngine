@@ -1,10 +1,12 @@
 ﻿#pragma once
 
 // Project headers
-#include "ecs/PlayerCharacter.h"
-#include "graphics/NativeModelInstance.h"
+#include "ecs/PlayerData.h"
+#include "ecs/SpringArm.h"
+#include "assets/NativeModelInstance.h"
 
 // Standard library 
+#include <cstdint>
 #include <filesystem>
 #include <optional>
 #include <string>
@@ -20,6 +22,7 @@ namespace AcornData
     // Authored data, independent of Flecs entity IDs and OpenGL resources.
     struct ModelPlacement
     {
+        std::uint64_t placementId = 0; // Unique within a scene; zero is unassigned.
         std::string name;
         ECS::Transform pose{};
         NativeModelInstance model{};
@@ -34,6 +37,7 @@ namespace AcornData
             arm.settings.aimMode = CameraAimMode::WorldOrientation;
             armMount.SetPosition(settings.eyeOffset);
         }
+        std::uint64_t placementId = 0;
         std::string name;
         ECS::Transform pose{};
         ECS::Player settings{};
@@ -66,6 +70,10 @@ namespace AcornData
     // The asset's default pose is copied once; future asset edits do not move it.
     ModelPlacement NewModelPlacement(const NativeModelAsset& asset, std::string name);
     
+    // Assign zero IDs in this definition and reject duplicates across models
+    // and players. Does not publish the IDs until the definition is saved.
+    [[nodiscard]] bool PreparePlacementIds(SceneDefinition& scene, std::string& error);
+    
 }
 
 
@@ -73,6 +81,8 @@ namespace AcornData
 
 namespace SceneDefinitionIO
 {
+    // Accepts scene versions 1 and 2. Version 1 receives temporary IDs in
+    // file order, saving as version 2 makes those IDs persistent.
     [[nodiscard]] bool Read(const std::filesystem::path& path,
         AcornData::SceneDefinition& output, std::string& error);
     

@@ -1,19 +1,21 @@
 ﻿// Platform headers
 #ifdef _WIN32
-#include <windows.h>
+#include <windows.h>        // Before GLAD headers brought in by SceneDefinition.h.
 #endif
 
 // need to have this under windows to avoid a:  Warning C4005 : 'APIENTRY': macro redefinition   from GLAD being included before windows 
 #include "SceneDefinition.h"
 
+// Project headers 
+#include "serialization/JsonNumbers.h"
+#include "serialization/JsonWrite.h"
 
 // Standard libraries 
 #include <charconv>
 #include <cmath>
 #include <fstream>
-#include <iomanip>
 #include <limits>
-#include <sstream>
+#include <unordered_set>
 #include <stdexcept>
 
 // Third-party libraries
@@ -28,13 +30,11 @@ namespace
     constexpr std::uintmax_t MaxFileBytes = 8'388'608;
     constexpr std::size_t MaxPlacements = 100'000;
     
-    std::string IdText(AcornData::AssetId id)
-    {
-        std::ostringstream stream;
-        stream << std::hex << std::setfill('0') << std::setw(16) << id.high
-            << '-' << std::setw(16) << id.low;
-        return stream.str();
-    }
+    using Serialization::IdText;
+    using Serialization::Vec;
+    using Serialization::Quat;
+    using Serialization::Pose;
+    
     
     AcornData::AssetId ReadId(const Json& value)
     {
@@ -53,9 +53,6 @@ namespace
 
         return id;
     }
-    
-    Json Vec(glm::vec3 v) { return Json::array({v.x, v.y, v.z}); }
-    Json Quat(glm::quat q) { return Json::array({q.w, q.x, q.y, q.z}); }
     
     glm::vec3 ReadVec(const Json& j)
     {
@@ -76,11 +73,6 @@ namespace
         if (!std::isfinite(length2) || length2 <= 1e-12f)
             throw std::runtime_error("Invalid quaternion.");
         return glm::normalize(q);
-    }
-    
-    Json Pose(const ECS::Transform& p)
-    {
-        return Json{{"position", Vec(p.GetPosition())}, {"orientation", Quat(p.GetOrientation())}, {"scale", Vec(p.GetScale())}};
     }
     
     ECS::Transform ReadPose(const Json& j)
@@ -124,12 +116,12 @@ namespace
         }
         for (const auto& value : nodes)
         {
-            model.nodeOverrides.push_back({value.at("nodeId").get<std::uint64_t>(),
+            model.nodeOverrides.push_back({Assets::ReadUnsignedInteger(value.at("nodeId")),
                 ReadPose(value.at("pose"))});
         }
         for (const auto& value : materials)
         {
-            model.materialOverrides.push_back({value.at("slotId").get<std::uint64_t>(),
+            model.materialOverrides.push_back({Assets::ReadUnsignedInteger(value.at("slotId")),
                 {ReadId(value.at("materialId"))}});
         }
         return model;
@@ -161,14 +153,14 @@ namespace
         arm.socketOffsetLocal = ReadVec(j.at("socketOffsetLocal"));
         const auto& s = j.at("settings"); auto& settings = arm.settings;
         settings.bInheritTargetRotation = s.at("inheritTargetRotation").get<bool>();
-        settings.inheritanceMode = static_cast<CameraInheritanceMode>(s.at("inheritanceMode").get<int>());
+        settings.inheritanceMode = static_cast<CameraInheritanceMode>(Assets::ReadEnumInteger(s.at("inheritanceMode")));
         settings.bInheritPitch = s.at("inheritPitch").get<bool>();
         settings.bInheritYaw = s.at("inheritYaw").get<bool>();
         settings.bInheritRoll = s.at("inheritRoll").get<bool>();
-        settings.mountRotation = static_cast<CameraMountRotation>(s.at("mountRotation").get<int>());
-        settings.movementMode = static_cast<CameraMovementMode>(s.at("movementMode").get<int>());
-        settings.aimMode = static_cast<CameraAimMode>(s.at("aimMode").get<int>());
-        settings.orbitDrive = static_cast<CameraOrbitDrive>(s.at("orbitDrive").get<int>());
+        settings.mountRotation = static_cast<CameraMountRotation>(Assets::ReadEnumInteger(s.at("mountRotation")));
+        settings.movementMode = static_cast<CameraMovementMode>(Assets::ReadEnumInteger(s.at("movementMode")));
+        settings.aimMode = static_cast<CameraAimMode>(Assets::ReadEnumInteger(s.at("aimMode")));
+        settings.orbitDrive = static_cast<CameraOrbitDrive>(Assets::ReadEnumInteger(s.at("orbitDrive")));
         settings.orbitDegreesPerSecond = s.at("orbitDegreesPerSecond").get<float>();
         const auto& l = j.at("lag"); auto& lag = arm.lag;
         lag.enableCameraLag = l.at("positionEnabled").get<bool>();
@@ -202,7 +194,7 @@ namespace
     Rendering::ProjectionSettings ReadProjection(const Json& j)
     {
         Rendering::ProjectionSettings project;
-        project.projectionType = static_cast<Rendering::ProjectionType>(j.at("type").get<int>());
+        project.projectionType = static_cast<Rendering::ProjectionType>(Assets::ReadEnumInteger(j.at("type")));
         project.verticalFovDegrees = j.at("fov").get<float>();
         project.orthographicHeight = j.at("orthographicHeight").get<float>();
         project.nearPlane = j.at("near").get<float>(); project.farPlane = j.at("far").get<float>();
@@ -220,20 +212,21 @@ namespace
     
     Json SceneJson(const AcornData::SceneDefinition& scene)
     {
-        Json j{{"format", "AcornScene"}, {"version", 1}, {"name", scene.name},
+        Json j{{"format", "AcornScene"}, {"version", 2}, {"name", scene.name},
             {"backgroundColor", Vec(scene.backgroundColor)},
             {"viewLayout", static_cast<int>(scene.viewLayout)},
             {"goalPosition", scene.goalPosition ? Vec(*scene.goalPosition) : Json(nullptr)},
             {"goalRadius", scene.goalRadius}, {"models", Json::array()},
             {"players", Json::array()}};
+        
         for (const auto& model : scene.models)
         {
-            j["models"].push_back({{"name", model.name}, {"pose", Pose(model.pose)},
+            j["models"].push_back({{"placementId", model.placementId}, {"name", model.name}, {"pose", Pose(model.pose)},
                 {"model", Instance(model.model)}});
         }
         for (const auto& player : scene.players)
         {
-            j["players"].push_back({{"name", player.name}, {"pose", Pose(player.pose)},
+            j["players"].push_back({{"placementId", player.placementId}, {"name", player.name}, {"pose", Pose(player.pose)},
                 {"moveSpeed", player.settings.moveSpeed}, {"lookSpeed", player.settings.lookSpeed},
                 {"eyeOffset", Vec(player.settings.eyeOffset)},
                 {"invertHorizontal", player.settings.lookControls.bInvertHorizontal},
@@ -249,13 +242,14 @@ namespace
     
     AcornData::SceneDefinition ParseScene(const Json& j)
     {
-        if (j.at("format") != "AcornScene" || j.at("version") != 1)
+        const auto version = Assets::ReadUnsignedInteger(j.at("version"));
+        if (j.at("format") != "AcornScene" || (version != 1 && version != 2))
             throw std::runtime_error("Unsupported scene format/version.");
         
         AcornData::SceneDefinition scene;
         scene.name = j.at("name").get<std::string>();
         scene.backgroundColor = ReadVec(j.at("backgroundColor"));
-        const int layout = j.at("viewLayout").get<int>();
+        const int layout = Assets::ReadEnumInteger(j.at("viewLayout"));
         if (layout < 0 || layout > 2) throw std::runtime_error("Invalid scene view layout.");
         scene.viewLayout = static_cast<AcornData::SceneViewLayout>(layout);
         
@@ -273,13 +267,19 @@ namespace
         }
         for (const auto& value : models)
         {
-            scene.models.push_back({value.at("name").get<std::string>(),
+            scene.models.push_back({0, value.at("name").get<std::string>(),
                 ReadPose(value.at("pose")), ReadInstance(value.at("model"))});
+            if (version == 2)
+                scene.models.back().placementId = Assets::ReadUnsignedInteger(value.at("placementId"));
         }
 
         for (const auto& value : players)
         {
             AcornData::PlayerPlacement player;
+            
+            if (version == 2)
+                player.placementId = Assets::ReadUnsignedInteger(value.at("placementId"));
+            
             player.name = value.at("name").get<std::string>(); player.pose = ReadPose(value.at("pose"));
             player.settings.moveSpeed = value.at("moveSpeed").get<float>();
             player.settings.lookSpeed = value.at("lookSpeed").get<float>();
@@ -297,6 +297,16 @@ namespace
                 throw std::runtime_error("Invalid player settings.");
             scene.players.push_back(std::move(player));
         }
+        if (version == 2)
+        {
+            for (const auto& model : scene.models)
+                if (model.placementId == 0) throw std::runtime_error("Missing model placement ID.");
+            for (const auto& player : scene.players)
+                if (player.placementId == 0) throw std::runtime_error("Missing player placement ID.");
+        }
+        
+        std::string idError;
+        if (!AcornData::PreparePlacementIds(scene, idError)) throw std::runtime_error(idError);
         return scene;
     }
     
@@ -315,6 +325,38 @@ namespace AcornData
         placement.pose = asset.defaultInstanceTransform;
         placement.model.asset = asset.id;
         return placement;
+    }
+
+    bool PreparePlacementIds(SceneDefinition& scene, std::string& error)
+    {
+        error.clear();
+        
+        std::unordered_set<std::uint64_t> used;
+        std::uint64_t next = 1;
+        auto registerId = [&](std::uint64_t id)
+        {
+            if (id == 0) return true;
+            if (!used.insert(id).second) { error = "Duplicate scene placement ID."; return false; }
+            if (id >= next && id != (std::numeric_limits<std::uint64_t>::max)()) next = id + 1;
+            return true;
+        };
+        
+        for (const auto& model : scene.models) if (!registerId(model.placementId)) return false;
+        for (const auto& player : scene.players) if (!registerId(player.placementId)) return false;
+        auto assign = [&](std::uint64_t& id)
+        {
+            if (id != 0) return true;
+            while (used.contains(next) && next != (std::numeric_limits<std::uint64_t>::max)()) ++next;
+            if (used.contains(next)) { error = "Scene placement IDs exhausted."; return false; }
+            id = next;
+            used.insert(next);
+            if (next != (std::numeric_limits<std::uint64_t>::max)()) ++next;
+            return true;
+        };
+        for (auto& model : scene.models) if (!assign(model.placementId)) return false;
+        for (auto& player : scene.players) if (!assign(player.placementId)) return false;
+        
+        return true;
     }
 }
 

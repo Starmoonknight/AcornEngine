@@ -1,13 +1,16 @@
 ﻿#pragma once
 
 // Project headers
+#include "assets/AssetService.h"
+#include "assets/NativeGpuResidency.h"
+#include "assets/NativeTextureResidency.h"
+#include "input/InputContext.h"
 #include "SceneDefinition.h"
-#include "graphics/AssetService.h"
-#include "graphics/NativeGpuResidency.h"
 
 // Standard library 
 #include <memory>
 #include <span>
+#include <unordered_map>
 
 class ShaderProgram;
 
@@ -44,6 +47,8 @@ namespace Scenes
         [[nodiscard]] bool SavePlacement(const std::filesystem::path& path,
             std::string& error) const;
         [[nodiscard]] bool SetPlayerEnabled(std::size_t index, bool enabled);
+        // Pass a positive frame duration for simulation. Zero consumes no
+        // simulation time and leaves world systems unrun.
         [[nodiscard]] bool Advance(float seconds, std::span<const Input::PlayerInput> inputs,
             std::string& error);
         [[nodiscard]] bool Draw(const ShaderProgram& shader, int width, int height,
@@ -60,13 +65,13 @@ namespace Scenes
         [[nodiscard]] bool Build(std::string& error);
         void FollowBodies();
         
-        struct View { flecs::entity_t player = 0, camera = 0, body = 0; bool enabled = true; glm::vec3 background{}; };
+        struct View { flecs::entity_t player = 0, camera = 0, body = 0; bool enabled = true; glm::vec3 background{}; std::uint64_t placementId = 0; };
         AcornData::SceneDefinition authored_;
         Assets::AssetService& assets_;
         Assets::NativeGpuResidency& gpu_;
         Assets::NativeTextureResidency& images_;
         flecs::world world_;
-        std::vector<flecs::entity_t> modelEntities_;
+        std::unordered_map<std::uint64_t, flecs::entity_t> modelEntities_;
         std::vector<View> views_;
         bool goalArmed_ = false;
         bool goalReached_ = false;

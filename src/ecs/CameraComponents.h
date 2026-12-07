@@ -5,8 +5,9 @@
 #include "graphics/Renderer.h"
 #include "ComponentOps.h"
 #include "SpringArm.h"
-#include "Transform.h"
 #include "SpringArmSettings.h"
+#include "Transform.h"
+#include "LookControls.h"
 
 // Standard libraries
 #include <cassert>
@@ -19,14 +20,6 @@
 
 
 
-
-// Preferences applied only to look input, not to XYZ rotation setters/getters.
-struct LookControlSettings
-{
-    bool bInvertHorizontal = false;
-    bool bInvertVertical = false;
-};
-    
 
 
 namespace ECS

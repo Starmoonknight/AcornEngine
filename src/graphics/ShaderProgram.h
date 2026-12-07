@@ -6,27 +6,11 @@
 #include <fstream>
 #include <sstream>
 #include <iostream>
+#include <unordered_map>
 
 // Third-party libraries
 #include <glad/glad.h>      // include glad to get all the required OpenGL headers
 #include <glm/glm.hpp>
-
-
-
-struct BasicUniformLocations
-{
-    GLint modelLocation = -1;
-    GLint viewLocation = -1;
-    GLint projectionLocation = -1;
-
-    GLint overrideColorLocation = -1;
-    GLint colorLocation = -1;
-    GLint colorAmountLocation = -1;
-    
-    GLint useTextureLocation = -1;
-    GLint textureLocation = -1;
-    GLint tintTextureColorAmountLocation = -1;
-};
 
 
 class ShaderProgram
@@ -170,11 +154,22 @@ public:
         return valid;
     }
     
+    // Locations belong to this program. -1 means absent or optimized out.
+    GLint UniformLocation(const char* name) const
+    {
+        if (!valid) return -1;
+        if (const auto found = uniformLocations.find(name); found != uniformLocations.end())
+            return found->second;
+        const GLint location = glGetUniformLocation(ID, name);
+        uniformLocations.emplace(name, location);
+        return location;
+    }
+    
     // utility uniform functions    - LearnOpenGL styled 
     // ------------------------------------------------------------------------
     void SetBool(const std::string &name, bool value) const
     {
-        glUniform1i(glGetUniformLocation(ID, name.c_str()), (int)value); 
+        glUniform1i(UniformLocation(name.c_str()), static_cast<int>(value));
     }
     // ------------------------------------------------------------------------
     void SetInt(const std::string &name, int value) const 
@@ -228,66 +223,12 @@ public:
     {
         glUniformMatrix4fv(glGetUniformLocation(ID, name.c_str()), 1, GL_FALSE, &mat[0][0]);
     }
-    
-    
-    // Alternative utility uniform functions
-    // ------------------------------------------------------------------------
-    void CacheBasicUniformLocations()
-    {
-        assert(IsValid());
 
-        basicUniforms.modelLocation =
-            glGetUniformLocation(ID, "uModel");
-
-        basicUniforms.viewLocation =
-            glGetUniformLocation(ID, "uView");
-
-        basicUniforms.projectionLocation =
-            glGetUniformLocation(ID, "uProjection");
-
-        
-        basicUniforms.overrideColorLocation =
-            glGetUniformLocation(ID, "uColorOverride");
-
-        basicUniforms.colorLocation =
-            glGetUniformLocation(ID, "uObjectColor");
-
-        basicUniforms.colorAmountLocation =
-            glGetUniformLocation(ID, "uColorAmount");
-        
-        
-        basicUniforms.useTextureLocation =
-            glGetUniformLocation(ID, "uUseTexture");
-        
-        basicUniforms.textureLocation =
-            glGetUniformLocation(ID, "uTexture2D");
-        
-        basicUniforms.tintTextureColorAmountLocation =
-            glGetUniformLocation(ID, "uTintTextureColorAmount");
-        
-
-        assert(basicUniforms.modelLocation != -1);
-        assert(basicUniforms.viewLocation != -1);
-        
-        assert(basicUniforms.projectionLocation != -1);
-        assert(basicUniforms.overrideColorLocation != -1);
-        assert(basicUniforms.colorLocation != -1);
-        
-        assert(basicUniforms.useTextureLocation != -1);
-        assert(basicUniforms.textureLocation != -1);
-        assert(basicUniforms.tintTextureColorAmountLocation != -1);
-    }
-    
-    const BasicUniformLocations& GetBasicUniformLocations() const
-    {
-        return basicUniforms;
-    }
-    
     
     
 private:
     bool valid = false;
-    BasicUniformLocations basicUniforms{};
+    mutable std::unordered_map<std::string, GLint> uniformLocations;
     
     
     // not in use yet, switch the above success checks with this later. 

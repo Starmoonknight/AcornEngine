@@ -9,6 +9,10 @@
 
 
 
+
+//          OBSOLETE LEGACY:    Not used in project
+
+
 namespace OBJ_Loader
 {
     

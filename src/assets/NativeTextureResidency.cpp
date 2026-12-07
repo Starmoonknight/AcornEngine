@@ -1,6 +1,6 @@
 ﻿#include "NativeTextureResidency.h"
 
-#include "Texture.h"
+#include "graphics/Texture.h"
 #include <stb_image.h>
 
 

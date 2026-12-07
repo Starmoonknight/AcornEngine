@@ -114,11 +114,13 @@ namespace ECS
         void ResetLag();
     };
 
+    
+    // Place cameras once at scene creation without advancing simulation time.
+    void PlaceSpringArmsInitially(flecs::world& world);
+    
     // Call once for each world that should update spring arms. The registered
     // system runs during world.progress(), after ordinary OnUpdate systems.
     void RegisterSpringArmSystem(flecs::world& world);
-    
-    
     
     
 }

@@ -1,6 +1,8 @@
 ﻿#include "NativeAssetIO.h"
 
 // Project headers
+#include "serialization/JsonNumbers.h"
+#include "serialization/JsonWrite.h"
 #include "NativeGeometryIO.h"
 
 // Standard library
@@ -32,14 +34,11 @@ namespace
     constexpr std::uintmax_t MaxDefinitionBytes = 8'388'608;
     constexpr std::size_t MaxNodes = 100'000;
     
+    using Serialization::IdText;
+    using Serialization::Vec;
+    using Serialization::Quat;
+    using Serialization::Pose;
     
-    std::string IdText(AcornData::AssetId id)
-    {
-        std::ostringstream out;
-        out << std::hex << std::setfill('0') << std::setw(16) << id.high
-            << '-' << std::setw(16) << id.low;
-        return out.str();
-    }
 
     AcornData::AssetId ParseId(const std::string& value)
     {
@@ -58,8 +57,6 @@ namespace
         return id;
     }
     
-    Json Vec3(glm::vec3 v) { return Json::array({v.x, v.y, v.z}); }
-    Json Quat(glm::quat q) { return Json::array({q.w, q.x, q.y, q.z}); }
 
     glm::vec3 ReadVec3(const Json& a)
     {
@@ -84,12 +81,6 @@ namespace
             throw std::runtime_error("Invalid quaternion.");
         
         return q;
-    }
-    
-    Json Pose(const ECS::Transform& p)
-    {
-        return Json{{"position", Vec3(p.GetPosition())},
-            {"orientation", Quat(p.GetOrientation())}, {"scale", Vec3(p.GetScale())}};
     }
 
     ECS::Transform ReadPose(const Json& j)
@@ -192,8 +183,8 @@ namespace
     
     Assets::NativeModelDefinition ParseModel(const Json& j)
     {
-        if (j.at("format") != "AcornModel" || j.at("version") != Version)
-           {  throw std::runtime_error("Unsupported model definition version."); }
+        if (j.at("format") != "AcornModel" || Assets::ReadUnsignedInteger(j.at("version")) != Version)
+            { throw std::runtime_error("Unsupported model definition version."); }
         
         Assets::NativeModelDefinition definition;
         auto& a = definition.asset;
@@ -203,7 +194,7 @@ namespace
         a.name = j.at("name").get<std::string>();
         const auto& g = j.at("geometry");
         definition.geometryFile = g.at("file").get<std::string>();
-        definition.geometryRevision = g.at("revision").get<std::uint64_t>();
+        definition.geometryRevision = Assets::ReadUnsignedInteger(g.at("revision"));
         if (!ValidGeometryName(definition.geometryFile) || definition.geometryRevision == 0)
             throw std::runtime_error("Unsafe or missing geometry reference.");
         
@@ -226,7 +217,7 @@ namespace
         for (const auto& s : slots)
         {
             AcornData::NativeMaterialSlot slot;
-            slot.slotId = s.at("slotId").get<std::uint64_t>();
+            slot.slotId = Assets::ReadUnsignedInteger(s.at("slotId"));
             slot.name = s.at("name").get<std::string>();
             slot.defaultMaterial.value = ParseId(s.at("defaultMaterial").get<std::string>());
             a.materialSlots.push_back(std::move(slot));
@@ -234,11 +225,11 @@ namespace
         for (const auto& n : nodes)
         {
             AcornData::NativeModelNode node;
-            node.nodeId = n.at("nodeId").get<std::uint64_t>();
+            node.nodeId = Assets::ReadUnsignedInteger(n.at("nodeId"));
             node.name = n.at("name").get<std::string>();
             if (!n.at("parentIndex").is_null())
             {
-                node.parentIndex = n.at("parentIndex").get<std::size_t>();
+                node.parentIndex = Assets::ReadIndex(n.at("parentIndex"));
             }
             
             node.localTransform = ReadPose(n.at("localTransform"));
@@ -249,8 +240,8 @@ namespace
             }
             for (const auto& p : parts)
             {
-                node.parts.push_back({p.at("meshIndex").get<std::size_t>(),
-                    p.at("materialSlotId").get<std::uint64_t>()});
+                node.parts.push_back({Assets::ReadIndex(p.at("meshIndex")),
+                    Assets::ReadUnsignedInteger(p.at("materialSlotId"))});
             }
             a.nodes.push_back(std::move(node));
         }
@@ -278,7 +269,7 @@ namespace Assets
         {
             const Json j = ReadJson(path);
             const std::string format = j.at("format").get<std::string>();
-            if (j.at("version") != Version) throw std::runtime_error("Unsupported version.");
+            if (Assets::ReadUnsignedInteger(j.at("version")) != Version) throw std::runtime_error("Unsupported version.");
             
             NativeAssetKind kind;
             if (format == "AcornModel") kind = NativeAssetKind::Model;
@@ -290,7 +281,7 @@ namespace Assets
             
             NativeAssetHeader h{kind, id, Version, j.at("name").get<std::string>()};
             if (kind == NativeAssetKind::Model)
-                h.geometryRevision = j.at("geometry").at("revision").get<std::uint64_t>();
+                h.geometryRevision = Assets::ReadUnsignedInteger(j.at("geometry").at("revision"));
             
             return h;
         }
@@ -397,7 +388,7 @@ namespace Assets
         error.clear();
         Json j{{"format", "AcornMaterial"}, {"version", Version},
             {"id", IdText(asset.id.value)}, {"name", asset.name},
-            {"baseColor", Vec3(asset.baseColor)},
+            {"baseColor", Vec(asset.baseColor)},
             {"vertexColorWeight", asset.vertexColorWeight},
             {"textureTintStrength", asset.textureTintStrength},
             {"diffuseImagePath", asset.diffuseImagePath
@@ -412,14 +403,16 @@ namespace Assets
         try
         {
             const Json j = ReadJson(path);
-            if (j.at("format") != "AcornMaterial" || j.at("version") != Version)
+            if (j.at("format") != "AcornMaterial" || Assets::ReadUnsignedInteger(j.at("version")) != Version)
                 throw std::runtime_error("Unsupported material definition version.");
+            
             AcornData::NativeMaterialAsset asset;
             asset.id.value = ParseId(j.at("id").get<std::string>());
             asset.name = j.at("name").get<std::string>();
             asset.baseColor = ReadVec3(j.at("baseColor"));
             asset.vertexColorWeight = j.at("vertexColorWeight").get<float>();
             asset.textureTintStrength = j.at("textureTintStrength").get<float>();
+            
             if (!j.at("diffuseImagePath").is_null())
                 asset.diffuseImagePath = j.at("diffuseImagePath").get<std::string>();
             if (!asset.Validate(error)) throw std::runtime_error(error);

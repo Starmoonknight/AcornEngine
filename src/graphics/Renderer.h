@@ -7,22 +7,16 @@
 #include <string>
 
 // Third-party libraries
-#include <glad/glad.h>                          // GLuint,  Keep glad include before GLFW include 
 #include <glm/glm.hpp>                          // Vectors, matrices, dot and cross products
-#include <flecs.h>
 
 class ShaderProgram;
-struct BasicUniformLocations;
 
 
 
 namespace AcornData
 {
-    
     struct GpuMesh;
-    struct ModelInstance;   
     struct NativeModelInstance;
-    
 }
 
 namespace Assets
@@ -63,21 +57,6 @@ namespace Rendering
     void ApplyRenderSettings(const RenderSettings& settings);
     
     
-    
-    void SetBasicShaderUniforms_Placement(
-        const BasicUniformLocations& uniforms,
-        const glm::mat4& model,
-        const glm::mat4& view,
-        const glm::mat4& projection);
-    
-    void SetBasicShaderUniforms_Visuals(
-        const BasicUniformLocations& uniforms,
-        bool colorOverride = false,
-        glm::vec3 color = glm::vec3(1.0f),
-        float colorAmount = 1.0,
-        bool useTexture = false,
-        float textureColorTintAmount = 0.0);
-    
     void SetBasicShaderUniforms(
         const ShaderProgram& shader,
         const glm::mat4& model,
@@ -90,9 +69,7 @@ namespace Rendering
         float textureColorTintAmount = 0.0f); 
     
     
-    
     void DrawMesh(const AcornData::GpuMesh& mesh); 
-    
     
     
     // This function is becoming obsolete with the new draw path, needs updating or will be removed 

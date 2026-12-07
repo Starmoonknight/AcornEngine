@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "AssetService.h"
-#include "GpuModel.h"
+#include "graphics/GpuModel.h"
 
 
 

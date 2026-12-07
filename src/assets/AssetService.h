@@ -31,13 +31,14 @@ namespace Assets
     
     
     
-    // Outlives or is shared by scene worlds. Scan reads only file headers;
-    // loaded definitions are retained separately and can be unloaded.
+    // Outlives scene worlds. Scan parses definition metadata and fingerprints
+    // files, but does not load mesh geometry or create GPU resources.
     class AssetService
     {
     public:
         explicit AssetService(std::filesystem::path contentRoot);
         
+        // Rebuild the catalogue from contentRoot, duplicate IDs fail the scan.
         [[nodiscard]] bool Scan(std::string& error);
         
         // Generate a candidate ID absent from this catalogue. Persist it by
@@ -47,6 +48,8 @@ namespace Assets
         
         [[nodiscard]] const AcornData::NativeModelAsset* LoadModel(
             AcornData::ModelAssetId id, std::string& error);
+        // Metadata and node settings only. Rejects a file whose ID changed
+        // since Scan; does not load its .acmesh payload.
         [[nodiscard]] std::optional<NativeModelDefinition> LoadModelDefinition(
             AcornData::ModelAssetId id, std::string& error) const;
         [[nodiscard]] const AcornData::NativeMaterialAsset* LoadMaterial(

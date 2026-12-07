@@ -13,7 +13,8 @@ namespace AcornData
 {
     
     // One authored placement. The sibling entity Transform is its whole-model pose.
-    // This temporary name distinguishes it from the old ModelInstance until Scene migrates.
+    // The Native prefix distinguishes the active route from retained historical
+    // ModelInstance source; revisit it when that source is retired.
     struct NativeModelInstance
     {
         struct NodeOverride
