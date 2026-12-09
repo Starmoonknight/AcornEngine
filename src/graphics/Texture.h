@@ -1,5 +1,7 @@
 #pragma once
 
+// Project headers
+#include "assets/NativeTextureAsset.h"
 
 // Standard library
 #include <string>
@@ -7,6 +9,7 @@
 // Third-party libraries
 #include <flecs.h> 
 #include <glad/glad.h>                  // GLuint,  Keep glad include before GLFW include 
+
 
 
 namespace AcornData
@@ -48,6 +51,7 @@ namespace Assets
     // Uses the current stb_image vertical-flip setting.
     // Changes the active texture unit's GL_TEXTURE_2D binding.
     GLuint LoadTexture2D(const char* filePath); 
-    
+    GLuint LoadTexture2D(const char* filePath,
+        const AcornData::TextureImportSettings& settings);
     
 }

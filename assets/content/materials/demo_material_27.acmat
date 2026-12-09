@@ -4,11 +4,11 @@
     0.5,
     0.5
   ],
-  "diffuseImagePath": "assets_source/models/lpshead/rendered.jpg",
   "format": "AcornMaterial",
   "id": "040b366c2039d52e-aa75de5936e8ef2f",
   "name": "Demo material 27",
   "textureTintStrength": 0.0,
-  "version": 1,
-  "vertexColorWeight": 0.0
+  "version": 2,
+  "vertexColorWeight": 0.0,
+  "albedoTextureId": "cb013b3d096a4497-984003f8ff002fbe"
 }

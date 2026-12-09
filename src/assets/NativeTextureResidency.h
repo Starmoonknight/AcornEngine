@@ -1,8 +1,10 @@
 ﻿#pragma once
 
+// Project headers 
+#include "AssetService.h"
+
 // Standard library
 #include <filesystem>
-#include <string>
 #include <unordered_map>
 
 // Third-party libraries
@@ -19,18 +21,19 @@ namespace Assets
     {
     public:
         explicit NativeTextureResidency(std::filesystem::path contentRoot)
-            : root_(std::move(contentRoot)) {}
+            : projectRoot_(std::move(contentRoot)) {}
         
         ~NativeTextureResidency() { Clear(); }
         NativeTextureResidency(const NativeTextureResidency&) = delete;
         NativeTextureResidency& operator=(const NativeTextureResidency&) = delete;
         
-        [[nodiscard]] GLuint GetOrLoad(const std::string& relativePath);
+        [[nodiscard]] GLuint GetOrLoad(AssetService& assets,
+            AcornData::TextureAssetId id, std::string& error);
         
         void Clear();
         
     private:
-        std::filesystem::path root_;
-        std::unordered_map<std::string, GLuint> images_;
+        std::filesystem::path projectRoot_;
+        std::unordered_map<AcornData::AssetId, GLuint, AssetIdHash> assetImages_;
     };
 }

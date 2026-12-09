@@ -39,7 +39,7 @@ namespace AcornData
 
     struct NativeModelNode
     {
-        // Stable within this model; scene overrides refer to this ID, not array order.
+        // Stable within this model. Scene overrides refer to this ID, not array order.
         std::uint64_t nodeId = 0;
         std::string name;
         std::optional<std::size_t> parentIndex;
@@ -56,8 +56,8 @@ namespace AcornData
         ModelAssetId id{};
         std::string name;
         // Optional reimport recipe. Native loading never opens this path.
-        std::optional<std::string> reimportSourcePath;
-        bool reimportFlipUVs = false;
+        std::optional<ModelImportRecipe> reimportRecipe;
+        
         std::vector<CpuMeshData> meshes;
         std::vector<NativeMaterialSlot> materialSlots;
         std::vector<NativeModelNode> nodes;

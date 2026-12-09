@@ -28,26 +28,21 @@ namespace
     struct Writer
     {
         std::ostream& out;
-
         // Write one unsigned byte to the stream.
         void U8(std::uint8_t v) { out.put(static_cast<char>(v)); }
-
+        
         // NOTE: 
         // v >> (8 * i) shifts the next byte into the lowest eight bits, the cast keeps that byte, 
         // and U8 writes it. The matching reader must use the same byte and component order.
-        
+
         // Write a 32-bit unsigned integer, least-significant byte first.
         void U32(std::uint32_t v) { for (int i = 0; i < 4; ++i) U8(static_cast<std::uint8_t>(v >> (8 * i))); }
-
         // Write a 64-bit unsigned integer, least-significant byte first.
         void U64(std::uint64_t v) { for (int i = 0; i < 8; ++i) U8(static_cast<std::uint8_t>(v >> (8 * i))); }
-
         // Write the float's 32-bit bit pattern without converting it to an integer value.
         void F(float v) { U32(std::bit_cast<std::uint32_t>(v)); }
-
         // Write the vector's two float components in x, y order.
         void Vec2(glm::vec2 v) { F(v.x); F(v.y); }
-
         // Write the vector's three float components in x, y, z order.
         void Vec3(glm::vec3 v) { F(v.x); F(v.y); F(v.z); }
     };
@@ -59,7 +54,6 @@ namespace
         
         // Remembers whether any read or count check has failed.
         bool ok = true;
-        
         // Read one byte; mark the reader invalid if the stream ends early.
         std::uint8_t U8() { int v = in.get(); if (v == EOF) { ok = false; return 0; } return static_cast<std::uint8_t>(v); }
         
@@ -68,25 +62,21 @@ namespace
         
         // Rebuild a 32-bit unsigned integer from four bytes, least-significant byte first.
         std::uint32_t U32() { std::uint32_t v = 0; for (int i = 0; i < 4; ++i) v |= std::uint32_t(U8()) << (8 * i); return v; }
-        
-        // Rebuild a 64-bit unsigned integer from eight bytes in the same order.
+        // Rebuild a 64-bit unsigned integer from eight bytes in the same order.            (a little-endian 64-bit integer?)
         std::uint64_t U64() { std::uint64_t v = 0; for (int i = 0; i < 8; ++i) v |= std::uint64_t(U8()) << (8 * i); return v; }
-        
         // Interpret the next 32 bits as a float, reversing Writer::F.
         float F() { return std::bit_cast<float>(U32()); }
-        
         // Read two floats in x, y order.
         glm::vec2 Vec2() { return {F(), F()}; }
-        
         // Read three floats in x, y, z order.
         glm::vec3 Vec3() { return {F(), F(), F()}; }
-        
         // Read an array count and reject it if it exceeds this field's limit.
         std::uint32_t Count(std::uint32_t limit) { auto n = U32(); if (n > limit) ok = false; return ok ? n : 0; }
     };
     
     
     
+    // Replace the destination with the completed temporary payload.
     bool Publish(const std::filesystem::path& temporary,
     const std::filesystem::path& target, std::string& error)
     {
@@ -111,6 +101,8 @@ namespace
 
 namespace Assets
 {
+    
+    // Validate and write a versioned geometry payload before publishing it.
     bool SaveNativeGeometry(const std::filesystem::path& path, AcornData::ModelAssetId id, std::uint64_t revision,
         const std::vector<AcornData::CpuMeshData>& meshes, std::string& error)
     {
@@ -170,9 +162,10 @@ namespace Assets
     }
 
     
-    
-    std::optional<std::vector<AcornData::CpuMeshData>> LoadNativeGeometry(const std::filesystem::path& path,
-        AcornData::ModelAssetId expectedId, std::uint64_t expectedRevision, std::string& error)
+    // Read geometry only when header ID/revision match, check limits and meshes.
+    std::optional<std::vector<AcornData::CpuMeshData>> LoadNativeGeometry(
+        const std::filesystem::path& path, AcornData::ModelAssetId expectedId, 
+        std::uint64_t expectedRevision, std::string& error)
     {
         error.clear();
         
@@ -191,7 +184,7 @@ namespace Assets
         for (std::uint32_t i = 0, count = reader.Count(MaxMeshes); reader.ok && i < count; ++i)
         {
             AcornData::CpuMeshData mesh;
-            auto normals = reader.U8(), uvs = reader.U8();
+            std::uint8_t normals = reader.U8(), uvs = reader.U8();
             if (normals > 1 || uvs > 1) reader.ok = false;
             mesh.hasNormals = normals != 0; mesh.hasUVs = uvs != 0;
             for (std::uint32_t j = 0, n = reader.Count(MaxElements); reader.ok && j < n; ++j)
@@ -202,7 +195,7 @@ namespace Assets
                 mesh.colors.push_back(reader.Vec3());
             for (std::uint32_t j = 0, n = reader.Count(MaxElements); reader.ok && j < n; ++j)
             {
-                auto first = reader.U64(), length = reader.U64();
+                std::uint64_t first = reader.U64(), length = reader.U64();
                 if (first > MaxElements || length > MaxElements) reader.ok = false;
                 mesh.faces.push_back({static_cast<std::size_t>(first), static_cast<std::size_t>(length)});
             }

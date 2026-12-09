@@ -76,7 +76,7 @@ namespace AcornData
     struct GpuModel
     {
         std::vector<GpuMesh> meshes;
-
+        
         
         // Trying out implementing special ownership behavior at the lowest resource-owning layer, then let containing types compose it.
         

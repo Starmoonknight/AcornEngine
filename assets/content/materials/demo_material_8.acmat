@@ -4,11 +4,11 @@
     0.5,
     0.5
   ],
-  "diffuseImagePath": "assets_source/textures/cobblestone_floor_07_diff_4k.jpg",
   "format": "AcornMaterial",
   "id": "c4564f56ffc097c4-c5b0e38650528e36",
   "name": "Demo material 8",
   "textureTintStrength": 0.0,
-  "version": 1,
-  "vertexColorWeight": 0.0
+  "version": 2,
+  "vertexColorWeight": 0.0,
+  "albedoTextureId": "8d0245b2fa0c44ff-9a7097632f18d1fd"
 }

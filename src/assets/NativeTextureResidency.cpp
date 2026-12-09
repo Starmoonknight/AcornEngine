@@ -1,7 +1,7 @@
 ﻿#include "NativeTextureResidency.h"
 
+// Project headers 
 #include "graphics/Texture.h"
-#include <stb_image.h>
 
 
 
@@ -9,33 +9,28 @@
 namespace Assets
 {
     
-    GLuint NativeTextureResidency::GetOrLoad(const std::string& relativePath)
+    GLuint NativeTextureResidency::GetOrLoad(AssetService& assets, AcornData::TextureAssetId id, std::string& error)
     {
-        if (relativePath.empty()) return 0;
+        error.clear();
         
-        if (const auto found = images_.find(relativePath); found != images_.end())
+        if (const auto found = assetImages_.find(id.value); found != assetImages_.end())
             return found->second;
-        
-        const auto path = std::filesystem::path(relativePath);
-        if (path.is_absolute() || path.has_root_name()) return 0;
-        for (const auto& part : path)
-        {
-            if (part == "..") return 0;
-        }
-        stbi_set_flip_vertically_on_load(true);
-        const GLuint image = LoadTexture2D((root_ / path).string().c_str());
-        images_.emplace(relativePath, image); // Also cache a failed load until Clear().
+        const auto* asset = assets.LoadTexture(id, error);
+        if (!asset) return 0;
+        const auto image = LoadTexture2D((projectRoot_ / asset->imagePath).string().c_str(),
+            asset->settings);
+        if (image == 0) error = "Could not load texture image: " + asset->imagePath;
+        assetImages_.emplace(id.value, image);
         
         return image;
     }
 
+    
     void NativeTextureResidency::Clear()
     {
-        for (const auto& [path, image] : images_)
-        {
+        for (const auto& [id, image] : assetImages_)
             if (image != 0) glDeleteTextures(1, &image);
-        }
-        images_.clear();
+        assetImages_.clear();
     }
     
 }

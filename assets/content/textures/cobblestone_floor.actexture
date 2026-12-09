@@ -1,0 +1,16 @@
+{
+  "format": "AcornTexture",
+  "version": 1,
+  "id": "8d0245b2fa0c44ff-9a7097632f18d1fd",
+  "name": "cobblestone_floor",
+  "imagePath": "assets/content/textures/cobblestone_floor.jpg",
+  "reimportSourcePath": "assets_source/textures/cobblestone_floor_07_diff_4k.jpg",
+  "settings": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "minFilter": "linearMipmapLinear",
+    "magFilter": "linear",
+    "generateMipmaps": true,
+    "flipVertically": true
+  }
+}

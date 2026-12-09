@@ -62,6 +62,7 @@ namespace ECS
     public:
         explicit PlayerCharacter(flecs::entity entity) : entity_(entity) {}
         
+        // A factory and convenience API to assemble the pieces and make a basic player 
         static std::optional<PlayerCharacter> Create(
             flecs::world& world, const Transform& initialBodyPose, 
             const Player& settings = {});

@@ -12,7 +12,7 @@ namespace Assets
     {
         error.clear();
         
-        const auto revision = assets.Revision(id);
+        const std::uint64_t revision = assets.Revision(id);
         if (revision == 0) { error = "Model asset not catalogued."; return nullptr; }
         if (auto it = entries_.find(id.value); it != entries_.end())
         {
@@ -21,7 +21,7 @@ namespace Assets
             entries_.erase(it);
         }
         
-        const auto* model = assets.LoadModel(id, error);
+        const AcornData::NativeModelAsset* model = assets.LoadModel(id, error);
         if (!model) return nullptr;
         for (const auto& mesh : model->meshes)
         {
@@ -31,7 +31,7 @@ namespace Assets
             { error = "Native mesh exceeds OpenGL buffer limits."; return nullptr; }
         }
         
-        auto gpu = Rendering::CreateGpuModel(model->meshes);
+        AcornData::GpuModel gpu = Rendering::CreateGpuModel(model->meshes);
         if (gpu.meshes.size() != model->meshes.size())
         { error = "GPU upload did not produce every mesh."; return nullptr; }
         for (const auto& mesh : gpu.meshes)

@@ -4,11 +4,11 @@
     0.6499999761581421,
     0.75
   ],
-  "diffuseImagePath": "assets_source/models/pine/LushPine.png",
   "format": "AcornMaterial",
   "id": "8c62bf89f677602d-31aeb731ea4021fe",
   "name": "Demo material 14",
   "textureTintStrength": 0.75,
-  "version": 1,
-  "vertexColorWeight": 0.0
+  "version": 2,
+  "vertexColorWeight": 0.0,
+  "albedoTextureId": "fb4dd66730c34df1-8556f871b6d877b4"
 }

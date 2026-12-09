@@ -29,7 +29,7 @@ namespace AcornData
     // Distinct types prevent a material ID from being used as a model ID.
     struct ModelAssetId { AssetId value{}; };
     struct MaterialAssetId { AssetId value{}; };
-    struct TextureAssetId { AssetId value{}; }; // Reserved for texture import.
+    struct TextureAssetId { AssetId value{}; }; 
     
     
 }

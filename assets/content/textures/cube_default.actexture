@@ -1,0 +1,16 @@
+{
+  "format": "AcornTexture",
+  "version": 1,
+  "id": "ff9f36afbaaa4b2c-9279c8fc1d7530ca",
+  "name": "cube_default",
+  "imagePath": "assets/content/textures/cube_default.png",
+  "reimportSourcePath": "assets_source/models/cube/default.png",
+  "settings": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "minFilter": "linearMipmapLinear",
+    "magFilter": "linear",
+    "generateMipmaps": true,
+    "flipVertically": true
+  }
+}

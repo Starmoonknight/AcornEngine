@@ -1,0 +1,16 @@
+{
+  "format": "AcornTexture",
+  "version": 1,
+  "id": "e55d70f1b3dc4bc9-a244a9b318d1d243",
+  "name": "backpack_diffuse",
+  "imagePath": "assets/content/textures/backpack_diffuse.jpg",
+  "reimportSourcePath": "assets_source/models/backpack/diffuse.jpg",
+  "settings": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "minFilter": "linearMipmapLinear",
+    "magFilter": "linear",
+    "generateMipmaps": true,
+    "flipVertically": true
+  }
+}

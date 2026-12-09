@@ -65,14 +65,14 @@ namespace ECS
         std::optional<Rendering::CameraData> CameraData() const
         {
             if (!entity_.is_alive()) return std::nullopt;
-            const auto* data = entity_.try_get<Rendering::CameraData>();
+            const Rendering::CameraData* data = entity_.try_get<Rendering::CameraData>();
             return data ? std::optional<Rendering::CameraData>(*data) : std::nullopt;
         }
 
         std::optional<Transform> Pose() const
         {
             if (!entity_.is_alive()) return std::nullopt;
-            const auto* pose = entity_.try_get<Transform>();
+            const Transform* pose = entity_.try_get<Transform>();
             return pose ? std::optional<Transform>(*pose) : std::nullopt;
         }
         

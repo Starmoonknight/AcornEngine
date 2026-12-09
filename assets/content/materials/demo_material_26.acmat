@@ -4,11 +4,11 @@
     0.5,
     0.5
   ],
-  "diffuseImagePath": "assets_source/models/teapot/default.png",
   "format": "AcornMaterial",
   "id": "231a89fc18f1c3d4-ab0a16331e19c8c7",
   "name": "Demo material 26",
   "textureTintStrength": 0.0,
-  "version": 1,
-  "vertexColorWeight": 0.0
+  "version": 2,
+  "vertexColorWeight": 0.0,
+  "albedoTextureId": "ae01cc6a433b47cc-87337f71b59220e2"
 }

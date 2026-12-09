@@ -4,11 +4,11 @@
     0.5,
     0.0
   ],
-  "diffuseImagePath": "assets_source/models/cube/default.png",
   "format": "AcornMaterial",
   "id": "c96d5734712c1def-a3528bb444cd610d",
   "name": "Demo material 4",
   "textureTintStrength": 1.0,
-  "version": 1,
-  "vertexColorWeight": 0.0
+  "version": 2,
+  "vertexColorWeight": 0.0,
+  "albedoTextureId": "ff9f36afbaaa4b2c-9279c8fc1d7530ca"
 }

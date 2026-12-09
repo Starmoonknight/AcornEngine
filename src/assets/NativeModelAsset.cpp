@@ -32,6 +32,11 @@ namespace AcornData
     {
         error.clear();
         if (!id.value.IsAssigned()) { error = "Model asset ID is unassigned."; return false; }
+        if (reimportRecipe && (reimportRecipe->sourcePath.empty()
+            || (reimportRecipe->settings.mergeMode != MeshMergeMode::KeepParts
+                && reimportRecipe->settings.mergeMode != MeshMergeMode::MergeCompatible
+                && reimportRecipe->settings.mergeMode != MeshMergeMode::TrySinglePart)))
+        { error = "Unknown reimport merge mode."; return false; }
         
         ModelImportData geometryCheck;
         geometryCheck.meshes = meshes;
@@ -126,21 +131,28 @@ namespace Assets
         AcornData::NativeModelAsset asset;
         asset.id = id;
         asset.name = std::move(name);
-        asset.reimportSourcePath = std::move(imported.sourcePath);
-        asset.reimportFlipUVs = imported.flipUVs;
+        if (!imported.sourcePath.empty())
+            asset.reimportRecipe = AcornData::ModelImportRecipe{imported.sourcePath, imported.settings};
+        
         asset.meshes = std::move(imported.meshes);
         asset.materialSlots.push_back({1, "Default", defaultMaterial});
         asset.nodes.push_back({1, "Root", std::nullopt, {}, {}});
         
-        for (std::size_t i = 0; i < asset.meshes.size(); ++i)
+        if (imported.settings.mergeMode != AcornData::MeshMergeMode::KeepParts)
+        {
+            for (std::size_t i = 0; i < asset.meshes.size(); ++i)
+                asset.nodes.front().parts.push_back({i, 1});
+        }
+        else for (std::size_t i = 0; i < asset.meshes.size(); ++i)
         {
             AcornData::NativeModelNode node;
             node.nodeId = static_cast<std::uint64_t>(i) + 2;
             node.name = "Mesh " + std::to_string(i);
             node.parentIndex = 0;
             node.parts.push_back({i, 1});
-            asset.nodes.push_back(std::move(node));
+            asset.nodes.push_back(std::move(node));          
         }
+        
         if (!asset.Validate(error)) return std::nullopt;
         return asset;
     }

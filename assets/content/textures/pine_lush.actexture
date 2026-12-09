@@ -1,0 +1,16 @@
+{
+  "format": "AcornTexture",
+  "version": 1,
+  "id": "fb4dd66730c34df1-8556f871b6d877b4",
+  "name": "pine_lush",
+  "imagePath": "assets/content/textures/pine_lush.png",
+  "reimportSourcePath": "assets_source/models/pine/LushPine.png",
+  "settings": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "minFilter": "linearMipmapLinear",
+    "magFilter": "linear",
+    "generateMipmaps": true,
+    "flipVertically": true
+  }
+}

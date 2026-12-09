@@ -1,0 +1,16 @@
+{
+  "format": "AcornTexture",
+  "version": 1,
+  "id": "cb013b3d096a4497-984003f8ff002fbe",
+  "name": "lpshead_rendered",
+  "imagePath": "assets/content/textures/lpshead_rendered.jpg",
+  "reimportSourcePath": "assets_source/models/lpshead/rendered.jpg",
+  "settings": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "minFilter": "linearMipmapLinear",
+    "magFilter": "linear",
+    "generateMipmaps": true,
+    "flipVertically": true
+  }
+}

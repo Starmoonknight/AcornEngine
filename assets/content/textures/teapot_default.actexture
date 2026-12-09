@@ -1,0 +1,16 @@
+{
+  "format": "AcornTexture",
+  "version": 1,
+  "id": "ae01cc6a433b47cc-87337f71b59220e2",
+  "name": "teapot_default",
+  "imagePath": "assets/content/textures/teapot_default.png",
+  "reimportSourcePath": "assets_source/models/teapot/default.png",
+  "settings": {
+    "wrapS": "repeat",
+    "wrapT": "repeat",
+    "minFilter": "linearMipmapLinear",
+    "magFilter": "linear",
+    "generateMipmaps": true,
+    "flipVertically": true
+  }
+}

@@ -17,6 +17,7 @@ namespace Assets
             AssetService& assets, AcornData::ModelAssetId id, std::string& error);
         void Unload(AcornData::ModelAssetId id);
         void Clear();
+        
     private:
         struct Entry { std::uint64_t revision; AcornData::GpuModel gpu; };
         std::unordered_map<AcornData::AssetId, Entry, AssetIdHash> entries_;

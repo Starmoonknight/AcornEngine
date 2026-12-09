@@ -4,11 +4,11 @@
     0.20000000298023224,
     0.8999999761581421
   ],
-  "diffuseImagePath": null,
   "format": "AcornMaterial",
   "id": "923dced0a8295e42-f719e11d6e17bd3c",
   "name": "Demo material 7",
   "textureTintStrength": 0.0,
-  "version": 1,
-  "vertexColorWeight": 0.0
+  "version": 2,
+  "vertexColorWeight": 0.0,
+  "albedoTextureId": null
 }

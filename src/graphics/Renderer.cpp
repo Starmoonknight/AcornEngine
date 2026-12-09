@@ -63,7 +63,10 @@ namespace Rendering
                 for (const auto& overrideValue : instance.materialOverrides)
                 {
                     if (overrideValue.slotId == slot->slotId)
-                    { materialId = overrideValue.material; break; }
+                    { 
+                        materialId = overrideValue.material; 
+                        break; 
+                    }
                 }
                 std::string materialError; 
                 const auto* material = materialId.value.IsAssigned()
@@ -71,11 +74,12 @@ namespace Rendering
                 
                 const auto& mesh = geometry->meshes[part.meshIndex];
                 
-                const GLuint image = material && material->diffuseImagePath
-                    ? images.GetOrLoad(*material->diffuseImagePath) : 0;
+                std::string imageError;
+                const GLuint image = material && material->albedoTexture
+                    ? images.GetOrLoad(assets, *material->albedoTexture, imageError) : 0;
+                const bool wantsImage = material && material->albedoTexture.has_value();
                 
-                const bool diagnostic = !material 
-                    || (material->diffuseImagePath && (image == 0 || !mesh.hasUVs));
+                const bool diagnostic = !material || (wantsImage && (image == 0 || !mesh.hasUVs));
                 const glm::vec3 color = diagnostic
                     ? glm::vec3(1.0f, 0.0f, 1.0f) : material->baseColor;
                 const float vertexWeight = !diagnostic && mesh.colorVBO != 0

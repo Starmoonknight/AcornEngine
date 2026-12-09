@@ -21,18 +21,9 @@ namespace AcornData
             error = "Invalid material values."; return false;
         }
         
-        if (diffuseImagePath)
-        {
-            const std::filesystem::path image(*diffuseImagePath);
-            if (image.empty() || image.is_absolute() || image.has_root_name())
-            { error = "Diffuse image path must be project-relative."; return false; }
-            
-            for (const auto& part : image)
-            {
-                if (part == "..")
-                { error = "Diffuse image path cannot leave content project root."; return false; }
-            }
-        }
+        if (albedoTexture && !albedoTexture->value.IsAssigned())
+        { error = "Albedo texture ID is unassigned."; return false; }
+        
         return true;
     }
     
