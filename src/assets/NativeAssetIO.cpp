@@ -126,6 +126,7 @@ namespace
         AcornData::AssetId id;
         auto first = std::from_chars(value.data(), value.data() + 16, id.high, 16);
         auto second = std::from_chars(value.data() + 17, value.data() + 33, id.low, 16);
+        
         if (first.ec != std::errc{} || first.ptr != value.data() + 16
             || second.ec != std::errc{} || second.ptr != value.data() + 33)
         {

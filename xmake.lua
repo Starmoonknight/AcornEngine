@@ -1,8 +1,9 @@
+set_project("Acorn")
+set_version("0.7.1")
+
+
 add_rules("mode.debug", "mode.release")
 add_rules("plugin.vsxmake.autoupdate")
-
-
-set_project("Acorn")
 
 
 
@@ -33,7 +34,13 @@ add_requires("glad v0.1.36", {configs = {
     loader = true,
 }})
 add_requires("flecs")
-
+add_requires("imgui", {
+    configs = {
+        glfw = true,
+        opengl3 = true
+    }
+})
+add_requires("imguizmo")
 
 
 target("Acorn")
@@ -46,7 +53,7 @@ target("Acorn")
     
     -- Retained obsolete teaching/migration code is not part of the application.
     remove_files("src/scene/Scene.cpp", "src/scene/SceneFile.cpp", "src/scene/ScenePersistence.cpp")
-    remove_files("src/testing/**.cpp")
+    remove_files("src/testing/Demo.cpp", "src/testing/ModelChecks.cpp", "src/testing/CarouselDemo.cpp")
     remove_files("src/graphics/Material.cpp", "src/graphics/ModelAsset.cpp", "src/graphics/ModelCache.cpp")
     remove_files("src/graphics/ObjLoader.cpp", "src/assets/ObjLoader.cpp")
     
@@ -63,6 +70,7 @@ target("Acorn")
     add_packages("glad") 
     add_packages("assimp") 
     add_packages("flecs")
+    add_packages("imgui", "imguizmo")
     
     -- Other files to display in Rider
     add_extrafiles("shaders/**.vert", "shaders/**.frag")

@@ -6,6 +6,7 @@
 #include "ecs/PlayerCharacter.h"
 #include "graphics/Renderer.h"
 #include "graphics/ShaderProgram.h"
+#include "input/InputContext.h"
 
 // Standard library 
 #include <algorithm>
@@ -270,7 +271,35 @@ namespace Scenes
         });
     }
 
-    
+    SceneRuntime::ViewRect SceneRuntime::LayoutRect(int ordinal, int count, int width, int height) const
+    {
+        ViewRect viewRect{0, 0, width, height};
+        switch (authored_.viewLayout)
+        {
+            case AcornData::SceneViewLayout::VerticalSplit:
+                viewRect.x = width * ordinal / count;
+                viewRect.width = width * (ordinal + 1) / count - viewRect.x;
+                break;
+            case AcornData::SceneViewLayout::HorizontalSplit:
+                viewRect.y = height * ordinal / count;
+                viewRect.height = height * (ordinal + 1) / count - viewRect.y;
+                break;
+            case AcornData::SceneViewLayout::Grid:
+            {
+                 const int columns = static_cast<int>(std::ceil(std::sqrt(static_cast<double>(count))));
+                 const int rows = (count + columns - 1) / columns;
+                 const int column = ordinal % columns, row = ordinal / columns;
+                 viewRect.x = width * column / columns;
+                 viewRect.y = height * row / rows;
+                 viewRect.width = width * (column + 1) / columns - viewRect.x;
+                 viewRect.height = height * (row + 1) / rows - viewRect.y;
+                 break;
+            }
+        }
+        return viewRect;
+    }
+
+
     bool SceneRuntime::SetPlayerEnabled(std::size_t index, bool enabled)
     {
         if (index >= views_.size()) return false;
@@ -314,6 +343,7 @@ namespace Scenes
          
          world_.progress(seconds); // OnUpdate movement, then PostUpdate spring arms.
          FollowBodies();           // Body pose follows the completed player pose.
+         
          goalReached_ = false;
          if (authored_.goalPosition)
          {
@@ -338,9 +368,9 @@ namespace Scenes
         return true;
     }
 
-    
+
     bool SceneRuntime::Draw(const ShaderProgram& shader, int width, int height,
-        std::string& error)
+                            std::string& error)
     {
         error.clear();
          
@@ -360,30 +390,11 @@ namespace Scenes
         for (const auto& view : views_)
         {
             if (!view.enabled) continue;
-            int x = 0, y = 0, viewWidth = width, viewHeight = height;
-            switch (authored_.viewLayout)
-            {
-                case AcornData::SceneViewLayout::VerticalSplit:
-                    x = width * index / enabled;
-                    viewWidth = width * (index + 1) / enabled - x;
-                    break;
-                case AcornData::SceneViewLayout::HorizontalSplit:
-                    y = height * index / enabled;
-                    viewHeight = height * (index + 1) / enabled - y;
-                    break;
-                case AcornData::SceneViewLayout::Grid:
-                {
-                    const int columns = static_cast<int>(std::ceil(std::sqrt(static_cast<double>(enabled))));
-                    const int rows = (enabled + columns - 1) / columns;
-                    const int column = index % columns, row = index / columns;
-                    x = width * column / columns;
-                    y = height * row / rows;
-                    viewWidth = width * (column + 1) / columns - x;
-                    viewHeight = height * (row + 1) / rows - y;
-                    break;
-                }
-            }
+            const ViewRect rect = LayoutRect(index, enabled, width, height);
+            const int x = rect.x, y = rect.y;  
+            const int viewWidth = rect.width, viewHeight = rect.height;
             ++index;
+            
             auto camera = world_.entity(view.camera);
             const auto* pose = camera.try_get<ECS::Transform>();
             const auto* data = camera.try_get<Rendering::CameraData>();
@@ -414,5 +425,46 @@ namespace Scenes
         glDisable(GL_SCISSOR_TEST);
         return success;
     }
+
+    std::optional<Rendering::ViewInfo> SceneRuntime::GetViewInfo(std::size_t index, int width, int height) const
+    {
+         if (index >= views_.size() || !views_[index].enabled || width <= 0 || height <= 0)
+             return std::nullopt;
+         
+         // Layout positions count only enabled views, in view order, exactly as Draw() does.
+         int enabled = 0, ordinal = 0;
+         for (std::size_t i = 0; i < views_.size(); ++i)
+         {
+             if (!views_[i].enabled) continue;
+             if (i < index) ++ordinal; 
+             ++enabled;
+         }
+         const ViewRect rect = LayoutRect(ordinal, enabled, width, height);
+         
+         flecs::entity camera = world_.entity(views_[index].camera);
+         const ECS::Transform* pose = camera.try_get<ECS::Transform>();
+         const Rendering::CameraData* data = camera.try_get<Rendering::CameraData>();
+         if (!pose || !data) return std::nullopt;
+         
+         Rendering::CameraData frameCamera = *data;   // copy: the viewport is per-frame state
+         if (rect.width <= 0 || rect.height <= 0
+             || !frameCamera.SetViewport(rect.x, rect.y, rect.width, rect.height))
+         { return std::nullopt; }
+         
+         const auto matrices = Rendering::BuildCameraMatrices(
+             frameCamera, pose->GetPosition(), pose->GetOrientation());
+         
+         Rendering::ViewInfo info;
+         info.view          = matrices.view;
+         info.projection    = matrices.projection;
+         info.x             = rect.x; 
+         info.y             = rect.y; 
+         info.width         = rect.width; 
+         info.height        = rect.height;
+         info.orthographic  = frameCamera.projectionSettings.projectionType == Rendering::ProjectionType::ORTHOGRAPHIC;
+         
+         return info;
+    }
+    
     
 }

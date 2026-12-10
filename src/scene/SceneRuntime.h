@@ -4,13 +4,38 @@
 #include "assets/AssetService.h"
 #include "assets/NativeGpuResidency.h"
 #include "assets/NativeTextureResidency.h"
-#include "input/InputContext.h"
 #include "SceneDefinition.h"
 
 // Standard library 
 #include <memory>
 #include <span>
 #include <unordered_map>
+#include <optional>
+
+// Third-party libraries
+#include <flecs.h>
+
+
+namespace Rendering
+{
+    struct RenderSettings;
+    
+    // Where one view is drawn and the matrices it is drawn with. Rectangle is in
+    // framebuffer pixels with OpenGL's origin (bottom-left), same as glViewport.
+    struct ViewInfo
+    {
+        glm::mat4 view{1.0f};
+        glm::mat4 projection{1.0f};
+        int x = 0, y = 0, width = 0, height = 0;
+        bool orthographic = false;
+    };
+}
+
+namespace Input
+{
+    struct PlayerInput;
+}
+
 
 class ShaderProgram;
 
@@ -54,6 +79,12 @@ namespace Scenes
         [[nodiscard]] bool Draw(const ShaderProgram& shader, int width, int height,
             std::string& error);
         
+        
+        // 'index' is the player/view index. Returns nullopt if the view is disabled,
+        // missing its camera, or has no drawable area. Pass the same framebuffer size
+        // that Draw() receives.
+        [[nodiscard]] std::optional<Rendering::ViewInfo> GetViewInfo(std::size_t index, int width, int height) const;
+        
     private:
         struct PlayerBody {}; // (PlayerBody, model entity) on the player.
         struct BodyLocal { ECS::Transform pose{}; };
@@ -72,7 +103,12 @@ namespace Scenes
         Assets::NativeTextureResidency& images_;
         flecs::world world_;
         std::unordered_map<std::uint64_t, flecs::entity_t> modelEntities_;
+        
+        struct ViewRect { int x = 0, y = 0, width = 0, height = 0; };
+        // 'ordinal' counts enabled views only, 'count' is the number of enabled views.
+        [[nodiscard]] ViewRect LayoutRect(int ordinal, int count, int width, int height) const;
         std::vector<View> views_;
+        
         bool goalArmed_ = false;
         bool goalReached_ = false;
     };

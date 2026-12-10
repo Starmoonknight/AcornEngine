@@ -10,6 +10,8 @@
 #include "scene/SceneDefinition.h"
 #include "scene/SceneRuntime.h"
 
+#include "testing/EditorUI.h"
+
 // Standard library
 #include <array>
 #include <chrono>       // For measuring application load time 
@@ -18,6 +20,10 @@
 #include <memory>
 #include <string>
 #include <vector>       // Mesh data and temporary OBJ attribute lists
+
+
+// Third-party libraries 
+#include <imgui.h>                          // got recommendation to keep before glfw3?
 
 // Third-party libraries - OpenGL
 #include <glad/glad.h>                      // Keep glad include before GLFW include 
@@ -71,9 +77,9 @@ namespace
         float Tick()
         {
             const double now = glfwGetTime();
-            const float seconds = static_cast<float>(now - previous);
+            const float deltaTime = static_cast<float>(now - previous);
             previous = now;
-            return seconds;
+            return deltaTime;
         }
     };
 
@@ -86,7 +92,7 @@ namespace
         
         if (glfwInit() != GLFW_TRUE)
         {
-            std::cout << "Failed to initialize GLFW." << '\n';
+            std::cout << "[Startup] Failed to initialize GLFW." << '\n';
             return false;
         }
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
@@ -115,7 +121,7 @@ namespace
             nullptr, nullptr);
         if (window == nullptr)
         {
-            std::cout << "Failed to create GLFW window"  << '\n';
+            std::cout << "[Startup] Failed to create GLFW window"  << '\n';
             return nullptr;
         }
         glfwMakeContextCurrent(window);
@@ -123,7 +129,7 @@ namespace
         
         if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
         {
-            std::cout << "Failed to initialize GLAD\n";
+            std::cout << "[Startup] Failed to initialize GLAD\n";
         
             glfwDestroyWindow(window);
             return nullptr;
@@ -170,7 +176,20 @@ int main(int argc, char **argv) {
     
     
     // All GL owners in this scope finish before the window/context is destroyed.
-    {         
+    {     
+        
+        // ---- Setup Input ---- 
+        // Destroyed when this scope ends, before glfwDestroyWindow().
+        Input::InputSystem input(window);
+        
+        // ---- Setup ImGui ---- 
+        Demo::ImGuiManager imgui; 
+        if (!imgui.InitializeImGui(window))
+        {
+            std::cerr << "[Startup] ImGui cooked\n";
+        }
+        
+        
         // ---- Setup Shader Program ---- 
         ShaderProgram shader("shaders/basic.vert", "shaders/basic.frag");
         if (!shader.IsValid())
@@ -184,9 +203,6 @@ int main(int argc, char **argv) {
         CheckOpenGLErrors("shader setup");
         glEnable(GL_DEPTH_TEST);
         
-        // ---- Setup Input ---- 
-        // Destroyed when this scope ends, before glfwDestroyWindow().
-        Input::InputSystem input(window);
         
         // ---- Paths for IO ---- 
         // Relative model paths are resolved against this directory.
@@ -211,6 +227,7 @@ int main(int argc, char **argv) {
         { return projectRoot / "assets" / "scenes" / (std::string(SceneNames[index]) + ".acscene"); };
         auto savePath = [&](std::size_t index)
         { return projectRoot / "assets" / "saved_scenes" / (std::string(SceneNames[index]) + ".acscene"); };
+        
         // Lambda for switching between the test scenes using a scene index 
         auto switchScene = [&](std::size_t index, const std::filesystem::path& path) -> bool
         {
@@ -225,6 +242,10 @@ int main(int argc, char **argv) {
             if (candidate->PlayerCount() > 1)
                 (void)candidate->SetPlayerEnabled(1, multiplayerEnabled);
             scene = std::move(candidate); // Previous world's entities die here.
+            
+            // --------- ImGui Scene-object cache reset --------- 
+            imgui.ResetEditState(); 
+            
             sceneIndex = index;
             glfwSetWindowTitle(window, authored.name.c_str());
             return true;
@@ -245,8 +266,15 @@ int main(int argc, char **argv) {
         {
             
             // --------- Collect Inputs --------- 
-            input.Update();
-            const Demo::FrameInput actions = Demo::ReadFrameInput(input);
+            input.Update();                                 // glfwPollEvents(); inside the input.Update, ImGui needs this first
+            
+            
+            // --------- ImGui Start Frame? --------- 
+            const Demo::EditorIntent ui = imgui.UpdateImGui(SceneNames, scene ? &scene->World() : nullptr);
+            
+            Demo::FrameInput actions = Demo::ReadFrameInput(input);     // the normal keyboard inputs 
+            if (ImGui::GetIO().WantTextInput) actions = {};          // typing in a field shouldn't move players
+            
             
             // --------- Set Input Intent --------- 
             if (actions.quit) glfwSetWindowShouldClose(window, GLFW_TRUE);
@@ -263,17 +291,25 @@ int main(int argc, char **argv) {
             // get deltaTime 
             float seconds = clock.Tick();
             
+            
+            // --------- Handle ImGui Input + normal Input --------- 
+            const std::optional<size_t> requestedScene = ui.requestedScene ? ui.requestedScene : actions.requestedScene;
+            const bool reloadScene    = ui.reload || actions.reloadSavedScene;
+            const bool saveScene      = ui.save   || actions.saveScene;
+            
             // --------- Handle manual scene change request --------- 
             bool switched = false;          // to avoid some behavior right after a scene switch     
-            if (actions.requestedScene && *actions.requestedScene < SceneNames.size())
+            if (requestedScene && *requestedScene < SceneNames.size())
             {
-                switched = switchScene(*actions.requestedScene, scenePath(*actions.requestedScene));
+                switched = switchScene(*requestedScene, scenePath(*requestedScene));
             }
-            else if (actions.reloadSavedScene)
+            else if (reloadScene)
             {
                 switched = switchScene(sceneIndex, savePath(sceneIndex));
             }
-            if (switched) { clock.Reset(); seconds = 0.0f; }
+            
+            if (switched)
+            { clock.Reset(); seconds = 0.0f; }
             
             
             // --------- Update scene logic --------- 
@@ -298,10 +334,11 @@ int main(int argc, char **argv) {
                 if (!switched && scene->GoalReached())
                 {
                     const auto next = (sceneIndex + 1) % SceneNames.size();
-                    if (switchScene(next, scenePath(next))) clock.Reset();
+                    if (switchScene(next, scenePath(next)))
+                    { clock.Reset(); }
                 }
                 
-                if (actions.saveScene)
+                if (saveScene)
                 {
                     if (scene->SavePlacement(savePath(sceneIndex), error))
                         std::cout << "[Save] " << savePath(sceneIndex).string() << '\n';
@@ -309,21 +346,43 @@ int main(int argc, char **argv) {
                 }
             }
             
-            
             // --------- Apply presentation settings --------- 
             int width = 0, height = 0;
             glfwGetFramebufferSize(window, &width, &height);
+            
+            if (scene)
+            {
+                if (const auto info = scene->GetViewInfo(0, width, height))
+                {
+                    imgui.DrawGizmo(scene->World(), *info, height);
+                }
+            }
+            
+            glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+            
+            
             if (width > 0 && height > 0)
             {
                 Rendering::ApplyRenderSettings(renderSettings);
                 if (scene && !scene->Draw(shader, width, height, error))
                     std::cerr << "[Draw] " << error << '\n';
                 CheckOpenGLErrors("scene draw");
+                
+                
+                // --------- ImGui Render Frame? --------- 
+                imgui.DrawImGui(); 
+                
                 glfwSwapBuffers(window);
+            }
+            else
+            {
+                imgui.EndFrame_NoDraw(); 
             }
         }
         
+        
         // --------- Cleanup --------- 
+        imgui.Shutdown(); 
         scene.reset();
         images.Clear();
         gpu.Clear();
