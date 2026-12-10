@@ -15,6 +15,7 @@
 
 
 
+
 namespace AcornData
 {
     
@@ -65,14 +66,14 @@ namespace AcornData
         std::vector<PlayerPlacement> players;
     };
     
-
-    // Called when authoring a new placement, not when loading an existing one.
-    // The asset's default pose is copied once; future asset edits do not move it.
-    ModelPlacement NewModelPlacement(const NativeModelAsset& asset, std::string name);
     
     // Assign zero IDs in this definition and reject duplicates across models
     // and players. Does not publish the IDs until the definition is saved.
     [[nodiscard]] bool PreparePlacementIds(SceneDefinition& scene, std::string& error);
+
+    // Called when authoring a new placement, not when loading an existing one.
+    // The asset's default pose is copied once; future asset edits do not move it.
+    ModelPlacement NewModelPlacement(const NativeModelAsset& asset, std::string name);
     
 }
 

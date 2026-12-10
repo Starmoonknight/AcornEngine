@@ -28,7 +28,7 @@ namespace AcornData
             std::uint64_t slotId = 0;
             MaterialAssetId material{};
         };
-
+        
         ModelAssetId asset{};
         bool visible = true;
         bool lightingRequested = false;

@@ -3,6 +3,7 @@
 // Project headers
 #include "serialization/JsonNumbers.h"
 #include "serialization/JsonWrite.h"
+#include "serialization/JsonRead.h"
 #include "NativeGeometryIO.h"
 
 // Standard library
@@ -18,22 +19,41 @@
 // Third-party libraries
 #include <nlohmann/json.hpp>
 
-// Platform headers
-#ifdef _WIN32
-#include <windows.h>
-#endif
-
-
 
 
 namespace
 {
     
-    using Json = nlohmann::json;
-    constexpr std::uint32_t Version = 1;
+    constexpr std::uint32_t ModelVersion = 1;
     constexpr std::uint32_t MaterialVersion = 2;
-    constexpr std::uintmax_t MaxDefinitionBytes = 8'388'608;
+    constexpr std::uint32_t TextureVersion = 1;
+    
     constexpr std::size_t MaxNodes = 100'000;
+    constexpr std::size_t MaxPartsPerNode = 10'000'000;
+    
+    using Serialization::Json;
+    
+    using Serialization::ReadId_FromJson;
+    using Serialization::ReadId_FromJson_AllowUnassigned;
+    using Serialization::ReadVec3_FromJson;
+    using Serialization::ReadQuat_FromJson;
+    using Serialization::ReadPose_FromJson;
+    
+    using Serialization::Id_ToJson;
+    using Serialization::Vec3_ToJson;
+    using Serialization::Quat_ToJson;
+    using Serialization::Pose_ToJson;
+    
+    std::uint32_t CurrentVersion(Assets::NativeAssetKind kind)
+    {
+        switch (kind)
+        {
+        case Assets::NativeAssetKind::Model: return ModelVersion;
+        case Assets::NativeAssetKind::Material: return MaterialVersion;
+        case Assets::NativeAssetKind::Texture: return TextureVersion;
+        }
+        throw std::runtime_error("Unknown asset kind.");
+    }
     
     
     // Convert a mesh merge mode to its stable JSON spelling.
@@ -111,121 +131,14 @@ namespace
     
     
     
-    using Serialization::IdText;
-    using Serialization::Vec;
-    using Serialization::Quat;
-    using Serialization::Pose;
-    
-
-    // Parse the fixed-width hexadecimal ID text into its two integer halves.
-    AcornData::AssetId ParseId(const std::string& value)
-    {
-        if (value.size() != 33 || value[16] != '-')
-            throw std::runtime_error("Invalid asset ID text.");
-        
-        AcornData::AssetId id;
-        auto first = std::from_chars(value.data(), value.data() + 16, id.high, 16);
-        auto second = std::from_chars(value.data() + 17, value.data() + 33, id.low, 16);
-        
-        if (first.ec != std::errc{} || first.ptr != value.data() + 16
-            || second.ec != std::errc{} || second.ptr != value.data() + 33)
-        {
-            throw std::runtime_error("Invalid asset ID digits.");
-        }
-
-        return id;
-    }
     
     
-    // Read three finite numeric JSON values into a vector.
-    glm::vec3 ReadVec3(const Json& a)
-    {
-        if (!a.is_array() || a.size() != 3)
-            { throw std::runtime_error("Expected a three-number vector."); }
-        
-        glm::vec3 v{a[0].get<float>(), a[1].get<float>(), a[2].get<float>()};
-        if (!std::isfinite(v.x) || !std::isfinite(v.y) || !std::isfinite(v.z))
-            { throw std::runtime_error("Non-finite vector."); }
-        
-        return v;
-    }
-    
-    // Read a nonzero, finite quaternion from four JSON values.
-    glm::quat ReadQuat(const Json& a)
-    {
-        if (!a.is_array() || a.size() != 4)
-            throw std::runtime_error("Expected a four-number quaternion.");
-        
-        glm::quat q{a[0].get<float>(), a[1].get<float>(), a[2].get<float>(), a[3].get<float>()};
-        const float length2 = glm::dot(q, q);
-        if (!std::isfinite(length2) || length2 <= 1.0e-12f)
-            throw std::runtime_error("Invalid quaternion.");
-        
-        return q;
-    }
-    
-    // Build a transform from saved position, orientation and scale.
-    ECS::Transform ReadPose(const Json& j)
-    {
-        return ECS::Transform::FromOrientation(
-            ReadVec3(j.at("position")), ReadQuat(j.at("orientation")), ReadVec3(j.at("scale")));
-    }
-
     // Accept only a local .acmesh filename, never a directory path.
     bool ValidGeometryName(const std::filesystem::path& file)
     {
         return !file.empty() && file.filename() == file
             && file.extension() == ".acmesh" && file != "." && file != "..";
     }
-
-    // Check definition size, open the file and parse its JSON.
-    Json ReadJson(const std::filesystem::path& path)
-    {
-        std::error_code ec;
-        const auto bytes = std::filesystem::file_size(path, ec);
-        if (ec || bytes > MaxDefinitionBytes)
-            throw std::runtime_error("Definition missing or exceeds size limit.");
-        
-        std::ifstream in(path);
-        if (!in) throw std::runtime_error("Could not open definition.");
-        
-        return Json::parse(in);
-    }
-    
-    
-    // Replace the destination only after a temporary definition is complete.
-    bool Publish(const std::filesystem::path& temporary,
-        const std::filesystem::path& target, std::string& error)
-    {
-#ifdef _WIN32
-        if (!MoveFileExW(temporary.c_str(), target.c_str(),
-                MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
-        { error = "Could not publish definition."; return false; }
-#else
-        std::error_code ec;
-        std::filesystem::rename(temporary, target, ec);
-        if (ec) { error = ec.message(); return false; }
-#endif
-        return true;
-    }
-
-    // Write formatted JSON to a sibling temporary file, then publish it.
-    bool WriteJson(const std::filesystem::path& path, const Json& j, std::string& error)
-    {
-        auto temporary = path;
-        temporary += ".tmp";
-        std::ofstream out(temporary, std::ios::trunc);
-        if (!out) { error = "Could not create definition."; return false; }
-        
-        out << j.dump(2) << '\n';
-        out.flush();
-        const bool complete = out.good();
-        out.close();
-        if (!complete) { error = "Could not finish definition."; return false; }
-        
-        return Publish(temporary, path, error);
-    }
-    
     
     
     // Serialize model metadata, hierarchy, slots and reimport recipe.
@@ -234,8 +147,8 @@ namespace
         const auto& asset = definition.asset;
         Json j;
         j["format"] = "AcornModel";
-        j["version"] = Version;
-        j["id"] = IdText(asset.id.value);
+        j["version"] = ModelVersion;
+        j["id"] = Id_ToJson(asset.id.value);
         j["name"] = asset.name;
         j["geometry"] = {{"file", definition.geometryFile.generic_string()},
             {"revision", definition.geometryRevision}};
@@ -243,13 +156,13 @@ namespace
             ? Json{{"source", asset.reimportRecipe->sourcePath}, {"flipUVs", asset.reimportRecipe->settings.flipUVs},
                 {"mergeMode", MergeModeName(asset.reimportRecipe->settings.mergeMode)}}
             : Json(nullptr);
-        j["orientationCorrection"] = Quat(asset.orientationCorrection);
-        j["defaultInstanceTransform"] = Pose(asset.defaultInstanceTransform);
+        j["orientationCorrection"] = Quat_ToJson(asset.orientationCorrection);
+        j["defaultInstanceTransform"] = Pose_ToJson(asset.defaultInstanceTransform);
         j["materialSlots"] = Json::array();
         for (const auto& slot : asset.materialSlots)
         {
             j["materialSlots"].push_back({{"slotId", slot.slotId},
-                {"name", slot.name}, {"defaultMaterial", IdText(slot.defaultMaterial.value)}});
+                {"name", slot.name}, {"defaultMaterial", Id_ToJson(slot.defaultMaterial.value)}});
         }
         j["nodes"] = Json::array();
         for (const auto& node : asset.nodes)
@@ -258,7 +171,7 @@ namespace
                 {"parentIndex", node.parentIndex 
                     ? Json(*node.parentIndex) 
                     : Json(nullptr)},
-                {"localTransform", Pose(node.localTransform)}};
+                {"localTransform", Pose_ToJson(node.localTransform)}};
             n["parts"] = Json::array();
             for (const auto& part : node.parts)
             {
@@ -275,18 +188,18 @@ namespace
     // Parse and validate a model definition without loading mesh arrays.
     Assets::NativeModelDefinition ParseModel(const Json& j)
     {
-        if (j.at("format") != "AcornModel" || Assets::ReadUnsignedInteger(j.at("version")) != Version)
+        if (j.at("format") != "AcornModel" || Serialization::ReadUnsignedInteger(j.at("version")) != ModelVersion)
             { throw std::runtime_error("Unsupported model definition version."); }
         
         Assets::NativeModelDefinition definition;
         auto& asset = definition.asset;
-        asset.id.value = ParseId(j.at("id").get<std::string>());
+        asset.id.value = ReadId_FromJson(j.at("id"));
         if (!asset.id.value.IsAssigned()) throw std::runtime_error("Unassigned model ID.");
         
         asset.name = j.at("name").get<std::string>();
         const auto& g = j.at("geometry");
         definition.geometryFile = g.at("file").get<std::string>();
-        definition.geometryRevision = Assets::ReadUnsignedInteger(g.at("revision"));
+        definition.geometryRevision = Serialization::ReadUnsignedInteger(g.at("revision"));
         if (!ValidGeometryName(definition.geometryFile) || definition.geometryRevision == 0)
             throw std::runtime_error("Unsafe or missing geometry reference.");
         
@@ -301,8 +214,8 @@ namespace
             asset.reimportRecipe = std::move(recipe);
         }
         
-        asset.orientationCorrection = ReadQuat(j.at("orientationCorrection"));
-        asset.defaultInstanceTransform = ReadPose(j.at("defaultInstanceTransform"));
+        asset.orientationCorrection = ReadQuat_FromJson(j.at("orientationCorrection"));
+        asset.defaultInstanceTransform = ReadPose_FromJson(j.at("defaultInstanceTransform"));
         const auto& slots = j.at("materialSlots");
         const auto& nodes = j.at("nodes");
         
@@ -314,31 +227,31 @@ namespace
         for (const auto& s : slots)
         {
             AcornData::NativeMaterialSlot slot;
-            slot.slotId = Assets::ReadUnsignedInteger(s.at("slotId"));
+            slot.slotId = Serialization::ReadUnsignedInteger(s.at("slotId"));
             slot.name = s.at("name").get<std::string>();
-            slot.defaultMaterial.value = ParseId(s.at("defaultMaterial").get<std::string>());
+            slot.defaultMaterial.value = ReadId_FromJson_AllowUnassigned(s.at("defaultMaterial"));
             asset.materialSlots.push_back(std::move(slot));
         }        
         for (const auto& n : nodes)
         {
             AcornData::NativeModelNode node;
-            node.nodeId = Assets::ReadUnsignedInteger(n.at("nodeId"));
+            node.nodeId = Serialization::ReadUnsignedInteger(n.at("nodeId"));
             node.name = n.at("name").get<std::string>();
             if (!n.at("parentIndex").is_null())
             {
-                node.parentIndex = Assets::ReadIndex(n.at("parentIndex"));
+                node.parentIndex = Serialization::ReadIndex(n.at("parentIndex"));
             }
             
-            node.localTransform = ReadPose(n.at("localTransform"));
+            node.localTransform = ReadPose_FromJson(n.at("localTransform"));
             const auto& parts = n.at("parts");
-            if (!parts.is_array() || parts.size() > 10'000'000)
+            if (!parts.is_array() || parts.size() > MaxPartsPerNode)
             {
                 throw std::runtime_error("Invalid parts array size.");
             }
             for (const auto& p : parts)
             {
-                node.parts.push_back({Assets::ReadIndex(p.at("meshIndex")),
-                    Assets::ReadUnsignedInteger(p.at("materialSlotId"))});
+                node.parts.push_back({Serialization::ReadIndex(p.at("meshIndex")),
+                    Serialization::ReadUnsignedInteger(p.at("materialSlotId"))});
             }
             asset.nodes.push_back(std::move(node));
         }
@@ -364,7 +277,7 @@ namespace Assets
         error.clear();
         try
         {
-            const Json j = ReadJson(path);
+            const Json j = Serialization::ReadJsonFile(path);
             const std::string format = j.at("format").get<std::string>();
             
             NativeAssetKind kind;
@@ -373,16 +286,16 @@ namespace Assets
             else if (format == "AcornTexture") kind = NativeAssetKind::Texture;
             else throw std::runtime_error("Unknown asset kind.");
             
-            const auto version = Assets::ReadUnsignedInteger(j.at("version"));
-            if (version != (kind == NativeAssetKind::Material ? MaterialVersion : Version))
+            const auto version = Serialization::ReadUnsignedInteger(j.at("version"));
+            if (version != CurrentVersion(kind))
                 throw std::runtime_error("Unsupported " + format + " version.");
             
-            const auto id = ParseId(j.at("id").get<std::string>());
+            const auto id = ReadId_FromJson(j.at("id"));
             if (!id.IsAssigned()) throw std::runtime_error("Unassigned asset ID.");
             
             NativeAssetHeader h{kind, id, static_cast<std::uint32_t>(version), j.at("name").get<std::string>()};
             if (kind == NativeAssetKind::Model)
-                h.geometryRevision = Assets::ReadUnsignedInteger(j.at("geometry").at("revision"));
+                h.geometryRevision = Serialization::ReadUnsignedInteger(j.at("geometry").at("revision"));
             
             return h;
         }
@@ -397,7 +310,7 @@ namespace Assets
     {
         error.clear();
         
-        try { return ParseModel(ReadJson(path)); }
+        try { return ParseModel(Serialization::ReadJsonFile(path)); }
         catch (const std::exception& e)
         { error = path.string() + ": " + e.what(); return std::nullopt; }
     }
@@ -441,7 +354,7 @@ namespace Assets
         validated.meshes = std::move(*meshes);
         if (!validated.Validate(error)) return false;
         
-        return WriteJson(path, ModelJson(definition), error);
+        return Serialization::WriteJsonFile(path, ModelJson(definition), error);
     }
     
     // Validate the full model, save a new .acmesh revision, then publish .acmodel.
@@ -463,8 +376,8 @@ namespace Assets
         }
         std::string geometryFile;
         std::filesystem::path geometryPath;
-        // A failed previous publication can leave an orphan payload. Do not
-        // overwrite it; advance to a new generation instead.
+        // A failed previous publication can leave an orphan payload. 
+        // Do not overwrite it, advance to a new generation instead.
         for (;;)
         {
             std::ostringstream generation;
@@ -481,7 +394,7 @@ namespace Assets
         }
         if (!SaveNativeGeometry(geometryPath, asset.id, revision, asset.meshes, error)) return false;
         NativeModelDefinition definition{asset, geometryFile, revision};
-        return WriteJson(path, ModelJson(definition), error);
+        return Serialization::WriteJsonFile(path, ModelJson(definition), error);
     }
     
     
@@ -493,17 +406,17 @@ namespace Assets
         error.clear();
         
         Json j{{"format", "AcornMaterial"}, {"version", MaterialVersion},
-            {"id", IdText(asset.id.value)}, {"name", asset.name},
-            {"baseColor", Vec(asset.baseColor)},
+            {"id", Id_ToJson(asset.id.value)}, {"name", asset.name},
+            {"baseColor", Vec3_ToJson(asset.baseColor)},
             {"vertexColorWeight", asset.vertexColorWeight},
             {"textureTintStrength", asset.textureTintStrength},
             {"albedoTextureId", asset.albedoTexture
-                ? Json(IdText(asset.albedoTexture->value)) 
+                ? Json(Id_ToJson(asset.albedoTexture->value)) 
                 : Json(nullptr)}};
         
-        return WriteJson(path, j, error);
+        return Serialization::WriteJsonFile(path, j, error);
     }
-
+    
     
     // Parse and validate a material definition; reject legacy image paths.
     std::optional<AcornData::NativeMaterialAsset> LoadNativeMaterial(
@@ -512,14 +425,14 @@ namespace Assets
         error.clear();
         try
         {
-            const Json j = ReadJson(path);
-            if (j.at("format") != "AcornMaterial" || Assets::ReadUnsignedInteger(j.at("version")) != MaterialVersion)
-                throw std::runtime_error("Unsupported material definition version.");
+            const Json j = Serialization::ReadJsonFile(path);
+            if (j.at("format") != "AcornMaterial" || Serialization::ReadUnsignedInteger(j.at("version")) != MaterialVersion)
+                { throw std::runtime_error("Unsupported material definition version."); }
             
             AcornData::NativeMaterialAsset asset;
-            asset.id.value = ParseId(j.at("id").get<std::string>());
+            asset.id.value = ReadId_FromJson(j.at("id"));
             asset.name = j.at("name").get<std::string>();
-            asset.baseColor = ReadVec3(j.at("baseColor"));
+            asset.baseColor = ReadVec3_FromJson(j.at("baseColor"));
             asset.vertexColorWeight = j.at("vertexColorWeight").get<float>();
             asset.textureTintStrength = j.at("textureTintStrength").get<float>();
             
@@ -527,7 +440,7 @@ namespace Assets
                 throw std::runtime_error("Legacy diffuseImagePath must be migrated to a texture asset ID.");
             if (!j.at("albedoTextureId").is_null())
                 asset.albedoTexture = AcornData::TextureAssetId{
-                    ParseId(j.at("albedoTextureId").get<std::string>())};
+                    ReadId_FromJson(j.at("albedoTextureId"))};
             if (!asset.Validate(error)) throw std::runtime_error(error);
             
             return asset;
@@ -535,7 +448,7 @@ namespace Assets
         catch (const std::exception& e)
         { error = path.string() + ": " + e.what(); return std::nullopt; }
     }
-
+    
     
     // Validate and serialize a texture's image path and import settings.
     bool SaveNativeTexture(const std::filesystem::path& path, const AcornData::NativeTextureAsset& asset,
@@ -544,8 +457,8 @@ namespace Assets
         if (!asset.Validate(error)) return false;
         
         const auto& s = asset.settings;
-        Json j{{"format", "AcornTexture"}, {"version", Version},
-            {"id", IdText(asset.id.value)}, {"name", asset.name},
+        Json j{{"format", "AcornTexture"}, {"version", TextureVersion},
+            {"id", Id_ToJson(asset.id.value)}, {"name", asset.name},
             {"imagePath", asset.imagePath},
             {"reimportSourcePath", asset.reimportSourcePath
                 ? Json(*asset.reimportSourcePath) 
@@ -558,7 +471,7 @@ namespace Assets
                 {"flipVertically", s.flipVertically}}}};
         error.clear();
         
-        return WriteJson(path, j, error);
+        return Serialization::WriteJsonFile(path, j, error);
     }
 
     
@@ -569,12 +482,12 @@ namespace Assets
         error.clear();
         try
         {
-            const Json j = ReadJson(path);
-            if (j.at("format") != "AcornTexture" || Assets::ReadUnsignedInteger(j.at("version")) != Version)
-                throw std::runtime_error("Unsupported texture definition version.");
+            const Json j = Serialization::ReadJsonFile(path);
+            if (j.at("format") != "AcornTexture" || Serialization::ReadUnsignedInteger(j.at("version")) != TextureVersion)
+                { throw std::runtime_error("Unsupported texture definition version."); }
             
             AcornData::NativeTextureAsset asset;
-            asset.id.value = ParseId(j.at("id").get<std::string>());
+            asset.id.value = ReadId_FromJson(j.at("id"));
             asset.name = j.at("name").get<std::string>();
             asset.imagePath = j.at("imagePath").get<std::string>();
             if (!j.at("reimportSourcePath").is_null())
@@ -602,7 +515,10 @@ namespace Assets
             return asset;
         }
         catch (const std::exception& e)
-        { error = path.string() + ": " + e.what(); return std::nullopt; }
+        {
+            error = path.string() + ": " + e.what(); 
+            return std::nullopt;
+        }
     }
     
     

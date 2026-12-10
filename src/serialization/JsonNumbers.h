@@ -10,7 +10,7 @@
 #include <nlohmann/json.hpp>
 
 
-namespace Assets
+namespace Serialization
 {
     
     // Validate the JSON number before C++ converts it (for example 7.5 to 7).

@@ -1,6 +1,7 @@
 ﻿#include "NativeGeometryIO.h"
 
 // Project headers
+#include "serialization/FilePublish.h"
 #include "ModelImportData.h"
 
 // Standard libraries 
@@ -21,11 +22,12 @@
 
 namespace
 {
-    constexpr std::uint32_t Version = 1;
+    constexpr std::uint32_t GeometryFormatVersion = 1;
+    
     constexpr std::uint32_t MaxMeshes = 100'000;
     constexpr std::uint32_t MaxElements = 10'000'000;
     
-    struct Writer
+    struct BinaryWriter
     {
         std::ostream& out;
         // Write one unsigned byte to the stream.
@@ -48,7 +50,7 @@ namespace
     };
     
     
-    struct Reader
+    struct BinaryReader
     {
         std::istream& in;
         
@@ -75,23 +77,6 @@ namespace
     };
     
     
-    
-    // Replace the destination with the completed temporary payload.
-    bool Publish(const std::filesystem::path& temporary,
-    const std::filesystem::path& target, std::string& error)
-    {
-#ifdef _WIN32
-        if (!MoveFileExW(temporary.c_str(), target.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
-        { error = "Could not publish geometry payload."; return false; }
-#else
-        std::error_code ec;
-        std::filesystem::rename(temporary, target, ec);
-        if (ec) { error = ec.message(); return false; }
-#endif
-        return true;
-    }
-    
-    
 }
 
 
@@ -103,7 +88,8 @@ namespace Assets
 {
     
     // Validate and write a versioned geometry payload before publishing it.
-    bool SaveNativeGeometry(const std::filesystem::path& path, AcornData::ModelAssetId id, std::uint64_t revision,
+    bool SaveNativeGeometry(const std::filesystem::path& path, 
+        AcornData::ModelAssetId id, std::uint64_t revision,
         const std::vector<AcornData::CpuMeshData>& meshes, std::string& error)
     {
         error.clear();
@@ -123,9 +109,9 @@ namespace Assets
         std::ofstream out(temporary, std::ios::binary | std::ios::trunc);
         if (!out) { error = "Could not create geometry payload."; return false; }
         
-        Writer writer{out};
+        BinaryWriter writer{out};
         out.write("ACGM", 4);                                 // "ACGM" marker
-        writer.U32(Version);                                          // geometry format version
+        writer.U32(GeometryFormatVersion);                           // geometry format version
         writer.U64(id.value.high); writer.U64(id.value.low);            // model asset ID
         writer.U64(revision);                                           // geometry revision
         writer.U32(static_cast<std::uint32_t>(meshes.size()));          // mesh count
@@ -158,7 +144,7 @@ namespace Assets
         }
         out.flush(); bool complete = out.good(); out.close();
         if (!complete) { error = "Could not finish geometry payload."; return false; }
-        return Publish(temporary, path, error);
+        return Serialization::PublishFile(temporary, path, error);
     }
 
     
@@ -172,10 +158,10 @@ namespace Assets
         std::ifstream in(path, std::ios::binary);
         if (!in) { error = "Could not open geometry payload."; return std::nullopt; }
         
-        Reader reader{in};
+        BinaryReader reader{in};
         char magic[4]{}; 
         if (!in.read(magic, 4)) reader.ok = false;
-        if (!reader.ok || std::string_view(magic, 4) != "ACGM" || reader.U32() != Version
+        if (!reader.ok || std::string_view(magic, 4) != "ACGM" || reader.U32() != GeometryFormatVersion
             || reader.U64() != expectedId.value.high || reader.U64() != expectedId.value.low
             || reader.U64() != expectedRevision)
         { error = "Geometry header does not match model definition."; return std::nullopt; }
@@ -186,6 +172,7 @@ namespace Assets
             AcornData::CpuMeshData mesh;
             std::uint8_t normals = reader.U8(), uvs = reader.U8();
             if (normals > 1 || uvs > 1) reader.ok = false;
+            
             mesh.hasNormals = normals != 0; mesh.hasUVs = uvs != 0;
             for (std::uint32_t j = 0, n = reader.Count(MaxElements); reader.ok && j < n; ++j)
                 mesh.vertices.push_back({reader.Vec3(), reader.Vec3(), reader.Vec2()});
